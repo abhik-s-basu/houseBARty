@@ -44,9 +44,10 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
   useEffect(() => {
     if (!playing || video) return
     if (step >= last) {
-      setPlaying(false)
+      // Let the last bar fill, then stop
       cheers(drink)
-      return
+      const t = setTimeout(() => setPlaying(false), STEP_MS)
+      return () => clearTimeout(t)
     }
     const t = setTimeout(() => setStep((s) => s + 1), STEP_MS)
     return () => clearTimeout(t)
@@ -141,7 +142,7 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
           </div>
           <div className="progress" aria-hidden="true">
             {drink.steps.map((_, i) => (
-              <span key={i} className={i < step ? 'done' : i === step ? 'now' : ''}>
+              <span key={i} className={i < step || (step === last && !playing) ? 'done' : i === step ? 'now' : ''}>
                 {i === step && playing && !video && <motion.i key={step} initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: STEP_MS / 1000, ease: 'linear' }} />}
               </span>
             ))}
@@ -207,7 +208,9 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
                 <summary>
                   <span className="rd-title">Full recipe</span>
                   <span className="rd-sub">{drink.steps.length} steps · tap one to play it</span>
-                  <span className="rd-chev" aria-hidden="true">▾</span>
+                  <span className="rd-chev" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </span>
                 </summary>
                 <ol className="steps">
                   {drink.steps.map((s, i) => (
@@ -220,6 +223,10 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
                   ))}
                 </ol>
               </details>
+              <button className="copy-recipe" onClick={() => copy(drinkText(drink), 'Recipe copied. Paste it anywhere.')}>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" strokeWidth="2.4" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
+                Copy recipe
+              </button>
               {drink.batchTip && (
                 <div className="tip">
                   <h3>Making a jug?</h3>
