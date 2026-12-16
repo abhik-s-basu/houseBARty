@@ -6,8 +6,9 @@ import FlavourRadar from './FlavourRadar.jsx'
 import { INGREDIENTS, PREP, WHERE } from '../data/ingredients.js'
 import { VIDEOS } from '../data/videos.js'
 import { scaled, shoppingText } from '../lib/amounts.js'
-import { drinkUrl, waLink, drinkText, copyText } from '../lib/share.js'
+import { drinkUrl, drinkText, copyText, sendWhatsApp, isPhone, canShareFiles } from '../lib/share.js'
 import { WaIcon } from './ShareSheet.jsx'
+import CardMaker from './CardMaker.jsx'
 
 const STEP_MS = 3000
 
@@ -17,6 +18,8 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
   const [playing, setPlaying] = useState(!reduce)
   const [tab, setTab] = useState('make')
   const [toast, setToast] = useState('')
+  const [card, setCard] = useState(null)
+  const [withImage] = useState(() => isPhone() && canShareFiles())
   const closeRef = useRef(null)
   const touch = useRef(null)
   const last = drink.steps.length - 1
@@ -121,7 +124,10 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
               <PourStage drink={drink} step={step} />
             )}
           </div>
-          <p className="sr" aria-live="polite">Step {step + 1} of {drink.steps.length}: {drink.steps[step].t}</p>
+          <div className="caption" aria-live="polite">
+            <span className="caption-num">{step + 1}/{drink.steps.length}</span>
+            <p>{drink.steps[step].t}</p>
+          </div>
           <div className="transport">
             <button onClick={() => go(-1)} disabled={step === 0} aria-label="Previous step">←</button>
             {playing ? (
@@ -156,9 +162,15 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
               {orderAhead && <li className="warn">Order a day ahead</li>}
             </ul>
             <div className="share-row">
-              <a className="share-btn wa" href={waLink(drinkText(drink))} target="_blank" rel="noopener noreferrer">
+              <button
+                className="share-btn wa"
+                onClick={() => {
+                  const how = sendWhatsApp({ blob: card, name: `${drink.id}.png`, text: drinkText(drink) })
+                  if (how === 'copied-too') flash('Message copied too. If only the picture arrives, paste it as the caption.')
+                }}
+              >
                 <WaIcon /> WhatsApp
-              </a>
+              </button>
               <button className="share-btn" onClick={() => copy(drinkUrl(drink), 'Link copied')}>Copy link</button>
               <button className="share-btn card-btn" onClick={onShare}>Share card</button>
             </div>
@@ -191,16 +203,23 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
                   </ul>
                 </div>
               )}
-              <ol className="steps">
-                {drink.steps.map((s, i) => (
-                  <li key={i} className={i === step ? 'now' : i < step ? 'done' : ''}>
-                    <button className="step-btn" onClick={() => { setPlaying(false); setStep(i) }}>
-                      <span className="num">{i + 1}</span>
-                      <span>{s.t}</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
+              <details className="recipe-drop">
+                <summary>
+                  <span className="rd-title">Full recipe</span>
+                  <span className="rd-sub">{drink.steps.length} steps · tap one to play it</span>
+                  <span className="rd-chev" aria-hidden="true">▾</span>
+                </summary>
+                <ol className="steps">
+                  {drink.steps.map((s, i) => (
+                    <li key={i} className={i === step ? 'now' : i < step ? 'done' : ''}>
+                      <button className="step-btn" onClick={() => { setPlaying(false); setStep(i) }}>
+                        <span className="num">{i + 1}</span>
+                        <span>{s.t}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </details>
               {drink.batchTip && (
                 <div className="tip">
                   <h3>Making a jug?</h3>
@@ -268,6 +287,8 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
             </div>
           )}
         </section>
+
+        {withImage && <CardMaker kind="drink" drink={drink} onBlob={setCard} delay={700} />}
 
         {toast && (
           <motion.div className="toast" role="status" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>

@@ -51,7 +51,7 @@ export function planText(plan) {
     }
   } else {
     lines.push('*On the menu:*', ...plan.drinks.map((d) => `• ${d.name}`), '')
-    lines.push('*Shopping list (2 rounds):*')
+    lines.push(`*Shopping list (${plan.r} round${plan.r > 1 ? 's' : ''}):*`)
     for (const k of ['liquor', 'qc', 'online']) {
       const g = plan.shop.groups[k]
       if (!g?.length) continue
@@ -65,7 +65,7 @@ export function planText(plan) {
 
 // Only the answers travel in the link, not the computed results
 export function stripPlan(p) {
-  const out = { m: p.m, c: p.c }
+  const out = { m: p.m, c: p.c, r: p.r }
   if (p.m === 'have') Object.assign(out, { s: p.s, x: p.x })
   else Object.assign(out, { v: p.v, sp: p.sp, e: p.e, st: p.st, d: p.drinks.map((d) => d.id) })
   return out
@@ -127,4 +127,28 @@ export async function copyText(text) {
     ta.remove()
     return ok
   }
+}
+
+// ---------- WhatsApp: image + message together on phones ----------
+
+export const isPhone = () => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+
+// Call straight from a click. On a phone with the card image ready, this opens the share
+// sheet with the image and the message as its caption (pick WhatsApp). Otherwise it opens
+// WhatsApp with the message, whose link shows the card as its preview.
+// Returns 'shared' | 'copied-too' | 'text' so the caller can show a note.
+export function sendWhatsApp({ blob, name, text }) {
+  if (blob && isPhone() && canShareFiles()) {
+    // iPhone WhatsApp keeps only the image from the share sheet, so put the message on the clipboard too
+    const ios = isIOS()
+    if (ios) navigator.clipboard?.writeText(text).catch(() => {})
+    navigator
+      .share({ files: [new File([blob], name, { type: 'image/png' })], text })
+      .catch((e) => { if (e?.name !== 'AbortError') location.href = waLink(text) })
+    return ios ? 'copied-too' : 'shared'
+  }
+  if (isPhone()) location.href = waLink(text)
+  else window.open(waLink(text), '_blank', 'noopener')
+  return 'text'
 }

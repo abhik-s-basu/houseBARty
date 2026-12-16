@@ -89,9 +89,9 @@ export function recommend({ vibes = [], spirits = [], effort = 'any', style = 'm
 
 // ---------- Combined shopping list for several drinks ----------
 
-export function shoppingFor(drinks, serves, { skip = [] } = {}) {
+export function shoppingFor(drinks, serves, { skip = [], rounds = ROUNDS } = {}) {
   if (!drinks.length) return { groups: {}, total: 0, each: 0 }
-  const total = serves * ROUNDS
+  const total = serves * rounds
   const each = Math.ceil(total / drinks.length)
   const sums = {}
   for (const d of drinks) {
@@ -119,7 +119,9 @@ export function shoppingFor(drinks, serves, { skip = [] } = {}) {
   return { groups, total, each }
 }
 
-const PLAN_SIZE = { duo: 3, squad: 4, party: 5 }
+const PLAN_SIZE = { duo: 3, squad: 4, gang: 4, party: 5 }
+
+export const roundsOf = (a) => ([1, 2, 3].includes(a?.r) ? a.r : ROUNDS)
 
 export const crewById = (id) => CREW.find((c) => c.id === id) || CREW[1]
 
@@ -158,10 +160,10 @@ export function buildPlan(answers) {
     const extra = inv.almost.filter((r) => r.missing.length === 1).slice(0, 4)
     const drinks = [...inv.ready.map((r) => r.d), ...extra.map((r) => r.d)]
     const toBuy = [...new Set(extra.flatMap((r) => r.missing))]
-    return { ...answers, crew, inv, drinks, ready: inv.ready.length, toBuy }
+    return { ...answers, r: roundsOf(answers), crew, inv, drinks, ready: inv.ready.length, toBuy }
   }
   const drinks = answers.d?.length
     ? answers.d.map((id) => DRINKS.find((x) => x.id === id)).filter(Boolean)
     : recommend({ vibes: answers.v, spirits: answers.sp, effort: answers.e, style: answers.st, count: PLAN_SIZE[crew.id] || 4 })
-  return { ...answers, crew, drinks, shop: shoppingFor(drinks, crew.serves), tips: tipsFor(drinks) }
+  return { ...answers, r: roundsOf(answers), crew, drinks, shop: shoppingFor(drinks, crew.serves, { rounds: roundsOf(answers) }), tips: tipsFor(drinks) }
 }

@@ -26,6 +26,12 @@ const EFFORT = [
   ['Hard', 'Impress me', 'Foams, sours and the showstoppers.'],
 ]
 
+const ROUND_OPTS = [
+  [1, '1 round', 'A quick drink before heading out'],
+  [2, '2 rounds', 'The usual house party'],
+  [3, '3 rounds', 'Going late'],
+]
+
 const FLOWS = {
   have: ['spirits', 'mixers', 'crew', 'result'],
   buy: ['style', 'spirit', 'effort', 'crew', 'result'],
@@ -34,7 +40,7 @@ const FLOWS = {
 const toggle = (list = [], v) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
 
 export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare, onPlan }) {
-  const [a, setA] = useState(() => ({ m: null, s: [], x: ['ice'], v: [], sp: [], e: 'Medium', st: 'mix', c: crewId, ...initial }))
+  const [a, setA] = useState(() => ({ m: null, s: [], x: ['ice'], v: [], sp: [], e: 'Medium', st: 'mix', c: crewId, r: 2, ...initial }))
   const [i, setI] = useState(() => (initial ? FLOWS[initial.m].length - 1 : -1))
   const [dir, setDir] = useState(1)
   const top = useRef(null)
@@ -168,11 +174,19 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
             )}
 
             {screen === 'crew' && (
-              <Q title="How many people?" sub="We’ll plan two rounds each.">
+              <Q title="How many people?" sub="And how many drinks each. Two rounds suits most parties.">
                 <div className="pl-options pl-crew">
                   {CREW.map((c) => (
                     <button key={c.id} className={`pl-opt ${a.c === c.id ? 'on' : ''}`} aria-pressed={a.c === c.id} onClick={() => set({ c: c.id })}>
                       <b className="pl-big">{c.label}</b><small>{c.note}</small>
+                    </button>
+                  ))}
+                </div>
+                <h3 className="pl-sub">Rounds</h3>
+                <div className="pl-options pl-rounds" role="radiogroup" aria-label="Rounds">
+                  {ROUND_OPTS.map(([n, label, note]) => (
+                    <button key={n} role="radio" aria-checked={a.r === n} className={`pl-opt ${a.r === n ? 'on' : ''}`} onClick={() => set({ r: n })}>
+                      <b>{label}</b><small>{note}</small>
                     </button>
                   ))}
                 </div>
@@ -311,7 +325,7 @@ function HaveResult({ plan, onOpenDrink }) {
         </section>
       )}
 
-      <Tips tips={tips} extra="One 750 ml bottle makes about 12 to 16 drinks. Plan two each for the crew." />
+      <Tips tips={tips} extra={`One 750 ml bottle makes about 12 to 16 drinks. For ${plan.r} round${plan.r > 1 ? 's' : ''} with ${plan.crew.serves} people, that’s ${plan.r * plan.crew.serves} drinks.`} />
     </div>
   )
 }
@@ -330,7 +344,7 @@ function BuyResult({ plan, onOpenDrink }) {
             <ul className="pt-grid">{plan.drinks.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
           </section>
           <section className="pl-shop">
-            <h3>Shopping list <small>2 rounds for {plan.crew.serves}, split across the menu</small></h3>
+            <h3>Shopping list <small>{plan.r} round{plan.r > 1 ? 's' : ''} for {plan.crew.serves}, split across the menu</small></h3>
             {['liquor', 'qc', 'online', 'kitchen'].map((k) => groups[k]?.length > 0 && (
               <div key={k} className="pl-shop-group">
                 <span className="where" style={{ background: WHERE[k].color }}>{WHERE[k].label}</span>

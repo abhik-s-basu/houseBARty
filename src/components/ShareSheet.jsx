@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import ShareCard, { FORMATS } from './ShareCard.jsx'
-import { cardBlob, canShareFiles, canCopyImage, shareImage, download, copyImage, copyText, waLink } from '../lib/share.js'
+import { cardBlob, canShareFiles, canCopyImage, shareImage, download, copyImage, copyText, sendWhatsApp, isPhone } from '../lib/share.js'
 
 export default function ShareSheet({ kind, drink, plan, title, text, url, fileName, onClose }) {
   const [format, setFormat] = useState('post')
@@ -58,7 +58,7 @@ export default function ShareSheet({ kind, drink, plan, title, text, url, fileNa
   async function onShareImage() {
     if (!blob) return
     try {
-      await shareImage(blob, name, url)
+      await shareImage(blob, name, text)
     } catch (e) {
       if (e?.name !== 'AbortError') flash('Sharing didn’t work here. Download the image instead.')
     }
@@ -119,9 +119,16 @@ export default function ShareSheet({ kind, drink, plan, title, text, url, fileNa
           </div>
 
           <div className="ss-actions">
-            <a className="ss-btn wa" href={waLink(text)} target="_blank" rel="noopener noreferrer">
+            <button
+              className="ss-btn wa"
+              onClick={() => {
+                const how = sendWhatsApp({ blob, name, text })
+                if (how === 'copied-too') flash('Message copied too. If only the picture arrives, paste it as the caption.')
+              }}
+            >
               <WaIcon /> Send on WhatsApp
-            </a>
+              {files && isPhone() && <small>{blob ? 'The card and the message together' : 'Making the card…'}</small>}
+            </button>
             {files && (
               <button className="ss-btn img" onClick={onShareImage} disabled={!blob}>
                 {blob ? 'Share the image' : 'Making the image…'}
@@ -139,7 +146,7 @@ export default function ShareSheet({ kind, drink, plan, title, text, url, fileNa
 
           <p className="ss-note">
             {files
-              ? <>For Instagram, pick <b>Insta story</b>, tap <b>Share the image</b> and choose Instagram.</>
+              ? <>WhatsApp gets the card with the recipe and link as its caption. For Instagram, pick <b>Insta story</b>, tap <b>Share the image</b> and choose Instagram.</>
               : <>The WhatsApp message carries the recipe and a link that shows this card as its preview. For Instagram, pick <b>Insta story</b>, download it and post it from your phone.</>}
           </p>
           <p className="ss-url">{url.length > 90 ? url.slice(0, 87) + '…' : url}</p>

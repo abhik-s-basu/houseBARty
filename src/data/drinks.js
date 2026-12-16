@@ -724,5 +724,6 @@ export const FLAVOR_AXES = [
 export const CREW = [
   { id: 'duo', label: '1–2', serves: 2, note: 'Date night or a quiet one' },
   { id: 'squad', label: '3–4', serves: 4, note: 'The core group' },
+  { id: 'gang', label: '5–6', serves: 6, note: 'A proper get-together' },
   { id: 'party', label: '8–10', serves: 10, note: 'Full house' },
 ]

@@ -155,7 +155,7 @@ function PlanCard({ plan, format }) {
     <>
       <header className="sc-top">
         <Wordmark />
-        <span className="sc-meta">{have ? 'Made from our bar' : '2 rounds, sorted'}</span>
+        <span className="sc-meta">{have ? 'Made from our bar' : `${plan.r} round${plan.r > 1 ? 's' : ''}, sorted`}</span>
       </header>
       <div className="sc-plan-head">
         <Sticker text="पार्टी प्लान" />
