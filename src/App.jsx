@@ -259,7 +259,7 @@ function DrinkCard({ drink, tilt, onOpen, zero }) {
         </span>
         <span className="card-meta">
           <span>{drink.time} min</span>
-          <span>{drink.level}</span>
+          <span className="lvl">{drink.level}</span>
           {needs.includes('online') && <span className="warn">Order ahead</span>}
         </span>
       </span>

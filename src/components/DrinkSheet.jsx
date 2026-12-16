@@ -18,6 +18,7 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
   const [tab, setTab] = useState('make')
   const [toast, setToast] = useState('')
   const closeRef = useRef(null)
+  const touch = useRef(null)
   const last = drink.steps.length - 1
   const video = VIDEOS[drink.id]?.[step]
 
@@ -97,7 +98,18 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
         <button ref={closeRef} className="close" onClick={onClose} aria-label="Close recipe">✕</button>
 
         {/* Stage */}
-        <section className="sheet-stage" aria-label="Step-by-step animation">
+        <section
+          className="sheet-stage"
+          aria-label="Step-by-step animation"
+          onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }}
+          onTouchEnd={(e) => {
+            if (!touch.current) return
+            const dx = e.changedTouches[0].clientX - touch.current.x
+            const dy = e.changedTouches[0].clientY - touch.current.y
+            touch.current = null
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1)
+          }}
+        >
           <div className="stage-wrap">
             {video ? (
               <video
@@ -135,6 +147,7 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
               </span>
             ))}
           </div>
+          <p className="swipe-hint" aria-hidden="true">Swipe the glass to move between steps</p>
         </section>
 
         {/* Details */}
@@ -154,7 +167,7 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
           <div className="tabs" role="tablist" aria-label="Recipe sections">
             {[
               ['make', 'Steps'],
-              ['buy', 'Shopping list'],
+              ['buy', <>Shopping<span className="tab-extra"> list</span></>],
               ['taste', 'Flavour'],
             ].map(([id, label]) => (
               <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
