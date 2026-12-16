@@ -4,14 +4,14 @@ import confetti from 'canvas-confetti'
 import PourStage from './PourStage.jsx'
 import FlavourRadar from './FlavourRadar.jsx'
 import { INGREDIENTS, PREP, WHERE } from '../data/ingredients.js'
-import { CITIES } from '../data/drinks.js'
 import { VIDEOS } from '../data/videos.js'
 import { scaled, shoppingText } from '../lib/amounts.js'
-import { stepPrompt } from '../lib/higgsfield.js'
+import { drinkUrl, waLink, drinkText, copyText } from '../lib/share.js'
+import { WaIcon } from './ShareSheet.jsx'
 
 const STEP_MS = 3000
 
-export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew }) {
+export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
   const reduce = useReducedMotion()
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(!reduce)
@@ -25,6 +25,7 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
   useEffect(() => {
     closeRef.current?.focus()
     const onKey = (e) => {
+      if (document.querySelector('.ss')) return
       if (e.key === 'Escape') onClose()
       if (e.key === 'ArrowRight') go(1)
       if (e.key === 'ArrowLeft') go(-1)
@@ -64,12 +65,7 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
   }
 
   async function copy(text, msg) {
-    try {
-      await navigator.clipboard.writeText(text)
-      flash(msg)
-    } catch {
-      flash('Could not reach the clipboard. Select the text and copy it yourself.')
-    }
+    flash((await copyText(text)) ? msg : 'Could not reach the clipboard. Select the text and copy it yourself.')
   }
 
   const prep = drink.prep.map((id) => PREP[id])
@@ -125,10 +121,7 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
               <PourStage drink={drink} step={step} />
             )}
           </div>
-          <div className="caption" aria-live="polite">
-            <span className="caption-num">{step + 1}/{drink.steps.length}</span>
-            <p>{drink.steps[step].t}</p>
-          </div>
+          <p className="sr" aria-live="polite">Step {step + 1} of {drink.steps.length}: {drink.steps[step].t}</p>
           <div className="transport">
             <button onClick={() => go(-1)} disabled={step === 0} aria-label="Previous step">←</button>
             {playing ? (
@@ -153,8 +146,8 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
         {/* Details */}
         <section className="sheet-body">
           <header className="sheet-head">
-            <span className={`sticker ${drink.sticker === 'classic' ? 'latin' : ''}`}>{drink.sticker}</span>
-            <h2 id="sheet-title">{drink.name}{zero && <small> zero-proof</small>}</h2>
+            <span className={`sticker ${/^[a-z]/i.test(drink.sticker) ? `latin ${drink.sticker}` : ''}`}>{drink.sticker}</span>
+            <h2 id="sheet-title">{drink.name}</h2>
             <p className="line">{drink.line}</p>
             <ul className="facts">
               <li>{drink.time} min</li>
@@ -162,6 +155,13 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
               {drink.batch && <li>Batches well</li>}
               {orderAhead && <li className="warn">Order a day ahead</li>}
             </ul>
+            <div className="share-row">
+              <a className="share-btn wa" href={waLink(drinkText(drink))} target="_blank" rel="noopener noreferrer">
+                <WaIcon /> WhatsApp
+              </a>
+              <button className="share-btn" onClick={() => copy(drinkUrl(drink), 'Link copied')}>Copy link</button>
+              <button className="share-btn card-btn" onClick={onShare}>Share card</button>
+            </div>
           </header>
 
           <div className="tabs" role="tablist" aria-label="Recipe sections">
@@ -198,13 +198,6 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
                       <span className="num">{i + 1}</span>
                       <span>{s.t}</span>
                     </button>
-                    <button
-                      className="prompt-btn"
-                      onClick={() => copy(stepPrompt(drink, i), `Step ${i + 1} video prompt copied`)}
-                      title="Copy a Higgsfield prompt that films this step"
-                    >
-                      Copy video prompt
-                    </button>
                   </li>
                 ))}
               </ol>
@@ -232,20 +225,18 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
                 {drink.ingredients.map((row) => {
                   const ing = INGREDIENTS[row[0]]
                   const amt = scaled(row, crew.serves)
-                  const off = zero && ing.spirit
                   return (
-                    <li key={row[0]} className={off ? 'off' : ''}>
+                    <li key={row[0]}>
                       <span className="where" style={{ background: WHERE[ing.where].color }} title={WHERE[ing.where].label}>
                         {WHERE[ing.where].short}
                       </span>
                       <span className="ing-name">
-                        <span className="nm">{ing.name}</span>
-                        {off && <em>{ing.zero}</em>}
-                        {!off && ing.note && <small>{ing.note}</small>}
+                        <span className="nm">{ing.name}{ing.optional && <small> (optional)</small>}</span>
+                        {ing.note && <small>{ing.note}</small>}
                       </span>
                       <span className="amt">
-                        {off ? '—' : amt.main}
-                        {!off && amt.hint && <small>{amt.hint}</small>}
+                        {amt.main}
+                        {amt.hint && <small>{amt.hint}</small>}
                       </span>
                     </li>
                   )
@@ -261,10 +252,10 @@ export default function DrinkSheet({ drink, crew, zero, city, onClose, onCrew })
                   </ul>
                 </div>
               )}
-              <p className="city-note">{CITIES[city].spirits}</p>
+              <p className="city-note">Spirits come from a licensed liquor shop. Quick-commerce apps don’t sell alcohol in most cities.</p>
               <button
                 className="big-btn"
-                onClick={() => copy(shoppingText(drink, crew.serves, zero, CITIES[city].name), 'List copied. Paste it in the group chat.')}
+                onClick={() => copy(shoppingText(drink, crew.serves), 'List copied. Paste it in the group chat.')}
               >
                 Copy list for WhatsApp
               </button>

@@ -1,0 +1,167 @@
+import { DRINKS, CREW } from '../data/drinks.js'
+import { INGREDIENTS, SPIRITS } from '../data/ingredients.js'
+import { scaled } from './amounts.js'
+
+export const LEVELS = ['Easy', 'Medium', 'Hard']
+export const ROUNDS = 2
+const BOTTLE = 750
+
+// Spirit families a drink is built on (vodka, gin, rum, ...)
+export const spiritsOf = (drink) =>
+  [...new Set(drink.ingredients.map(([id]) => INGREDIENTS[id].spirit).filter(Boolean))]
+
+export function filterDrinks({ vibes = [], spirits = [], levels = [] }) {
+  return DRINKS
+    .filter((d) => vibes.every((k) => d.flavor[k] >= 3))
+    .filter((d) => !spirits.length || spiritsOf(d).some((s) => spirits.includes(s)))
+    .filter((d) => !levels.length || levels.includes(d.level))
+    .map((d) => ({ d, score: vibes.reduce((s, k) => s + d.flavor[k], 0) }))
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.d)
+}
+
+// ---------- "I have the booze": what can I make? ----------
+
+function missingFor(drink, owned) {
+  const missing = []
+  for (const [id] of drink.ingredients) {
+    const ing = INGREDIENTS[id]
+    if (ing.optional || ing.where === 'kitchen' || owned.has(id)) continue
+    // A bottle only stands in for one of its own family (dark rum for white rum, not vodka for tequila)
+    const alts = (ing.alt || []).filter((a) => ing.where !== 'liquor' || (a !== '__kitchen' && (INGREDIENTS[a].where !== 'liquor' || INGREDIENTS[a].spirit === ing.spirit)))
+    if (alts.includes('__kitchen') || alts.some((a) => owned.has(a))) continue
+    missing.push(id)
+  }
+  return missing
+}
+
+export function fromInventory(ownedIds) {
+  const owned = new Set(ownedIds)
+  const ready = []
+  const almost = []
+  const unlocks = {}
+  for (const d of DRINKS) {
+    const missing = missingFor(d, owned)
+    const liquor = missing.filter((id) => INGREDIENTS[id].where === 'liquor')
+    const rest = missing.filter((id) => INGREDIENTS[id].where !== 'liquor')
+    if (!missing.length) ready.push({ d, missing })
+    else if (!liquor.length && rest.length <= 3) almost.push({ d, missing })
+    else if (liquor.length === 1 && rest.length <= 2) {
+      ;(unlocks[liquor[0]] ||= []).push({ d, missing: rest })
+    }
+  }
+  const buy = Object.entries(unlocks)
+    .map(([id, list]) => ({ id, drinks: list }))
+    .sort((a, b) => b.drinks.length - a.drinks.length)
+    .slice(0, 3)
+  return { ready, almost: almost.sort((a, b) => a.missing.length - b.missing.length), buy }
+}
+
+// ---------- "I need to buy": what should we make? ----------
+
+export function recommend({ vibes = [], spirits = [], effort = 'any', style = 'mix', count = 5 }) {
+  const allowed = effort === 'Easy' ? ['Easy'] : effort === 'Medium' ? ['Easy', 'Medium'] : LEVELS
+  const pool = DRINKS
+    .filter((d) => allowed.includes(d.level))
+    .filter((d) => !spirits.length || spiritsOf(d).some((s) => spirits.includes(s)))
+    .map((d) => {
+      const vibe = vibes.length ? vibes.reduce((s, k) => s + d.flavor[k], 0) / vibes.length : 3
+      const styleBonus = style === 'mix'
+        ? (d.category === 'desi' ? 0.6 : d.category === 'classic' ? 0.3 : 0)
+        : d.category === style ? 2 : 0
+      const effortBonus = effort === 'Hard' && d.level === 'Hard' ? 1 : 0
+      return { d, score: vibe + styleBonus + effortBonus }
+    })
+    .sort((a, b) => b.score - a.score)
+
+  // Keep variety: at most 2 drinks per spirit family unless the person picked spirits
+  const picked = []
+  const perSpirit = {}
+  for (const { d } of pool) {
+    const fam = spiritsOf(d)[0]
+    if (!spirits.length && (perSpirit[fam] || 0) >= 2) continue
+    picked.push(d)
+    perSpirit[fam] = (perSpirit[fam] || 0) + 1
+    if (picked.length >= count) break
+  }
+  return picked
+}
+
+// ---------- Combined shopping list for several drinks ----------
+
+export function shoppingFor(drinks, serves, { skip = [] } = {}) {
+  if (!drinks.length) return { groups: {}, total: 0, each: 0 }
+  const total = serves * ROUNDS
+  const each = Math.ceil(total / drinks.length)
+  const sums = {}
+  for (const d of drinks) {
+    for (const [id, amount, unit] of d.ingredients) {
+      if (id === 'ice' || skip.includes(id)) continue
+      const key = `${id}|${unit}`
+      sums[key] = sums[key] || { id, unit, amount: 0 }
+      sums[key].amount += amount * each
+    }
+  }
+  const groups = { liquor: [], qc: [], online: [], kitchen: [] }
+  for (const { id, unit, amount } of Object.values(sums)) {
+    const ing = INGREDIENTS[id]
+    let amt = scaled([id, amount, unit], 1)
+    if (ing.where === 'liquor' && unit === 'ml') {
+      const bottles = Math.ceil(amount / BOTTLE)
+      amt = { main: `${bottles} bottle${bottles > 1 ? 's' : ''}`, hint: `${amount} ml` }
+    }
+    groups[ing.where].push({ id, name: ing.name, ...amt })
+  }
+  if (!skip.includes('ice')) {
+    const kg = Math.max(1, Math.ceil(total * 0.3 * 2) / 2)
+    groups.qc.push({ id: 'ice', name: 'Ice', main: `${kg} kg`, hint: `about ${Math.ceil(kg)} bag${kg > 1 ? 's' : ''}` })
+  }
+  return { groups, total, each }
+}
+
+const PLAN_SIZE = { duo: 3, squad: 4, party: 5 }
+
+export const crewById = (id) => CREW.find((c) => c.id === id) || CREW[1]
+
+export function tipsFor(drinks) {
+  const fams = [...new Set(drinks.flatMap(spiritsOf))]
+  return SPIRITS.filter((s) => fams.includes(s.key))
+}
+
+// ---------- Plans in links ----------
+// A plan travels in the URL as #plan-<base64url JSON>
+
+export function encodePlan(plan) {
+  const json = JSON.stringify(plan)
+  const b64 = btoa(unescape(encodeURIComponent(json)))
+  return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
+export function decodePlan(code) {
+  try {
+    const b64 = code.replace(/-/g, '+').replace(/_/g, '/')
+    const json = decodeURIComponent(escape(atob(b64)))
+    const p = JSON.parse(json)
+    return p && (p.m === 'have' || p.m === 'buy') ? p : null
+  } catch {
+    return null
+  }
+}
+
+// Everything the result screen and share card need, from the saved answers
+export function buildPlan(answers) {
+  const crew = crewById(answers.c)
+  if (answers.m === 'have') {
+    const owned = [...(answers.s || []), ...(answers.x || [])]
+    const inv = fromInventory(owned)
+    // The shareable menu: everything ready now, plus a few that need just one thing from a quick app
+    const extra = inv.almost.filter((r) => r.missing.length === 1).slice(0, 4)
+    const drinks = [...inv.ready.map((r) => r.d), ...extra.map((r) => r.d)]
+    const toBuy = [...new Set(extra.flatMap((r) => r.missing))]
+    return { ...answers, crew, inv, drinks, ready: inv.ready.length, toBuy }
+  }
+  const drinks = answers.d?.length
+    ? answers.d.map((id) => DRINKS.find((x) => x.id === id)).filter(Boolean)
+    : recommend({ vibes: answers.v, spirits: answers.sp, effort: answers.e, style: answers.st, count: PLAN_SIZE[crew.id] || 4 })
+  return { ...answers, crew, drinks, shop: shoppingFor(drinks, crew.serves), tips: tipsFor(drinks) }
+}

@@ -1,6 +1,6 @@
 # houseBARty
 
-House-party cocktails you can make in India: 12 desi favourites and 4 classics, scaled for 1–2, 3–4 or 8–10 people, with a step-by-step pour animation for every recipe.
+House-party cocktails you can make in India: 19 desi favourites, 7 classics and 8 quick highballs, scaled for 1–2, 3–4 or 8–10 people, with a step-by-step pour animation for every recipe, a party planner, and share cards for WhatsApp and Instagram.
 
 ## Run it
 
@@ -13,13 +13,22 @@ Then open http://localhost:5173.
 
 ## What's inside
 
-- `src/data/drinks.js`: recipes, flavour scores (0–5), crew sizes, city notes
-- `src/data/ingredients.js`: every ingredient, where to buy it (quick-commerce app, liquor shop, Amazon/BigBasket, kitchen), swaps, zero-proof replacements and prep recipes
+- `src/data/drinks.js`: recipes, flavour scores (0–5), effort level, crew sizes
+- `src/data/ingredients.js`: every ingredient, where to buy it (quick-commerce app, liquor shop, Amazon/BigBasket, kitchen), swaps, stand-ins for the planner, spirit tips and prep recipes
+- `src/lib/match.js`: filters, the planner's "what can I make from my bar" and "what should I buy" logic, and plan links
+- `src/components/Planner.jsx`: the party planner
+- `src/components/ShareCard.jsx`, `ShareSheet.jsx`, `src/lib/share.js`: share cards, WhatsApp messages and links
 - `src/components/PourStage.jsx`: the SVG pour animation. Each step's action (rim, muddle, ice, pour, top, shake, strain, blend, stir, garnish, chill) has its own animation
 - `src/components/FlavourRadar.jsx`: the flavour radar
 - `src/components/DrinkSheet.jsx`: the recipe view (steps, shopping list, flavour)
 
 To add a drink, add an object to `DRINKS`. The animation, shopping list and card are all built from the data.
+
+## Sharing and link previews
+
+Shared drink links go to `d/<drink-id>/`, a tiny page written by `npm run build` (see `scripts/share-pages.mjs`). It carries the drink's preview image for WhatsApp and forwards to the drink in the app. The site address comes from `VITE_SITE_URL` in `.env`.
+
+The preview images in `public/og/` are drawn by `npm run og` (needs Playwright with Chromium). Run it again after adding a drink or changing how one looks.
 
 ## Higgsfield videos
 

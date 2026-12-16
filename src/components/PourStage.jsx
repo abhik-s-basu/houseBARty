@@ -545,6 +545,31 @@ function Garnish({ type, g, slot, animate, surface }) {
           {[-10, 4, -2].map((x, i) => <ellipse key={i} cx={x + i * 4} cy={12 + i * 8} rx="2" ry="3.5" fill={INK} />)}
         </g>,
       )
+    case 'pineapple':
+      return wrap(
+        <g transform={`translate(${at.x} ${at.y})`}>
+          <path d="M-6 -18 L-14 -40 M0 -18 L0 -44 M6 -18 L14 -40" stroke="#1E7A3A" strokeWidth="6" strokeLinecap="round" />
+          <path d="M-30 -14 L30 -14 L0 34 Z" fill="#F7D85A" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M-30 -14 L30 -14" stroke="#E0A526" strokeWidth="6" />
+          {[-12, 0, 12].map((x) => <circle key={x} cx={x / 2} cy={x === 0 ? 4 : -4} r="2.2" fill="#C8891A" />)}
+        </g>,
+      )
+    case 'beans':
+      return (
+        <g>
+          {[-22, 0, 22].map((dx, i) => (
+            <motion.g
+              key={i}
+              initial={animate ? { y: -80, opacity: 0 } : false}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.3 + i * 0.15, type: 'spring', stiffness: 200, damping: 14 }}
+            >
+              <ellipse cx={200 + dx} cy={surface - 2} rx="9" ry="6" fill="#3A1F12" stroke={INK} strokeWidth="2" transform={`rotate(${dx} ${200 + dx} ${surface - 2})`} />
+              <path d={`M${194 + dx} ${surface - 2} Q ${200 + dx} ${surface - 6} ${206 + dx} ${surface - 2}`} stroke="#8B4A23" strokeWidth="1.5" fill="none" />
+            </motion.g>
+          ))}
+        </g>
+      )
     case 'pista':
       return (
         <g>

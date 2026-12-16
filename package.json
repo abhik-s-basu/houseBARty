@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/share-pages.mjs",
     "preview": "vite preview",
-    "prompts": "node scripts/higgsfield-prompts.mjs"
+    "prompts": "node scripts/higgsfield-prompts.mjs",
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource/yatra-one": "^5.3.1",
     "canvas-confetti": "^1.9.4",
+    "html-to-image": "^1.11.13",
     "motion": "^12.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

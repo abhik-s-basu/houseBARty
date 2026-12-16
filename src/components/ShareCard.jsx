@@ -1,0 +1,237 @@
+import { forwardRef } from 'react'
+import PourStage from './PourStage.jsx'
+import { FLAVOR_AXES, DRINKS } from '../data/drinks.js'
+import { INGREDIENTS, WHERE } from '../data/ingredients.js'
+import { scaled } from '../lib/amounts.js'
+import { SITE_URL } from '../lib/share.js'
+
+export const FORMATS = {
+  post: { w: 1080, h: 1350, label: 'Post 4:5' },
+  story: { w: 1080, h: 1920, label: 'Story 9:16' },
+  og: { w: 1200, h: 630, label: 'Link preview' },
+}
+
+const shortUrl = (path = '') => (SITE_URL + path).replace(/^https?:\/\//, '').replace(/\/$/, '')
+
+const Wordmark = () => (
+  <span className="sc-word">house<b>BAR</b>ty</span>
+)
+
+const Sticker = ({ text }) => (
+  <span className={`sc-sticker ${/^[a-z]/i.test(text) ? 'latin' : ''}`}>{text}</span>
+)
+
+function Bars({ drink }) {
+  return (
+    <div className="sc-bars">
+      {FLAVOR_AXES.map((a) => (
+        <span key={a.key}>
+          <span className="sc-bar"><i style={{ height: `${Math.max(drink.flavor[a.key], 0.3) * 20}%`, background: a.color }} /></span>
+          <small>{a.label === 'Spirit-forward' ? 'Strong' : a.label}</small>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function Art({ drink, size }) {
+  return (
+    <span className="sc-art" style={{ width: size, height: size, '--d2': drink.color2 }}>
+      <PourStage drink={drink} mode="static" />
+    </span>
+  )
+}
+
+function Ingredients({ drink }) {
+  return (
+    <ul className="sc-ings">
+      {drink.ingredients.filter(([id]) => !INGREDIENTS[id].optional).map((row) => (
+        <li key={row[0]}>
+          <span>{INGREDIENTS[row[0]].name}</span>
+          <b>{row[0] === 'ice' ? 'lots' : scaled(row, 1).main}</b>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Steps({ drink, size }) {
+  return (
+    <ol className="sc-steps" style={{ fontSize: size }}>
+      {drink.steps.map((s, i) => (
+        <li key={i}><span className="sc-num">{i + 1}</span><span>{s.t}</span></li>
+      ))}
+    </ol>
+  )
+}
+
+// ---------- one drink ----------
+
+function DrinkCard({ drink, format }) {
+  const chars = drink.steps.reduce((s, x) => s + x.t.length, 0) + drink.steps.length * 30
+  const url = shortUrl(`d/${drink.id}/`)
+  if (format === 'og') {
+    return (
+      <>
+        <Art drink={drink} size={470} />
+        <div className="sc-og-copy">
+          <Wordmark />
+          <Sticker text={drink.sticker} />
+          <h1 className="sc-name">{drink.name}</h1>
+          <p className="sc-line">{drink.line}</p>
+          <p className="sc-chips">
+            {drink.ingredients.filter(([id]) => id !== 'ice' && !INGREDIENTS[id].optional).slice(0, 5).map(([id]) => (
+              <span key={id}>{INGREDIENTS[id].name}</span>
+            ))}
+          </p>
+          <span className="sc-meta">{drink.time} min · {drink.level} · tap for the pour animation</span>
+        </div>
+      </>
+    )
+  }
+  const story = format === 'story'
+  return (
+    <>
+      <header className="sc-top">
+        <Wordmark />
+        <span className="sc-meta">{drink.time} min · {drink.level}</span>
+      </header>
+      <div className="sc-hero">
+        <div className="sc-hero-copy">
+          <Sticker text={drink.sticker} />
+          <h1 className="sc-name">{drink.name}</h1>
+          <p className="sc-line">{drink.line}</p>
+          <Bars drink={drink} />
+        </div>
+        <Art drink={drink} size={story ? 400 : 380} />
+      </div>
+      <div className="sc-panel">
+        <div>
+          <h2>You need <small>1 drink</small></h2>
+          <Ingredients drink={drink} />
+        </div>
+        <div>
+          <h2>Make it</h2>
+          <Steps drink={drink} size={story ? (chars > 520 ? 23 : chars > 400 ? 25 : 27) : chars > 430 ? 19 : chars > 330 ? 20 : chars > 250 ? 22 : 25} />
+        </div>
+      </div>
+      <footer className="sc-foot">
+        <span className="sc-url">{url}</span>
+        <span>Watch the pour →</span>
+      </footer>
+    </>
+  )
+}
+
+// ---------- a party plan ----------
+
+function PlanCard({ plan, format }) {
+  const drinks = plan.drinks.slice(0, 6)
+  const more = plan.drinks.length - drinks.length
+  const have = plan.m === 'have'
+  const bar = have ? [...(plan.s || []), ...(plan.x || [])].map((id) => INGREDIENTS[id]?.name).filter(Boolean) : []
+  const liquor = !have ? plan.shop.groups.liquor || [] : []
+  const quick = have
+    ? (plan.toBuy || []).map((id) => INGREDIENTS[id].name)
+    : [...(plan.shop.groups.qc || []), ...(plan.shop.groups.online || [])].map((x) => x.name)
+
+  if (format === 'og') {
+    return (
+      <>
+        <div className="sc-og-copy">
+          <Wordmark />
+          <Sticker text="पार्टी प्लान" />
+          <h1 className="sc-name">Party for {plan.crew.label}</h1>
+          <p className="sc-line">{plan.drinks.length} cocktails, {have ? 'made from what’s already in the bar' : 'with the full shopping list'}.</p>
+        </div>
+        <div className="sc-og-glasses">
+          {drinks.slice(0, 4).map((d) => <Art key={d.id} drink={d} size={230} />)}
+        </div>
+      </>
+    )
+  }
+
+  return (
+    <>
+      <header className="sc-top">
+        <Wordmark />
+        <span className="sc-meta">{have ? 'Made from our bar' : '2 rounds, sorted'}</span>
+      </header>
+      <div className="sc-plan-head">
+        <Sticker text="पार्टी प्लान" />
+        <h1 className="sc-name">Party for {plan.crew.label}</h1>
+        <p className="sc-line">
+          {have && plan.ready < plan.drinks.length
+            ? <>{plan.ready} ready to pour, {plan.drinks.length - plan.ready} more after a quick-app run.</>
+            : <>{plan.drinks.length} cocktail{plan.drinks.length === 1 ? '' : 's'} on the menu tonight.</>}
+        </p>
+      </div>
+      <ul className="sc-menu">
+        {drinks.map((d) => (
+          <li key={d.id} style={{ '--d': d.color, '--d2': d.color2 }}>
+            <span className="sc-mini"><PourStage drink={d} mode="static" /></span>
+            <b>{d.name}</b>
+            <small>{d.level} · {d.time} min</small>
+          </li>
+        ))}
+        {more > 0 && <li className="sc-more"><b>+{more} more</b></li>}
+      </ul>
+      <div className="sc-panel sc-plan-panel">
+        {have ? (
+          <>
+            <div><h2>In the bar</h2><p className="sc-list">{bar.join(' · ')}</p></div>
+            {quick.length > 0 && <div><h2>Grab from a quick app</h2><p className="sc-list">{quick.join(' · ')}</p></div>}
+          </>
+        ) : (
+          <>
+            <div>
+              <h2><span className="sc-where" style={{ background: WHERE.liquor.color }}>Liquor shop</span></h2>
+              <ul className="sc-ings">{liquor.map((x) => <li key={x.id}><span>{x.name}</span><b>{x.main}</b></li>)}</ul>
+            </div>
+            <div>
+              <h2><span className="sc-where" style={{ background: WHERE.qc.color }}>Quick app</span></h2>
+              <p className="sc-list">{quick.join(' · ')}</p>
+            </div>
+          </>
+        )}
+      </div>
+      <footer className="sc-foot">
+        <span className="sc-url">{shortUrl()}</span>
+        <span>Plan yours →</span>
+      </footer>
+    </>
+  )
+}
+
+// ---------- the site itself (link preview for the home page) ----------
+
+function HomeCard() {
+  const picks = ['minty-jamun-limonata', 'kala-khatta-slush', 'aam-panna-mojito'].map((id) => DRINKS.find((d) => d.id === id))
+  return (
+    <>
+      <div className="sc-og-copy">
+        <span className="sc-word sc-word-big">house<b>BAR</b>ty</span>
+        <h1 className="sc-name">What are we pouring tonight?</h1>
+        <p className="sc-line">House-party cocktails for India, scaled for your crew, with a party planner and pour-by-pour animations.</p>
+      </div>
+      <div className="sc-og-glasses sc-home-glasses">
+        {picks.map((d) => <Art key={d.id} drink={d} size={250} />)}
+      </div>
+    </>
+  )
+}
+
+const ShareCard = forwardRef(function ShareCard({ kind, drink, plan, format = 'post' }, ref) {
+  const { w, h } = FORMATS[format]
+  const accent = kind === 'drink' ? drink.color : '#FF3D8B'
+  return (
+    <div ref={ref} className={`sc sc-${format} sc-${kind}`} style={{ width: w, height: h, '--accent': accent }}>
+      <span className="sc-glow" aria-hidden="true" />
+      {kind === 'drink' && <DrinkCard drink={drink} format={format} />}
+      {kind === 'plan' && <PlanCard plan={plan} format={format} />}
+      {kind === 'home' && <HomeCard />}
+    </div>
+  )
+})
+
+export default ShareCard

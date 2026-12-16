@@ -24,23 +24,25 @@ export function scaled([id, amount, unit], count) {
     if (id === 'lime') hint = `≈ ${Math.ceil(n / 20)} nimbu`
     return { main, hint }
   }
+  if (id === 'mint' && n > 24) {
+    const b = Math.ceil(n / 40)
+    return { main: `${b} bunch${b > 1 ? 'es' : ''}`, hint: `about ${n} leaves` }
+  }
   if (unit === 'tsp' && n >= 3) return { main: `${half(n / 3)} tbsp`, hint: null }
   if (unit === 'tbsp' || unit === 'tsp') return { main: `${half(n)} ${unit}`, hint: null }
   if (unit === 'pinch') return { main: n === 1 ? 'a pinch' : n <= 4 ? `${n} pinches` : `${half(n / 8)} tsp`, hint: null }
   return { main: `${nice(n)} ${unit}`, hint: null }
 }
 
-export function shoppingText(drink, count, zero, cityName) {
+export function shoppingText(drink, count) {
   const groups = {}
   drink.ingredients.forEach((row) => {
     const ing = INGREDIENTS[row[0]]
-    if (zero && ing.spirit) return
-    const key = ing.where
     const amt = scaled(row, count)
-    ;(groups[key] ||= []).push(`• ${ing.name}: ${amt.main}${amt.hint ? ` (${amt.hint})` : ''}`)
+    ;(groups[ing.where] ||= []).push(`• ${ing.name}: ${amt.main}${amt.hint ? ` (${amt.hint})` : ''}${ing.optional ? ' (optional)' : ''}`)
   })
   const label = { liquor: 'Liquor shop', qc: 'Blinkit / Zepto / Instamart', online: 'Order a day ahead (Amazon / BigBasket)', kitchen: 'From the kitchen' }
-  const lines = [`🍹 ${drink.name}${zero ? ' (zero-proof)' : ''} for ${count} — houseBARty${cityName ? `, ${cityName}` : ''}`, '']
+  const lines = [`🍹 ${drink.name} for ${count} — houseBARty`, '']
   ;['liquor', 'qc', 'online', 'kitchen'].forEach((k) => {
     if (groups[k]) lines.push(`${label[k]}`, ...groups[k], '')
   })

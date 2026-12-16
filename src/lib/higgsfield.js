@@ -15,10 +15,15 @@ const ACTION = {
 }
 
 const HUE = {
-  'minty-jamun-limonata': 'deep jamun purple', 'old-monk-masala-cola': 'dark cola brown', 'kala-khatta-slush': 'inky purple-black slush',
+  'minty-jamun-limonata': 'deep jamun purple', 'masala-rum-cola': 'dark cola brown', 'kala-khatta-slush': 'inky purple-black slush',
   'aam-panna-mojito': 'pale raw-mango green', 'kokum-gin-fizz': 'bright kokum pink', 'amrood-mirchi-margarita': 'soft guava pink',
   'shikanji-gnt': 'cloudy pale lime', 'thandai-white-russian': 'creamy saffron-beige', 'chai-old-fashioned': 'amber chai brown',
   'meetha-paan-smash': 'fresh leaf green', 'tarbooz-chaat-cooler': 'watermelon red', 'imli-whisky-sour': 'tamarind brown',
+  'jaljeera-gin-fizz': 'cloudy jaljeera green', 'nariyal-paani-rum-cooler': 'clear coconut-water white', 'aam-mirchi-cooler': 'sunny mango orange',
+  'pineapple-ginger-rum-punch': 'golden pineapple yellow', 'masala-sangria': 'deep wine red with fruit pieces', 'gulab-gin-sour': 'rose pink with a white foam top',
+  'filter-kaapi-espresso-martini': 'dark coffee brown with a creamy crema top', 'moscow-mule': 'pale ginger gold', 'pina-colada': 'creamy pineapple white',
+  cosmopolitan: 'bright cranberry pink', 'gin-and-tonic': 'sparkling clear', 'rum-and-cola': 'dark cola brown', 'vodka-lime-soda': 'sparkling clear lime',
+  'whisky-soda': 'pale amber', 'whisky-ginger': 'amber gold', screwdriver: 'sunny orange', 'vodka-lemonade': 'pale lemon', 'desi-paloma': 'blush pink',
   mojito: 'clear pale green', margarita: 'pale lime yellow', 'long-island-iced-tea': 'iced-tea brown', negroni: 'ruby red',
 }
 

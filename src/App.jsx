@@ -2,8 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import PourStage from './components/PourStage.jsx'
 import DrinkSheet from './components/DrinkSheet.jsx'
-import { DRINKS, FLAVOR_AXES, CREW, CITIES } from './data/drinks.js'
-import { INGREDIENTS, WHERE } from './data/ingredients.js'
+import Planner from './components/Planner.jsx'
+import ShareSheet from './components/ShareSheet.jsx'
+import { DRINKS, FLAVOR_AXES, CREW } from './data/drinks.js'
+import { INGREDIENTS, WHERE, SPIRITS } from './data/ingredients.js'
+import { LEVELS, filterDrinks, encodePlan, decodePlan } from './lib/match.js'
+import { drinkText, drinkUrl, planText, planUrl, stripPlan } from './lib/share.js'
 
 const save = (k, v) => {
   try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage unavailable */ }
@@ -12,20 +16,38 @@ const stored = (k, d) => {
   try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d }
 }
 
+// #plan, #plan-<code> or #<drink-id>
+function readHash() {
+  const h = decodeURIComponent(location.hash.slice(1))
+  if (h === 'plan') return { planner: { initial: null } }
+  if (h.startsWith('plan-')) return { planner: { initial: decodePlan(h.slice(5)) } }
+  if (DRINKS.some((d) => d.id === h)) return { drink: h }
+  return {}
+}
+
+const clearHash = () => {
+  try { history.replaceState(null, '', location.pathname + location.search) } catch { location.hash = '' }
+}
+
+const latin = (s) => /^[a-z]/i.test(s)
+
 export default function App() {
+  const first = useMemo(readHash, [])
   const [crewId, setCrewId] = useState(() => stored('hb-crew', 'squad'))
-  const [city, setCity] = useState(() => stored('hb-city', 'delhi'))
-  const [zero, setZero] = useState(() => stored('hb-zero', false))
-  const [vibes, setVibes] = useState([])
-  const [openId, setOpenId] = useState(() => location.hash.slice(1) || null)
-  const [aged, setAged] = useState(() => stored('hb-age', false))
+  const [filters, setFilters] = useState({ vibes: [], spirits: [], levels: [] })
+  const [openId, setOpenId] = useState(first.drink || null)
+  const [planner, setPlanner] = useState(first.planner || null)
+  const [share, setShare] = useState(null)
+  const [welcome, setWelcome] = useState(() => !stored('hb-welcomed', false) && !location.hash)
 
   useEffect(() => save('hb-crew', crewId), [crewId])
-  useEffect(() => save('hb-city', city), [city])
-  useEffect(() => save('hb-zero', zero), [zero])
 
   useEffect(() => {
-    const onHash = () => setOpenId(location.hash.slice(1) || null)
+    const onHash = () => {
+      const r = readHash()
+      setOpenId(r.drink || null)
+      if (r.planner) setPlanner(r.planner)
+    }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
@@ -33,64 +55,53 @@ export default function App() {
   const crew = { ...CREW.find((c) => c.id === crewId), options: CREW }
   const open = DRINKS.find((d) => d.id === openId)
 
-  const openDrink = (id) => { location.hash = id }
-  const close = () => {
-    try { history.replaceState(null, '', location.pathname + location.search) } catch { location.hash = '' }
-    setOpenId(null)
+  // From the menu a drink gets its own address; from inside the planner it opens on top
+  const openDrink = (id) => { if (planner) setOpenId(id); else location.hash = id }
+  const closeDrink = () => { if (!planner) clearHash(); setOpenId(null) }
+  const openPlanner = () => { setWelcome(false); save('hb-welcomed', true); setPlanner({ initial: null }) }
+  const closePlanner = () => { clearHash(); setPlanner(null) }
+  const onPlan = (answers) => {
+    try { history.replaceState(null, '', answers ? `#plan-${encodePlan(answers)}` : '#plan') } catch { /* ignore */ }
   }
 
-  const toggleVibe = (k) => setVibes((v) => (v.includes(k) ? v.filter((x) => x !== k) : [...v, k]))
-
-  const matches = useMemo(() => {
-    const list = DRINKS.filter((d) => vibes.every((k) => d.flavor[k] >= 3))
-    return list
-      .map((d) => ({ d, score: vibes.reduce((s, k) => s + d.flavor[k], 0) }))
-      .sort((a, b) => b.score - a.score)
-      .map((x) => x.d)
-  }, [vibes])
-
-  const desi = matches.filter((d) => d.category === 'desi')
-  const classic = matches.filter((d) => d.category === 'classic')
+  const matches = useMemo(() => filterDrinks(filters), [filters])
+  const shelves = [
+    ['desi', 'Desi house-party hits', 'Built from things you can buy at a kirana, a quick-commerce app and a liquor shop.'],
+    ['classic', 'Classics, India edition', 'The ones everyone knows, with swaps for the bottles you can’t find here.'],
+    ['call', 'Quick pours', 'One spirit, one mixer, lots of ice. What most house parties actually run on.'],
+  ]
 
   return (
     <>
       <a className="skip" href="#menu">Skip to the drinks</a>
       <header className="top">
-        <a className="wordmark" href="#" onClick={(e) => { e.preventDefault(); close(); scrollTo({ top: 0, behavior: 'smooth' }) }}>
+        <a className="wordmark" href="#" onClick={(e) => { e.preventDefault(); closeDrink(); scrollTo({ top: 0, behavior: 'smooth' }) }}>
           house<b>BAR</b>ty
         </a>
-        <div className="top-controls">
-          <label className="city">
-            <span className="sr">City</span>
-            <select value={city} onChange={(e) => setCity(e.target.value)}>
-              {Object.entries(CITIES).map(([id, c]) => <option key={id} value={id}>{c.name}</option>)}
-            </select>
-          </label>
-          <button className={`zero ${zero ? 'on' : ''}`} aria-pressed={zero} onClick={() => setZero(!zero)}>
-            <span className="knob" aria-hidden="true" />
-            Zero-proof
-          </button>
-        </div>
+        <button className="plan-btn" onClick={openPlanner}>
+          <span className="plan-dot" aria-hidden="true" />
+          Plan my party
+        </button>
       </header>
 
-      <Hero crewId={crewId} setCrewId={setCrewId} vibes={vibes} toggleVibe={toggleVibe} onOpen={openDrink} />
+      <Hero crewId={crewId} setCrewId={setCrewId} onOpen={openDrink} onPlan={openPlanner} />
 
       <main id="menu" className="menu">
+        <FilterBar filters={filters} setFilters={setFilters} count={matches.length} />
+
         <AnimatePresence initial={false}>
           {matches.length === 0 && (
             <motion.div className="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <p>Nothing ticks every box. Drop a vibe to see more.</p>
-              <button className="big-btn" onClick={() => setVibes([])}>Clear vibes</button>
+              <p>Nothing ticks every box. Drop a filter to see more.</p>
+              <button className="big-btn" onClick={() => setFilters({ vibes: [], spirits: [], levels: [] })}>Clear filters</button>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {desi.length > 0 && (
-          <Shelf title="Desi house-party hits" sub="Built from things you can buy at a kirana, a quick-commerce app and a liquor shop." drinks={desi} onOpen={openDrink} zero={zero} />
-        )}
-        {classic.length > 0 && (
-          <Shelf title="Classics, India edition" sub="The ones everyone knows, with swaps for the bottles you can’t find here." drinks={classic} onOpen={openDrink} zero={zero} />
-        )}
+        {shelves.map(([cat, title, sub]) => {
+          const list = matches.filter((d) => d.category === cat)
+          return list.length > 0 && <Shelf key={cat} title={title} sub={sub} drinks={list} onOpen={openDrink} />
+        })}
 
         <section className="where-key" aria-label="Where to buy">
           <h2>Where it all comes from</h2>
@@ -99,7 +110,7 @@ export default function App() {
               <li key={k}>
                 <span className="where" style={{ background: w.color }}>{w.short}</span>
                 <span>{k === 'qc' && 'Mixers, juice, mint, nimbu, ice. Delivered in 10–15 minutes.'}
-                  {k === 'liquor' && CITIES[city].spirits}
+                  {k === 'liquor' && 'Spirits, wine and liqueurs from a licensed shop. Quick-commerce apps don’t sell alcohol in most cities.'}
                   {k === 'online' && 'Jamun and kokum syrups. Order a day or two before the party.'}
                   {k === 'kitchen' && 'Kala namak, jeera, chaat masala and the syrups you make at home.'}</span>
               </li>
@@ -110,22 +121,58 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        <p><strong>Drink responsibly.</strong> {CITIES[city].age} Don’t drink and drive; book the cab before the second round.</p>
-        <p className="small">Availability and prices checked December 2026 and they change often, so confirm in your app with your pincode.</p>
+        <p><strong>Drink responsibly.</strong> The legal drinking age depends on your state, from 18 to 25. Don’t drink and drive; book the cab before the second round.</p>
+        <p className="small">Availability checked December 2026 and it changes often, so confirm in your app with your pincode.</p>
       </footer>
 
       <AnimatePresence>
-        {open && (
-          <DrinkSheet key={open.id} drink={open} crew={crew} zero={zero} city={city} onClose={close} onCrew={setCrewId} />
+        {planner && (
+          <Planner
+            key="planner"
+            initial={planner.initial}
+            crewId={crewId}
+            onClose={closePlanner}
+            onOpenDrink={openDrink}
+            onPlan={onPlan}
+            onShare={(plan) => setShare({ kind: 'plan', plan })}
+          />
         )}
       </AnimatePresence>
 
       <AnimatePresence>
-        {!aged && (
-          <AgeGate
-            city={city}
-            onYes={() => { setAged(true); save('hb-age', true) }}
-            onNo={() => { setAged(true); setZero(true); save('hb-age', true) }}
+        {open && (
+          <DrinkSheet
+            key={open.id}
+            drink={open}
+            crew={crew}
+            onClose={closeDrink}
+            onCrew={setCrewId}
+            onShare={() => setShare({ kind: 'drink', drink: open })}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {share && (
+          <ShareSheet
+            key="share"
+            kind={share.kind}
+            drink={share.drink}
+            plan={share.plan}
+            title={share.kind === 'drink' ? share.drink.name : 'your party plan'}
+            text={share.kind === 'drink' ? drinkText(share.drink) : planText(share.plan)}
+            url={share.kind === 'drink' ? drinkUrl(share.drink) : planUrl(stripPlan(share.plan))}
+            fileName={share.kind === 'drink' ? share.drink.id : 'housebarty-party-plan'}
+            onClose={() => setShare(null)}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {welcome && (
+          <Welcome
+            onYes={openPlanner}
+            onNo={() => { setWelcome(false); save('hb-welcomed', true) }}
           />
         )}
       </AnimatePresence>
@@ -133,7 +180,7 @@ export default function App() {
   )
 }
 
-function Hero({ crewId, setCrewId, vibes, toggleVibe, onOpen }) {
+function Hero({ crewId, setCrewId, onOpen, onPlan }) {
   const reduce = useReducedMotion()
   const featured = DRINKS[0]
   const n = featured.steps.length
@@ -164,25 +211,10 @@ function Hero({ crewId, setCrewId, vibes, toggleVibe, onOpen }) {
           </div>
         </fieldset>
 
-        <fieldset className="vibes">
-          <legend>Pick a vibe <span>(choose as many as you like)</span></legend>
-          <div className="chips">
-            {FLAVOR_AXES.map((ax) => {
-              const on = vibes.includes(ax.key)
-              return (
-                <button
-                  key={ax.key}
-                  className={`chip ${on ? 'on' : ''}`}
-                  aria-pressed={on}
-                  style={{ '--c': ax.color }}
-                  onClick={() => toggleVibe(ax.key)}
-                >
-                  {ax.vibe !== ax.label ? <><b>{ax.vibe}</b> {ax.label.toLowerCase()}</> : <b>{ax.label}</b>}
-                </button>
-              )
-            })}
-          </div>
-        </fieldset>
+        <div className="hero-cta">
+          <button className="big-btn" onClick={onPlan}>Help me plan a party</button>
+          <a className="hero-browse" href="#menu">or browse all {DRINKS.length} drinks ↓</a>
+        </div>
       </div>
 
       <button className="hero-stage" onClick={() => onOpen(featured.id)} aria-label={`Open ${featured.name}`}>
@@ -209,7 +241,40 @@ function Hero({ crewId, setCrewId, vibes, toggleVibe, onOpen }) {
   )
 }
 
-function Shelf({ title, sub, drinks, onOpen, zero }) {
+function FilterBar({ filters, setFilters, count }) {
+  const flip = (key, v) => setFilters((f) => ({ ...f, [key]: f[key].includes(v) ? f[key].filter((x) => x !== v) : [...f[key], v] }))
+  const any = filters.vibes.length + filters.spirits.length + filters.levels.length > 0
+  const rows = [
+    ['vibes', 'Vibe', FLAVOR_AXES.map((a) => [a.key, a.vibe, a.color])],
+    ['spirits', 'Spirit', SPIRITS.map((s) => [s.key, s.label])],
+    ['levels', 'Effort', LEVELS.map((l) => [l, l])],
+  ]
+  return (
+    <section className="filters" aria-label="Filter the drinks">
+      {rows.map(([key, label, opts]) => (
+        <div key={key} className="f-row" role="group" aria-label={label}>
+          <span className="f-label">{label}</span>
+          <div className="f-chips">
+            {opts.map(([v, text, color]) => {
+              const on = filters[key].includes(v)
+              return (
+                <button key={v} className={`fchip ${on ? 'on' : ''}`} aria-pressed={on} style={color ? { '--c': color } : undefined} onClick={() => flip(key, v)}>
+                  {color && <span className="f-dot" aria-hidden="true" />}{text}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ))}
+      <p className="f-count" aria-live="polite">
+        {any ? <>Showing {count} of {DRINKS.length} drinks</> : <>{DRINKS.length} drinks. Tap to filter.</>}
+        {any && <button className="f-clear" onClick={() => setFilters({ vibes: [], spirits: [], levels: [] })}>Clear all</button>}
+      </p>
+    </section>
+  )
+}
+
+function Shelf({ title, sub, drinks, onOpen }) {
   return (
     <section className="shelf">
       <div className="shelf-head">
@@ -227,7 +292,7 @@ function Shelf({ title, sub, drinks, onOpen, zero }) {
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
             >
-              <DrinkCard drink={d} tilt={i % 3 === 0 ? -1.2 : i % 3 === 1 ? 0.8 : -0.4} onOpen={onOpen} zero={zero} />
+              <DrinkCard drink={d} tilt={i % 3 === 0 ? -1.2 : i % 3 === 1 ? 0.8 : -0.4} onOpen={onOpen} />
             </motion.li>
           ))}
         </AnimatePresence>
@@ -236,15 +301,13 @@ function Shelf({ title, sub, drinks, onOpen, zero }) {
   )
 }
 
-function DrinkCard({ drink, tilt, onOpen, zero }) {
-  const needs = [...new Set(drink.ingredients.map(([id]) => INGREDIENTS[id].where))]
-    .filter((w) => !(zero && w === 'liquor'))
-    .sort((a, b) => ['liquor', 'online', 'qc', 'kitchen'].indexOf(a) - ['liquor', 'online', 'qc', 'kitchen'].indexOf(b))
+function DrinkCard({ drink, tilt, onOpen }) {
+  const orderAhead = drink.ingredients.some(([id]) => INGREDIENTS[id].where === 'online')
   return (
     <button className="card" style={{ '--drink': drink.color, '--drink2': drink.color2, '--tilt': `${tilt}deg` }} onClick={() => onOpen(drink.id)}>
       <span className="card-art">
         <PourStage drink={drink} mode="static" />
-        <span className={`sticker ${drink.sticker === 'classic' ? 'latin' : ''}`}>{drink.sticker}</span>
+        <span className={`sticker ${latin(drink.sticker) ? `latin ${drink.sticker}` : ''}`}>{drink.sticker}</span>
       </span>
       <span className="card-body">
         <span className="card-name">{drink.name}</span>
@@ -259,15 +322,15 @@ function DrinkCard({ drink, tilt, onOpen, zero }) {
         </span>
         <span className="card-meta">
           <span>{drink.time} min</span>
-          <span className="lvl">{drink.level}</span>
-          {needs.includes('online') && <span className="warn">Order ahead</span>}
+          <span className={`lvl lvl-${drink.level.toLowerCase()}`}>{drink.level}</span>
+          {orderAhead && <span className="warn">Order ahead</span>}
         </span>
       </span>
     </button>
   )
 }
 
-function AgeGate({ city, onYes, onNo }) {
+function Welcome({ onYes, onNo }) {
   return (
     <motion.div className="gate" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <motion.div
@@ -280,12 +343,13 @@ function AgeGate({ city, onYes, onNo }) {
         transition={{ type: 'spring', stiffness: 220, damping: 16 }}
       >
         <p className="gate-hi">चलो, party!</p>
-        <h2 id="gate-q">Are you of legal drinking age?</h2>
-        <p>{CITIES[city].age}</p>
+        <h2 id="gate-q">Need help planning a party?</h2>
+        <p>Tell us what’s in the bar, or what you’re in the mood for. We’ll pick the drinks and write the shopping list.</p>
         <div className="gate-btns">
-          <button className="big-btn" onClick={onYes} autoFocus>Yes, I am</button>
-          <button className="ghost-btn" onClick={onNo}>No, show me mocktails</button>
+          <button className="big-btn" onClick={onYes} autoFocus>Yes, help me plan</button>
+          <button className="ghost-btn" onClick={onNo}>Just browsing</button>
         </div>
+        <p className="gate-legal">For people of legal drinking age where they live. Please drink responsibly.</p>
       </motion.div>
     </motion.div>
   )

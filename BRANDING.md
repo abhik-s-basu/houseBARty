@@ -8,7 +8,7 @@ How houseBARty looks, sounds and moves. Every value here comes from the live cod
 
 Three things the brand is:
 
-1. **Desi, not "ethnic".** Jamun, kokum, kala khatta and Old Monk are the heroes. Don't treat them as exotic twists. Hindi words appear as they're used in everyday speech, not as decoration.
+1. **Desi, not "ethnic".** Jamun, kokum, kala khatta and dark rum are the heroes. Don't treat them as exotic twists. Hindi words appear as they're used in everyday speech, not as decoration.
 2. **Gen Z party energy, but easy.** Thick outlines, stickers and colour. Every screen still answers one question fast: *what do I buy, and what do I do next?*
 3. **Honest and practical.** Every ingredient says where it's sold. Hard-to-find items always come with a swap. Prices are marked approximate. Alcohol is always paired with legal-age and drink-responsibly messaging.
 
@@ -25,12 +25,12 @@ Three things the brand is:
 
 | Token | Hex | Name | Use it for |
 |---|---|---|---|
-| `--night` | `#3A0F52` | Jamun night | Header, hero, age gate, overlays. The page's opening colour |
+| `--night` | `#3A0F52` | Jamun night | Header, hero, the welcome card, the party planner, overlays. The page's opening colour |
 | `--ink` | `#2A0A3B` | Ink | All text, outlines and offset shadows. Use it instead of black |
 | `--paper` | `#FFF0F7` | Paper | Page background, text on night |
 | `--mango` | `#FFB627` | Mango | Selected crew size, `BAR` block, hero circle, "Quick app" tags |
 | `--rani` | `#FF3D8B` | Rani pink | Primary buttons, focus rings, "Liquor shop" tags, hero shadow |
-| `--pudina` | `#1FBF75` | Pudina | Zero-proof on state, "Kitchen" tags |
+| `--pudina` | `#1FBF75` | Pudina | "Kitchen" tags |
 | `--neela` | `#3A5BFF` | Neela | "Order ahead" warnings, swap boxes |
 | `--nimbu` | `#C7E23C` | Nimbu | Prep-time badges, "classic" stickers |
 
@@ -108,7 +108,7 @@ Checked against WCAG 2.1:
 The look is **cut-out stickers on a party table**.
 
 - **Outlines:** 3px solid ink (`--line`) on cards, sheets, buttons and the glasses themselves.
-- **Shadows:** hard offset shadows, never blurred. Use `5px 5px 0 ink` on cards, `4px 4px 0` on buttons and captions, and `10px 10px 0` on the recipe sheet. The hero circle uses a rani shadow and the age gate a mango one.
+- **Shadows:** hard offset shadows, never blurred. Use `5px 5px 0 ink` on cards, `4px 4px 0` on buttons and captions, and `10px 10px 0` on the recipe sheet. The hero circle uses a rani shadow and the welcome card a mango one.
 - **Corner radius depends on the element:** 999px for pills, chips and buttons, 28px for cards, 32px for the recipe sheet, 18–22px for panels inside it, 48px for the bottom of the hero.
 - **Tilt:** cards sit at −1.2°, 0.8° or −0.4° in rotation, and straighten on hover. Stickers sit at −7°. Selected chips tilt −2°. Tilt is part of the personality, so keep it subtle. Cards don't tilt on phones.
 - **Press feedback:** buttons and cards move 3px toward their shadow when pressed.
@@ -119,7 +119,7 @@ Each desi drink has a Hindi sticker, set in Yatra One on paper with an ink outli
 
 - Use the word people actually say: the ingredient or the drink's street name.
 - Classics get an English `classic` sticker on nimbu.
-- Keep it to one sticker per card. The age gate's चलो, party! is the only other Hindi display text.
+- Keep it to one sticker per card. The welcome card's and planner's चलो, party! and the plan card's पार्टी प्लान are the only other Hindi display text.
 
 ## Illustration
 
@@ -158,16 +158,20 @@ Talk like the friend who always ends up making the drinks: warm, a little cheeky
 - **One joke per drink, at most.** It goes in the drink's one-line description or a step ("Gently, or it gets angry." "Add a lime wedge, and maybe a warning."). Instructions themselves stay straight.
 - **Steps start with a verb** and do one thing each: "Pour in the gin." "Top with soda."
 - **Buttons say exactly what happens**, and the confirmation repeats it: "Copy list for WhatsApp" leads to "List copied. Paste it in the group chat."
-- **Empty states give direction:** "Nothing ticks every box. Drop a vibe to see more."
+- **Empty states give direction:** "Nothing ticks every box. Drop a filter to see more."
 - **Never:** "elevate", "curated", "exotic", "mixology magic", "authentic Indian flavours", exclamation marks in instructions, or emoji in the interface.
 
 ### Responsibility copy
 
 This always appears, and its tone never gets cheeky:
 
-- The age check on first visit, using the city's legal age (Delhi 25, Maharashtra 25 for spirits, Karnataka 21). Saying no turns on zero-proof mode rather than blocking the site.
-- The footer: "Drink responsibly." plus the age line and "Don't drink and drive; book the cab before the second round."
-- City notes on where spirits can legally be bought.
+- The welcome card on first visit asks "Need help planning a party?" and carries a legal-age line: "For people of legal drinking age where they live. Please drink responsibly."
+- The footer: "Drink responsibly." plus "The legal drinking age depends on your state, from 18 to 25" and "Don't drink and drive; book the cab before the second round."
+- Spirits are always tagged "Liquor shop", with a note that quick-commerce apps don't sell alcohol in most cities.
+
+### Brand names
+
+Name the kind of bottle, not the brand: "Dark rum", "Red bitter aperitif", "Triple sec". A brand is only fine when it is the flavour itself (a flavoured vodka, for example). Where it helps, suggest the upgrade in the note: a pink or flavoured gin, a flavoured tonic.
 
 ## Accessibility
 
@@ -187,3 +191,13 @@ This always appears, and its tone never gets cheeky:
 | Name where every ingredient is sold | Assume imported bitters, liqueurs or syrups |
 | Offer a swap for anything hard to find | Leave a recipe that can't be made in India |
 | Keep alcohol paired with age and responsibility copy | Make drinking look like a dare or a contest |
+
+## Share cards
+
+Every drink and every party plan can be shared as an image card, drawn from the same tokens as the site.
+
+- **Sizes:** Post 1080×1350 (WhatsApp, feed), Story 1080×1920 (Instagram), Link preview 1200×630 (the image WhatsApp shows under a link).
+- **Layout:** jamun-night background with a soft glow in the drink's colour, the wordmark top left, the mango circle with the glass, the sticker, the name in tight display type, flavour bars, then a paper panel with the recipe. The site address sits in a mango pill at the bottom.
+- **Plan cards** use the पार्टी प्लान sticker, a grid of the drinks with their glasses, and the shopping list or the bar inventory.
+- Link previews live in `public/og/`. Redraw them with `npm run og` after changing how a drink looks.
+

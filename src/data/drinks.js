@@ -1,3 +1,5 @@
+import { INGREDIENTS } from './ingredients.js'
+
 // Each recipe is for ONE serve. The app scales it to the crew size.
 // ingredients: [ingredientId, amount, unit]
 // steps: a = action that drives the pour animation
@@ -5,6 +7,25 @@
 //   ing = which ingredients go in on that step (their colour shows in the glass)
 // flavor: 0–5 on each axis
 // garnish: what pops onto the glass at the end (lime, mint, chilli, orange, paan, mango, guava, watermelon, pista, cinnamon)
+
+// Builds a simple one-spirit, one-mixer drink
+function call({ id, name, spirit, mixer, ml, glass, color, color2, garnish, line, flavor, extra, rim = null }) {
+  const steps = []
+  if (rim) steps.push({ a: 'rim', t: 'Wet the rim with lime and dip it in salt.', ing: ['salt'] })
+  steps.push({ a: 'ice', t: 'Fill the glass with ice.', ing: ['ice'] })
+  steps.push({ a: 'pour', t: `Pour in 60 ml ${INGREDIENTS[spirit].name.toLowerCase()}.`, ing: [spirit] })
+  const pourExtra = extra.filter(([i, , u]) => u === 'ml').map(([i]) => i)
+  if (pourExtra.length) steps.push({ a: 'pour', t: 'Squeeze in the lime.', ing: pourExtra })
+  steps.push({ a: 'top', t: `Top up with ${INGREDIENTS[mixer].name.toLowerCase()} and give it one gentle stir.`, ing: [mixer] })
+  if (garnish.length) steps.push({ a: 'garnish', t: 'Finish with the garnish.' })
+  return {
+    id, name, sticker: 'quick', line, category: 'call', glass, color, color2, garnish, rim, flavor,
+    time: 1, level: 'Easy', batch: false,
+    ingredients: [[spirit, 60, 'ml'], [mixer, ml, 'ml'], ...extra, ['ice', 6, 'cubes']],
+    prep: [],
+    steps,
+  }
+}
 
 export const DRINKS = [
   {
@@ -36,10 +57,10 @@ export const DRINKS = [
     batchTip: 'Mix gin, jamun syrup, lime and jeera in a jug ahead of time. Add soda only to each glass as you pour, or it goes flat.',
   },
   {
-    id: 'old-monk-masala-cola',
-    name: 'Old Monk Masala Cola',
+    id: 'masala-rum-cola',
+    name: 'Masala Rum Cola',
     sticker: 'मसाला',
-    line: 'Rum and Coke, but it went to a chaat stall first.',
+    line: 'Rum and cola, but it went to a chaat stall first.',
     category: 'desi',
     glass: 'highball',
     color: '#4A2410', color2: '#7A3E1B',
@@ -48,13 +69,13 @@ export const DRINKS = [
     flavor: { sweet: 4, sour: 2, spicy: 3, fruity: 1, fizzy: 4, strong: 3 },
     time: 2, level: 'Easy', batch: false,
     ingredients: [
-      ['oldMonk', 60, 'ml'], ['cola', 120, 'ml'], ['lime', 10, 'ml'],
+      ['darkRum', 60, 'ml'], ['cola', 120, 'ml'], ['lime', 10, 'ml'],
       ['chaatMasala', 0.25, 'tsp'], ['roastedJeera', 1, 'pinch'], ['ice', 6, 'cubes'],
     ],
     prep: ['roastedJeera'],
     steps: [
       { a: 'ice', t: 'Fill a tall glass with ice.', ing: ['ice'] },
-      { a: 'pour', t: 'Pour in the Old Monk.', ing: ['oldMonk'] },
+      { a: 'pour', t: 'Pour in the dark rum.', ing: ['darkRum'] },
       { a: 'pour', t: 'Squeeze in the lime and sprinkle the chaat masala and jeera.', ing: ['lime'] },
       { a: 'top', t: 'Top up slowly with cola, down the side of the glass so it keeps its fizz.', ing: ['cola'] },
       { a: 'garnish', t: 'Finish with a lime wedge on the rim.' },
@@ -228,7 +249,7 @@ export const DRINKS = [
     garnish: ['orange', 'cinnamon'],
     rim: null,
     flavor: { sweet: 2, sour: 0, spicy: 3, fruity: 1, fizzy: 0, strong: 5 },
-    time: 4, level: 'Medium', batch: true,
+    time: 4, level: 'Hard', batch: true,
     ingredients: [
       ['whisky', 60, 'ml'], ['chaiSyrup', 10, 'ml'], ['orangePeel', 1, 'pc'],
       ['cinnamon', 1, 'pc'], ['ice', 1, 'big cube'],
@@ -317,6 +338,192 @@ export const DRINKS = [
       { a: 'ice', t: 'Fill a short glass with fresh ice.', ing: ['ice'] },
       { a: 'strain', t: 'Strain into the glass.', ing: ['whisky', 'imli', 'jaggerySyrup', 'lime'] },
       { a: 'garnish', t: 'Dust with a pinch of chaat masala and add an orange peel.' },
+    ],
+  },
+
+  {
+    id: 'jaljeera-gin-fizz',
+    name: 'Jaljeera Gin Fizz',
+    sticker: 'जलजीरा',
+    line: 'The street-side jaljeera matka, now with gin.',
+    category: 'desi',
+    glass: 'highball',
+    color: '#7E8B34', color2: '#B9C46A',
+    garnish: ['mint', 'lime'],
+    rim: '#B9A3A8',
+    flavor: { sweet: 2, sour: 4, spicy: 4, fruity: 1, fizzy: 4, strong: 2 },
+    time: 3, level: 'Easy', batch: true,
+    ingredients: [
+      ['gin', 45, 'ml'], ['jaljeera', 1, 'tsp'], ['lime', 15, 'ml'], ['sugarSyrup', 10, 'ml'],
+      ['mint', 6, 'leaves'], ['blackSalt', 1, 'pinch'], ['soda', 120, 'ml'], ['ice', 6, 'cubes'],
+    ],
+    prep: ['sugarSyrup', 'saltRim'],
+    steps: [
+      { a: 'rim', t: 'Rim the glass with kala namak.', ing: ['blackSalt'] },
+      { a: 'muddle', t: 'Press the mint with the lime and sugar syrup in the glass.', ing: ['mint', 'lime', 'sugarSyrup'] },
+      { a: 'ice', t: 'Fill with ice.', ing: ['ice'] },
+      { a: 'pour', t: 'Pour in the gin and stir in the jaljeera powder.', ing: ['gin'] },
+      { a: 'top', t: 'Top with soda and give it a gentle lift with a spoon.', ing: ['soda'] },
+      { a: 'garnish', t: 'Finish with mint and a lime wheel.' },
+    ],
+    batchTip: 'Stir 1 tbsp jaljeera into 300 ml gin with the lime and syrup. Pour 75 ml over ice and top with soda.',
+  },
+  {
+    id: 'nariyal-paani-rum-cooler',
+    name: 'Nariyal Paani Rum Cooler',
+    sticker: 'नारियल',
+    line: 'Goa beach shack in a glass. Light, salty-sweet, gone in two sips.',
+    category: 'desi',
+    glass: 'highball',
+    color: '#E9F1DC', color2: '#F7FAF0',
+    garnish: ['lime', 'mint'],
+    rim: null,
+    flavor: { sweet: 2, sour: 2, spicy: 0, fruity: 3, fizzy: 0, strong: 2 },
+    time: 2, level: 'Easy', batch: true,
+    ingredients: [
+      ['whiteRum', 45, 'ml'], ['coconutWater', 150, 'ml'], ['lime', 15, 'ml'],
+      ['sugarSyrup', 5, 'ml'], ['mint', 4, 'leaves'], ['ice', 6, 'cubes'],
+    ],
+    prep: [],
+    steps: [
+      { a: 'ice', t: 'Fill a tall glass with ice.', ing: ['ice'] },
+      { a: 'pour', t: 'Pour in the white rum and lime.', ing: ['whiteRum', 'lime'] },
+      { a: 'pour', t: 'Add the cold nariyal paani and a dash of sugar syrup.', ing: ['coconutWater'] },
+      { a: 'stir', t: 'Stir and taste. A pinch of salt makes it pop.' },
+      { a: 'garnish', t: 'Finish with a lime wheel and mint.' },
+    ],
+    batchTip: 'One litre of nariyal paani, 300 ml rum and 6 nimbu makes a jug for 6. Ice goes in the glasses.',
+  },
+  {
+    id: 'aam-mirchi-cooler',
+    name: 'Aam Mirchi Vodka Cooler',
+    sticker: 'आम',
+    line: 'Thick mango, a green-chilli kick and fizz. A summer crowd-pleaser.',
+    category: 'desi',
+    glass: 'highball',
+    color: '#FFA51F', color2: '#FFD067',
+    garnish: ['chilli', 'mango'],
+    rim: '#E0523A',
+    flavor: { sweet: 4, sour: 2, spicy: 4, fruity: 5, fizzy: 3, strong: 2 },
+    time: 4, level: 'Easy', batch: true,
+    ingredients: [
+      ['vodka', 45, 'ml'], ['mangoJuice', 90, 'ml'], ['lime', 15, 'ml'], ['greenChilli', 1, 'pc'],
+      ['chilliSalt', 1, 'tsp'], ['soda', 60, 'ml'], ['ice', 6, 'cubes'],
+    ],
+    prep: ['chilliSalt', 'saltRim'],
+    steps: [
+      { a: 'rim', t: 'Rim the glass with chilli salt.', ing: ['chilliSalt'] },
+      { a: 'muddle', t: 'Gently press a few chilli slices in the bottom of the glass.', ing: ['greenChilli'] },
+      { a: 'ice', t: 'Fill with ice.', ing: ['ice'] },
+      { a: 'pour', t: 'Pour in the vodka and lime.', ing: ['vodka', 'lime'] },
+      { a: 'pour', t: 'Add the mango juice.', ing: ['mangoJuice'] },
+      { a: 'top', t: 'Top with soda.', ing: ['soda'] },
+      { a: 'garnish', t: 'Finish with a slit chilli and a mango slice.' },
+    ],
+    batchTip: 'Steep 2 slit chillies in the jug of mango juice for 30 minutes, then take them out. A mango-flavoured vodka is great here too.',
+  },
+  {
+    id: 'pineapple-ginger-rum-punch',
+    name: 'Pineapple Ginger Rum Punch',
+    sticker: 'पंच',
+    line: 'A big bowl of tropical, gingery punch. Set it down and walk away.',
+    category: 'desi',
+    glass: 'jar',
+    color: '#F2B632', color2: '#F8D872',
+    garnish: ['pineapple', 'mint'],
+    rim: null,
+    flavor: { sweet: 4, sour: 3, spicy: 3, fruity: 5, fizzy: 2, strong: 2 },
+    time: 6, level: 'Medium', batch: true,
+    ingredients: [
+      ['darkRum', 45, 'ml'], ['pineappleJuice', 90, 'ml'], ['ginger', 5, 'ml'], ['lime', 15, 'ml'],
+      ['sugarSyrup', 10, 'ml'], ['soda', 40, 'ml'], ['pineappleWedge', 1, 'pc'], ['ice', 6, 'cubes'],
+    ],
+    prep: ['gingerSyrup', 'sugarSyrup'],
+    steps: [
+      { a: 'ice', t: 'Fill the jar with ice.', ing: ['ice'] },
+      { a: 'pour', t: 'Pour in the dark rum, ginger juice and lime.', ing: ['darkRum', 'ginger', 'lime'] },
+      { a: 'pour', t: 'Add the pineapple juice and sugar syrup.', ing: ['pineappleJuice', 'sugarSyrup'] },
+      { a: 'stir', t: 'Stir well.' },
+      { a: 'top', t: 'Top with a splash of soda.', ing: ['soda'] },
+      { a: 'garnish', t: 'Finish with a pineapple wedge and mint.' },
+    ],
+    batchTip: 'Built for a bowl: 1 litre pineapple juice, 500 ml rum, 60 ml ginger juice, 6 nimbu. Add soda and ice at the last minute.',
+  },
+  {
+    id: 'masala-sangria',
+    name: 'Masala Sangria',
+    sticker: 'सांगरिया',
+    line: 'Red wine, fruit and a whisper of cinnamon. The easiest jug you’ll ever make.',
+    category: 'desi',
+    glass: 'jar',
+    color: '#7B1730', color2: '#B33A55',
+    garnish: ['orange', 'cinnamon'],
+    rim: null,
+    flavor: { sweet: 3, sour: 2, spicy: 2, fruity: 5, fizzy: 1, strong: 2 },
+    time: 10, level: 'Medium', batch: true,
+    ingredients: [
+      ['redWine', 120, 'ml'], ['orangeJuice', 40, 'ml'], ['sugarSyrup', 10, 'ml'], ['apple', 0.25, 'pc'],
+      ['orange', 0.25, 'pc'], ['cinnamon', 1, 'pc'], ['soda', 30, 'ml'], ['ice', 4, 'cubes'],
+    ],
+    prep: ['sangriaSoak', 'sugarSyrup'],
+    steps: [
+      { a: 'muddle', t: 'Drop the chopped apple and orange into the jar.', ing: ['apple', 'orange'] },
+      { a: 'pour', t: 'Pour in the red wine.', ing: ['redWine'] },
+      { a: 'pour', t: 'Add the orange juice and sugar syrup.', ing: ['orangeJuice', 'sugarSyrup'] },
+      { a: 'stir', t: 'Stir with a cinnamon stick. Rest it in the fridge if you have time.' },
+      { a: 'ice', t: 'Add ice just before serving.', ing: ['ice'] },
+      { a: 'top', t: 'Top with a splash of soda.', ing: ['soda'] },
+      { a: 'garnish', t: 'Finish with an orange twist and the cinnamon stick.' },
+    ],
+    batchTip: 'One bottle of red, 300 ml orange juice, an apple, an orange and 2 cinnamon sticks serves 6. Soak for 2 hours, then add soda.',
+  },
+  {
+    id: 'gulab-gin-sour',
+    name: 'Gulab Gin Sour',
+    sticker: 'गुलाब',
+    line: 'Rose sherbet, gin and a pillowy foam. The show-off drink.',
+    category: 'desi',
+    glass: 'coupe',
+    color: '#E0477F', color2: '#F7C4D6',
+    garnish: ['pista'],
+    rim: null,
+    flavor: { sweet: 3, sour: 4, spicy: 0, fruity: 3, fizzy: 0, strong: 3 },
+    time: 6, level: 'Hard', batch: false,
+    ingredients: [
+      ['gin', 50, 'ml'], ['roseSyrup', 20, 'ml'], ['lime', 25, 'ml'], ['eggWhite', 1, 'pc'],
+      ['pistaRose', 1, 'tsp'], ['ice', 8, 'cubes'],
+    ],
+    prep: ['chillGlasses'],
+    steps: [
+      { a: 'chill', t: 'Take the glass out of the freezer.' },
+      { a: 'shake', t: 'Dry shake the gin, rose sherbet, lime and egg white with no ice for 15 seconds. This builds the foam.', ing: ['gin', 'roseSyrup', 'lime'] },
+      { a: 'shake', t: 'Add ice and shake hard again for 12 seconds.', ing: ['gin', 'roseSyrup', 'lime'] },
+      { a: 'strain', t: 'Strain into the glass and let the foam settle on top.', ing: ['gin', 'roseSyrup', 'lime'] },
+      { a: 'garnish', t: 'Sprinkle crushed pista and rose petals on the foam.' },
+    ],
+  },
+  {
+    id: 'filter-kaapi-espresso-martini',
+    name: 'Filter Kaapi Espresso Martini',
+    sticker: 'कापी',
+    line: 'Madras filter coffee, shaken till it foams. Wakes up any party at 11pm.',
+    category: 'desi',
+    glass: 'coupe',
+    color: '#2B140A', color2: '#6B3A1F',
+    garnish: ['beans'],
+    rim: null,
+    flavor: { sweet: 3, sour: 0, spicy: 1, fruity: 0, fizzy: 0, strong: 4 },
+    time: 8, level: 'Hard', batch: false,
+    ingredients: [
+      ['vodka', 45, 'ml'], ['decoction', 30, 'ml'], ['coffeeLiqueur', 20, 'ml'], ['jaggerySyrup', 10, 'ml'],
+      ['coffeeBeans', 3, 'pc'], ['ice', 8, 'cubes'],
+    ],
+    prep: ['decoction', 'jaggerySyrup', 'chillGlasses'],
+    steps: [
+      { a: 'chill', t: 'Take the glass out of the freezer.' },
+      { a: 'shake', t: 'Shake the vodka, cold decoction, coffee liqueur and gur syrup with lots of ice, as hard as you can, for 15 seconds. The foam comes from the shake.', ing: ['vodka', 'decoction', 'coffeeLiqueur', 'jaggerySyrup'] },
+      { a: 'strain', t: 'Strain fast into the glass so the crema sits on top.', ing: ['vodka', 'decoction', 'coffeeLiqueur', 'jaggerySyrup'] },
+      { a: 'garnish', t: 'Float three coffee beans on the foam.' },
     ],
   },
 
@@ -411,18 +618,98 @@ export const DRINKS = [
     flavor: { sweet: 2, sour: 0, spicy: 1, fruity: 2, fizzy: 0, strong: 5 },
     time: 3, level: 'Easy', batch: true,
     ingredients: [
-      ['gin', 30, 'ml'], ['campari', 30, 'ml'], ['vermouth', 30, 'ml'],
+      ['gin', 30, 'ml'], ['bitterAperitif', 30, 'ml'], ['vermouth', 30, 'ml'],
       ['orangePeel', 1, 'pc'], ['ice', 1, 'big cube'],
     ],
     prep: [],
     steps: [
       { a: 'ice', t: 'Put one big ice cube in a short glass.', ing: ['ice'] },
-      { a: 'pour', t: 'Pour in equal parts gin, Campari and vermouth.', ing: ['gin', 'campari', 'vermouth'] },
+      { a: 'pour', t: 'Pour in equal parts gin, red bitter aperitif and sweet vermouth.', ing: ['gin', 'bitterAperitif', 'vermouth'] },
       { a: 'stir', t: 'Stir for 20 seconds.' },
       { a: 'garnish', t: 'Squeeze an orange peel over the top and drop it in.' },
     ],
     batchTip: 'Pre-batch the whole bottle: 250 ml of each makes 8. Keep it in the fridge.',
   },
+  {
+    id: 'moscow-mule',
+    name: 'Moscow Mule',
+    sticker: 'classic',
+    line: 'Vodka, ginger and lime. Spicy, fizzy, dangerously easy.',
+    category: 'classic',
+    glass: 'rocks',
+    color: '#EBD9A8', color2: '#F6EDCF',
+    garnish: ['lime', 'mint'],
+    rim: null,
+    flavor: { sweet: 2, sour: 3, spicy: 3, fruity: 1, fizzy: 4, strong: 2 },
+    time: 2, level: 'Easy', batch: false,
+    ingredients: [
+      ['vodka', 45, 'ml'], ['lime', 15, 'ml'], ['ginger', 5, 'ml'], ['gingerAle', 120, 'ml'], ['ice', 6, 'cubes'],
+    ],
+    prep: ['gingerSyrup'],
+    steps: [
+      { a: 'ice', t: 'Fill a short glass (or a steel tumbler) with ice.', ing: ['ice'] },
+      { a: 'pour', t: 'Pour in the vodka, lime and a little fresh ginger juice.', ing: ['vodka', 'lime', 'ginger'] },
+      { a: 'top', t: 'Top with ginger ale.', ing: ['gingerAle'] },
+      { a: 'garnish', t: 'Finish with a lime wheel and mint.' },
+    ],
+  },
+  {
+    id: 'pina-colada',
+    name: 'Piña Colada',
+    sticker: 'classic',
+    line: 'Pineapple, coconut and rum. Holiday mode, on.',
+    category: 'classic',
+    glass: 'jar',
+    color: '#F6E7B0', color2: '#FFF6DA',
+    garnish: ['pineapple'],
+    rim: null,
+    flavor: { sweet: 5, sour: 1, spicy: 0, fruity: 5, fizzy: 0, strong: 2 },
+    time: 5, level: 'Medium', batch: true,
+    ingredients: [
+      ['whiteRum', 50, 'ml'], ['pineappleJuice', 90, 'ml'], ['coconutCream', 45, 'ml'], ['sugarSyrup', 10, 'ml'],
+      ['pineappleWedge', 1, 'pc'], ['ice', 1, 'cup crushed'],
+    ],
+    prep: ['sugarSyrup'],
+    steps: [
+      { a: 'blend', t: 'Blend the rum, pineapple juice, coconut milk and syrup with a cup of ice until smooth.', ing: ['whiteRum', 'pineappleJuice', 'coconutCream'] },
+      { a: 'strain', t: 'Pour it into the jar.', ing: ['whiteRum', 'pineappleJuice', 'coconutCream'] },
+      { a: 'garnish', t: 'Finish with a pineapple wedge.' },
+    ],
+    batchTip: 'The mixer jar makes 4 at once. Keep the blended batch in the freezer and stir it every 20 minutes.',
+  },
+  {
+    id: 'cosmopolitan',
+    name: 'Cosmopolitan',
+    sticker: 'classic',
+    line: 'Pink, tart and very confident.',
+    category: 'classic',
+    glass: 'coupe',
+    color: '#D93A5C', color2: '#F07A90',
+    garnish: ['orange'],
+    rim: null,
+    flavor: { sweet: 2, sour: 4, spicy: 0, fruity: 4, fizzy: 0, strong: 3 },
+    time: 4, level: 'Medium', batch: true,
+    ingredients: [
+      ['vodka', 40, 'ml'], ['cranberry', 40, 'ml'], ['lime', 15, 'ml'], ['orangeLiqueur', 15, 'ml'],
+      ['orangePeel', 1, 'pc'], ['ice', 8, 'cubes'],
+    ],
+    prep: ['chillGlasses'],
+    steps: [
+      { a: 'chill', t: 'Take the glass out of the freezer.' },
+      { a: 'shake', t: 'Shake the vodka, cranberry, lime and triple sec (or orange juice) with ice.', ing: ['vodka', 'cranberry', 'lime', 'orangeLiqueur'] },
+      { a: 'strain', t: 'Strain into the glass.', ing: ['vodka', 'cranberry', 'lime', 'orangeLiqueur'] },
+      { a: 'garnish', t: 'Finish with an orange twist.' },
+    ],
+  },
+  // Call drinks: one spirit, one mixer, ice. What most house parties actually run on.
+  call({ id: 'gin-and-tonic', name: 'Gin & Tonic', spirit: 'gin', mixer: 'tonic', ml: 120, glass: 'highball', color: '#EEF7E4', color2: '#F8FCF2', garnish: ['lime'], line: 'Use real tonic, not soda. A flavoured tonic or pink gin makes it even better.', flavor: { sweet: 1, sour: 2, spicy: 0, fruity: 1, fizzy: 5, strong: 3 }, extra: [['lime', 10, 'ml']] }),
+  call({ id: 'rum-and-cola', name: 'Rum & Cola', spirit: 'darkRum', mixer: 'cola', ml: 150, glass: 'highball', color: '#4A2410', color2: '#6E3A1C', garnish: ['lime'], line: 'The national house-party drink. Squeeze in the lime, always.', flavor: { sweet: 4, sour: 1, spicy: 0, fruity: 1, fizzy: 4, strong: 3 }, extra: [['lime', 10, 'ml']] }),
+  call({ id: 'vodka-lime-soda', name: 'Vodka Lime Soda', spirit: 'vodka', mixer: 'soda', ml: 150, glass: 'highball', color: '#EFF6E0', color2: '#F8FBF0', garnish: ['lime'], line: 'Clean, cold and zero effort. Add a pinch of kala namak for the desi version.', flavor: { sweet: 1, sour: 3, spicy: 0, fruity: 1, fizzy: 5, strong: 2 }, extra: [['lime', 20, 'ml'], ['sugarSyrup', 10, 'ml']] }),
+  call({ id: 'whisky-soda', name: 'Whisky Soda', spirit: 'whisky', mixer: 'soda', ml: 150, glass: 'highball', color: '#D9A35A', color2: '#EBC68E', garnish: [], line: 'The uncle-approved highball. Lots of ice, lots of fizz.', flavor: { sweet: 0, sour: 0, spicy: 1, fruity: 1, fizzy: 5, strong: 3 }, extra: [] }),
+  call({ id: 'whisky-ginger', name: 'Whisky Ginger', spirit: 'whisky', mixer: 'gingerAle', ml: 150, glass: 'highball', color: '#D6A453', color2: '#EBCB8C', garnish: ['lime'], line: 'Whisky for people who say they don’t like whisky.', flavor: { sweet: 3, sour: 1, spicy: 2, fruity: 1, fizzy: 4, strong: 3 }, extra: [['lime', 10, 'ml']] }),
+  call({ id: 'screwdriver', name: 'Screwdriver', spirit: 'vodka', mixer: 'orangeJuice', ml: 120, glass: 'highball', color: '#FFAE3B', color2: '#FFCD7A', garnish: ['orange'], line: 'Vodka and orange juice. Brunch party energy.', flavor: { sweet: 3, sour: 2, spicy: 0, fruity: 5, fizzy: 0, strong: 2 }, extra: [] }),
+  call({ id: 'vodka-lemonade', name: 'Vodka Lemonade', spirit: 'vodka', mixer: 'lemonSoda', ml: 150, glass: 'highball', color: '#EAF6D2', color2: '#F6FBE9', garnish: ['lime', 'mint'], line: 'Sweet, lemony, fizzy. A flavoured vodka is great here.', flavor: { sweet: 4, sour: 2, spicy: 0, fruity: 2, fizzy: 5, strong: 2 }, extra: [['lime', 10, 'ml']] }),
+  call({ id: 'desi-paloma', name: 'Desi Paloma', spirit: 'tequila', mixer: 'lemonSoda', ml: 120, glass: 'highball', color: '#F6D3C8', color2: '#FBE9E2', garnish: ['lime'], rim: '#FFFFFF', line: 'Tequila, lemony soda, lime and a salt rim. Add a pinch of chaat masala if you dare.', flavor: { sweet: 3, sour: 3, spicy: 1, fruity: 2, fizzy: 5, strong: 3 }, extra: [['lime', 15, 'ml'], ['salt', 1, 'pinch']] }),
 ]
 
 export const FLAVOR_AXES = [
@@ -439,21 +726,3 @@ export const CREW = [
   { id: 'squad', label: '3–4', serves: 4, note: 'The core group' },
   { id: 'party', label: '8–10', serves: 10, note: 'Full house' },
 ]
-
-export const CITIES = {
-  delhi: {
-    name: 'Delhi',
-    spirits: 'Buy spirits at a liquor shop. Apps do not deliver alcohol in Delhi yet, and the new excise policy only starts on 1 April 2027.',
-    age: 'Legal drinking age in Delhi is 25.',
-  },
-  mumbai: {
-    name: 'Mumbai',
-    spirits: 'Buy spirits at a liquor shop. Maharashtra lets licensed shops deliver, so ask yours if they will send it over.',
-    age: 'Legal drinking age in Maharashtra is 25 for spirits.',
-  },
-  bangalore: {
-    name: 'Bangalore',
-    spirits: 'Buy spirits at a liquor shop or MSIL outlet. Some licensed stores take phone orders, so ask yours.',
-    age: 'Legal drinking age in Karnataka is 21.',
-  },
-}
