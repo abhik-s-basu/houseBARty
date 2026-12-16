@@ -24,9 +24,13 @@ Then open http://localhost:5173.
 
 To add a drink, add an object to `DRINKS`. The animation, shopping list and card are all built from the data.
 
+## Hosting
+
+Netlify builds `main` and serves it at https://housebarty.com (also https://housebarty.netlify.app). The build settings are in `netlify.toml`.
+
 ## Sharing and link previews
 
-Shared drink links go to `d/<drink-id>/`, a tiny page written by `npm run build` (see `scripts/share-pages.mjs`). It carries the drink's preview image for WhatsApp and forwards to the drink in the app. The site address comes from `VITE_SITE_URL` in `.env`.
+Shared drink links go to `d/<drink-id>/`, a tiny page written by `npm run build` (see `scripts/share-pages.mjs`). It carries the drink's preview image for WhatsApp and forwards to the drink in the app. The site address comes from `VITE_SITE_URL` in `.env` (https://housebarty.com/).
 
 The preview images in `public/og/` are drawn by `npm run og` (needs Playwright with Chromium). Run it again after adding a drink or changing how one looks.
 

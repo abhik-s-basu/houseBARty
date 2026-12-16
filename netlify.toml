@@ -1,0 +1,14 @@
+# Netlify builds the site from this repo and serves it at housebarty.com.
+# The build also writes the d/<drink-id>/ share pages, so keep `npm run build`.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Link-preview images rarely change; let WhatsApp and browsers cache them for a day
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
