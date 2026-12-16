@@ -131,7 +131,7 @@ legend span { font-weight: 400; opacity: .7; font-size: .9rem; }
 .hero-tag b { font-size: 1.1rem; }
 .hero-tag .sticker { position: absolute; top: -18px; right: -14px; }
 .hero-step { font-size: .9rem; min-height: 2.7em; }
-.hero-open { font-size: .78rem; font-weight: 700; color: var(--rani); margin-top: 2px; }
+.hero-open { font-size: .78rem; font-weight: 700; color: #B0175E; margin-top: 2px; }
 
 /* ---------- sticker ---------- */
 .sticker {
@@ -201,7 +201,7 @@ legend span { font-weight: 400; opacity: .7; font-size: .9rem; }
 .foot .small { font-size: .85rem; opacity: .7; }
 
 .big-btn {
-  background: var(--rani); color: #fff; font-weight: 700; border: var(--line); border-radius: 999px;
+  background: var(--rani); color: var(--ink); font-weight: 700; border: var(--line); border-radius: 999px;
   padding: 12px 22px; box-shadow: 4px 4px 0 var(--ink); transition: transform .1s, box-shadow .1s;
 }
 .big-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
