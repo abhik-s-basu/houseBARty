@@ -1,6 +1,6 @@
 // Party rooms in the browser: talking to /api/party, remembering which parties this phone
 // hosts or has RSVPed to, turning RSVPs into a menu, and writing the messages people send.
-import { buildPlan } from './match.js'
+import { buildPlan, spiritsOf } from './match.js'
 import { download } from './share.js'
 import { partyTitle, whereText, fmtDate, fmtTime, boozeLabel, validTime } from './partyRules.js'
 
@@ -71,6 +71,8 @@ export const hostUrl = (id, key) => `${partyUrl(id)}#host=${key}`
 
 // ---------- RSVPs -> menu ----------
 
+const ROOM_MENU = 4
+
 const top = (counts, n) => Object.entries(counts || {}).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k)
 
 // The planner's result for a party, sized and steered by who has said yes so far
@@ -85,6 +87,21 @@ export function roomPlan(p) {
     answers.v = [...new Set([...(p.plan.v || []), ...top(a.flavours, 3)])].slice(0, 3)
   }
   const plan = buildPlan(answers)
+  // The menu everyone sees is four drinks. With bottles already in the bar there can be dozens to
+  // choose from, so take the four that suit the crowd best: ready-to-pour first, then by taste.
+  if (plan.m === 'have') {
+    const likes = top(a.flavours, 3)
+    const crowd = top(a.spirits, 2)
+    const score = (d) =>
+      (likes.length ? likes.reduce((s, k) => s + d.flavor[k], 0) / likes.length : 3) +
+      (spiritsOf(d).some((s) => crowd.includes(s)) ? 1.5 : 0) +
+      (d.category === 'desi' ? 0.6 : d.category === 'classic' ? 0.3 : 0)
+    const ranked = (list) => [...list].sort((x, y) => score(y) - score(x))
+    const ready = plan.drinks.slice(0, plan.ready)
+    plan.menu = [...ranked(ready), ...ranked(plan.drinks.slice(plan.ready))].slice(0, ROOM_MENU)
+  } else {
+    plan.menu = plan.drinks.slice(0, ROOM_MENU)
+  }
   // Things the cocktail maths doesn't cover: beer for the beer drinkers, soft drinks for those not drinking
   plan.extras = []
   // One can a round for someone who only drinks beer; half that for someone who also picked a spirit

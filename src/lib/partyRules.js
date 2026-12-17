@@ -9,13 +9,13 @@ export const ID_RE = /^[a-z]+-[a-z]+-[a-z2-9]{5}$/
 // What a guest (or the host) can say they drink. `rum`, `wine` etc. are the planner's spirit families.
 export const GUEST_SPIRITS = [
   ['gin', 'Gin'], ['vodka', 'Vodka'], ['rum', 'Rum'], ['whisky', 'Whisky'],
-  ['tequila', 'Tequila'], ['wine', 'Wine'], ['beer', 'Beer'],
+  ['tequila', 'Tequila'], ['feni', 'Feni'], ['wine', 'Wine'], ['beer', 'Beer'],
 ]
 
 // Bottles a guest can bring to a BYOB party. The ids are ingredient ids, except beer and unsure.
 export const BRING = [
   ['gin', 'Gin'], ['vodka', 'Vodka'], ['whiteRum', 'White rum'], ['darkRum', 'Dark rum'],
-  ['whisky', 'Whisky'], ['tequila', 'Tequila'], ['redWine', 'Wine'], ['beer', 'Beer'], ['unsure', 'Not sure yet'],
+  ['whisky', 'Whisky'], ['tequila', 'Tequila'], ['feni', 'Feni'], ['redWine', 'Wine'], ['beer', 'Beer'], ['unsure', 'Not sure yet'],
 ]
 
 export const ARRIVE = [['ontime', 'On time'], ['late', 'Bit late'], ['vlate', 'Fashionably late']]

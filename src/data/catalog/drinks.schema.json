@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "houseBARty drink catalog",
+  "description": "Every drink on the site. One recipe = one serve; the app scales it to the crew size. Run `npm run check` after editing.",
+  "type": "object",
+  "required": ["drinks"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "drinks": { "type": "array", "items": { "$ref": "#/$defs/drink" } }
+  },
+  "$defs": {
+    "drink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "sticker", "line", "spirits", "level", "time", "batch", "tags", "flavor", "glass", "color", "color2", "rim", "garnish", "hue", "ingredients", "prep", "steps", "jugaad", "source"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "URL slug, never change it once live: share links use it (#id and /d/id/)." },
+        "name": { "type": "string" },
+        "category": { "enum": ["desi", "classic", "mule", "winter", "zero", "call"], "description": "Which part of the menu it belongs to. The planner and search pages use it." },
+        "shelf": { "enum": ["chaat", "phal", "mirchi", "bagicha", "mithai"], "description": "Desi drinks only: which desi counter it sits on. chaat = imli, jeera, kala namak; phal = fruit-led; mirchi = chilli heat; bagicha = herbs, curry leaf and colour-changing gins; mithai = chai, coffee, paan, dessert flavours." },
+        "sticker": { "type": "string", "description": "A Hindi word in Devanagari, or 'classic' / 'mule' / 'zero' / 'quick'." },
+        "line": { "type": "string", "description": "One-line pitch shown on the card." },
+        "spirits": { "type": "array", "items": { "type": "string" }, "description": "Spirit families in the drink. Derived from the ingredients; the check tells you if it is out of date." },
+        "level": { "enum": ["Easy", "Medium", "Hard"] },
+        "time": { "type": "number", "minimum": 1, "description": "Minutes of hands-on work for one drink." },
+        "batch": { "type": "boolean", "description": "Can be made in a jug for a crowd." },
+        "hot": { "type": "boolean", "description": "Served hot: draws steam." },
+        "tags": { "type": "array", "items": { "enum": ["showstopper", "brunch", "seasonal", "festive", "monsoon", "egg", "infusion", "zero-proof"] } },
+        "flavor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sweet", "sour", "spicy", "fruity", "fizzy", "strong"],
+          "properties": {
+            "sweet": { "$ref": "#/$defs/score" }, "sour": { "$ref": "#/$defs/score" }, "spicy": { "$ref": "#/$defs/score" },
+            "fruity": { "$ref": "#/$defs/score" }, "fizzy": { "$ref": "#/$defs/score" }, "strong": { "$ref": "#/$defs/score" }
+          }
+        },
+        "glass": { "enum": ["highball", "rocks", "coupe", "jar", "mug", "wine"] },
+        "color": { "$ref": "#/$defs/hex", "description": "Bottom of the drink in the animation." },
+        "color2": { "$ref": "#/$defs/hex", "description": "Top of the drink in the animation." },
+        "rim": { "oneOf": [{ "$ref": "#/$defs/hex" }, { "type": "null" }], "description": "Colour of the rim crumbs, or null for no rim." },
+        "garnish": {
+          "type": "array", "maxItems": 2,
+          "items": { "enum": ["lime", "lemon", "mint", "basil", "curry", "chilli", "orange", "grapefruit", "paan", "mango", "guava", "watermelon", "pineapple", "kiwi", "cucumber", "cherry", "anar", "rosemary", "cinnamon", "star", "flower", "beans", "pista", "marshmallow", "dust"] },
+          "description": "Up to two garnish drawings that pop onto the glass at the end."
+        },
+        "hue": { "type": "string", "description": "How the finished drink looks, in words. Used in the video prompt pack." },
+        "ingredients": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "array", "prefixItems": [{ "type": "string" }, { "type": "number" }, { "type": "string" }], "minItems": 3, "maxItems": 3,
+            "description": "[ingredient id from ingredients.json, amount, unit]. Units: ml, tsp, tbsp, pinch, leaves, pc, g, cubes, 'cup crushed', 'big cube'..."
+          }
+        },
+        "prep": { "type": "array", "items": { "type": "string" }, "description": "Ids from prep.json: things to make before guests arrive." },
+        "steps": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["a", "t"],
+            "properties": {
+              "a": { "enum": ["rim", "ice", "muddle", "pour", "top", "stir", "shake", "blend", "strain", "garnish", "chill"], "description": "Action: drives the pour animation." },
+              "t": { "type": "string", "description": "The instruction, in plain words." },
+              "ing": { "type": "array", "items": { "type": "string" }, "description": "Ingredient ids going in on this step (their colour shows in the glass)." }
+            }
+          }
+        },
+        "batchTip": { "type": "string" },
+        "jugaad": { "type": "string", "minLength": 20, "description": "One desi hack shown in the yellow tip box: a swap for a hard-to-find ingredient, or a kitchen tool that stands in for bar gear (steel tiffin as a shaker, belan as a muddler, chai strainer). Specific to this drink, one or two sentences." },
+        "source": {
+          "type": "object", "additionalProperties": false, "required": ["name"],
+          "properties": { "name": { "type": "string" }, "url": { "type": "string" }, "note": { "type": "string" } },
+          "description": "Where the recipe came from. 'houseBARty' for our own."
+        }
+      }
+    },
+    "score": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+  }
+}

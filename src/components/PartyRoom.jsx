@@ -206,9 +206,9 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
           <h1>{partyTitle(p)}</h1>
           <ul className="pr-facts">{facts(p).map((x) => <li key={x}>{x}</li>)}</ul>
           {p.going?.n > 0 && <p className="pr-going">{goingLine(p.going)}</p>}
-          {plan.drinks.length > 0 && (
+          {plan.menu.length > 0 && (
             <div className="pr-glasses" aria-hidden="true">
-              {plan.drinks.slice(0, 3).map((d) => <span key={d.id} style={{ '--d2': d.color2 }}><PourStage drink={d} mode="static" /></span>)}
+              {plan.menu.slice(0, 3).map((d) => <span key={d.id} style={{ '--d2': d.color2 }}><PourStage drink={d} mode="static" /></span>)}
             </div>
           )}
           {me && <p className="pr-going">Hey {firstName(me.name)}, you said {me.status === 'in' ? 'I’m in' : me.status === 'maybe' ? 'maybe' : 'you can’t make it'}. Changed your mind?</p>}
@@ -365,8 +365,8 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
 
       <section>
         <h3>What’s on the menu</h3>
-        {plan.drinks.length > 0
-          ? <ul className="pt-grid">{plan.drinks.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
+        {plan.menu.length > 0
+          ? <ul className="pt-grid">{plan.menu.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
           : <p className="pl-lede">The menu’s still brewing. Check back closer to the party.</p>}
       </section>
 
@@ -579,18 +579,28 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
 
 // The menu and, for the host, what to buy. Same pieces as the planner's result screens.
 function Menu({ p, plan, onOpenDrink }) {
+  const [allReady, setAllReady] = useState(false)
   const a = p.agg
   const sized = `For ${plural(Math.max(1, a.drinkers), 'drinker')}, ${plural(plan.r, 'round')}. Updates with every RSVP.`
   if (plan.m === 'have') {
     const { ready, almost, buy } = plan.inv
+    const onMenu = new Set(plan.menu.map((d) => d.id))
+    const alsoReady = ready.filter(({ d }) => !onMenu.has(d.id))
     return (
       <>
         <section>
           <h3>The menu <small>{sized}</small></h3>
-          {ready.length > 0
-            ? <ul className="pt-grid">{ready.map(({ d }) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
+          {plan.menu.length > 0
+            ? <ul className="pt-grid">{plan.menu.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
             : <p className="pl-lede">{p.booze === 'byob' ? 'Nothing to pour yet. It fills in as guests say what they’re bringing.' : 'Almost there. A quick-app order sorts it.'}</p>}
         </section>
+        {alsoReady.length > 0 && (
+          <section>
+            <h3>Also ready to pour <small>only you see this</small></h3>
+            <ul className="pt-grid">{(allReady ? alsoReady : alsoReady.slice(0, 8)).map(({ d }) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
+            {alsoReady.length > 8 && !allReady && <button className="shelf-more" onClick={() => setAllReady(true)}>Show all {alsoReady.length}</button>}
+          </section>
+        )}
         {almost.length > 0 && (
           <section>
             <h3>One quick-app order away <span className="where" style={{ background: WHERE.qc.color }}>10–15 min</span></h3>

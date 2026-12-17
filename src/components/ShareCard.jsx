@@ -211,7 +211,8 @@ function PlanCard({ plan, format }) {
 const INVITE_PICKS = ['minty-jamun-limonata', 'kala-khatta-slush', 'aam-panna-mojito']
 
 function InviteCard({ party, plan, format, going }) {
-  const picks = (plan?.drinks?.length >= 3 ? plan.drinks.slice(0, 3) : INVITE_PICKS.map((id) => DRINKS.find((d) => d.id === id)))
+  const menu = plan?.menu || plan?.drinks || []
+  const picks = menu.length >= 3 ? menu.slice(0, 3) : INVITE_PICKS.map((id) => DRINKS.find((d) => d.id === id))
   // The link preview for every party page: no names, the page's own title carries those
   if (format === 'og' || !party) {
     return (

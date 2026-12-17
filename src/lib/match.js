@@ -35,12 +35,15 @@ function missingFor(drink, owned) {
   return missing
 }
 
+// Zero-proof drinks sit on their own shelf; the planner is about what to do with the bottles
+const BOOZY = DRINKS.filter((d) => d.category !== 'zero')
+
 export function fromInventory(ownedIds) {
   const owned = new Set(ownedIds)
   const ready = []
   const almost = []
   const unlocks = {}
-  for (const d of DRINKS) {
+  for (const d of BOOZY) {
     const missing = missingFor(d, owned)
     const liquor = missing.filter((id) => INGREDIENTS[id].where === 'liquor')
     const rest = missing.filter((id) => INGREDIENTS[id].where !== 'liquor')
@@ -61,7 +64,7 @@ export function fromInventory(ownedIds) {
 
 export function recommend({ vibes = [], spirits = [], effort = 'any', style = 'mix', count = 5 }) {
   const allowed = effort === 'Easy' ? ['Easy'] : effort === 'Medium' ? ['Easy', 'Medium'] : LEVELS
-  const pool = DRINKS
+  const pool = BOOZY
     .filter((d) => allowed.includes(d.level))
     .filter((d) => !spirits.length || spiritsOf(d).some((s) => spirits.includes(s)))
     .map((d) => {
@@ -129,7 +132,9 @@ export const crewById = (id) => CREW.find((c) => c.id === id) || CREW[1]
 
 // "Gin", "Rum + Whisky": the base spirits of a drink, for its tile
 export const spiritLabel = (drink) =>
-  spiritsOf(drink).map((k) => SPIRITS.find((s) => s.key === k)?.label).filter(Boolean).join(' + ')
+  drink.category === 'zero'
+    ? 'Zero-proof'
+    : spiritsOf(drink).map((k) => SPIRITS.find((s) => s.key === k)?.label).filter(Boolean).join(' + ')
 
 export function tipsFor(drinks) {
   const fams = [...new Set(drinks.flatMap(spiritsOf))]

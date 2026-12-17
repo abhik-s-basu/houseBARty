@@ -23,6 +23,8 @@ import {
 const KEY_ABC = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const MAX_BODY = 8000
 const ROUNDS = [1, 2, 3, 4, 5]
+// The planner's "What kind of cocktails?" choices (src/components/Planner.jsx)
+const STYLES = ['desi', 'classic', 'call', 'mule', 'winter', 'mix']
 const PER_DAY = { create: 20, rsvp: 80 }
 const MISSES_PER_HOUR = 60
 
@@ -133,7 +135,7 @@ function cleanPlan(b) {
         v: pick(p.v, FLAVOURS, 6),
         sp: pick(p.sp, SPIRITS.map((s) => s.key), 6),
         e: ['Easy', 'Medium', 'Hard'].includes(p.e) ? p.e : 'Medium',
-        st: ['desi', 'classic', 'call', 'mix'].includes(p.st) ? p.st : 'mix',
+        st: STYLES.includes(p.st) ? p.st : 'mix',
         gp: !!p.gp,
       },
     }

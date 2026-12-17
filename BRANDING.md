@@ -38,7 +38,7 @@ The rule: **night or paper sets the scene, ink draws everything, and the drink b
 
 ### Drink colours
 
-Every drink has its own `color` (the liquid at the bottom) and `color2` (the lighter top), set in `src/data/drinks.js`. They tint that drink's card, its recipe page background and the active-step highlight. For example:
+Every drink has its own `color` (the liquid at the bottom) and `color2` (the lighter top), set in `src/data/catalog/drinks.json`. They tint that drink's card, its recipe page background and the active-step highlight. For example:
 
 | Drink | `color` | `color2` |
 |---|---|---|
@@ -118,7 +118,7 @@ The look is **cut-out stickers on a party table**.
 Each desi drink has a Hindi sticker, set in Yatra One on paper with an ink outline, rotated −7°: जामुन, मसाला, काला खट्टा, आम पन्ना, कोकम, अमरूद, शिकंजी, ठंडाई, चाय, पान, तरबूज़, इमली.
 
 - Use the word people actually say: the ingredient or the drink's street name.
-- Classics get an English `classic` sticker on nimbu.
+- Classics get an English `classic` sticker on nimbu, mules get `mule` on ginger (`#F0D9A0`), zero-proof drinks get `zero` on mint (`#8EE3C0`), and quick pours get `quick` on mango. Winter warmers use a Hindi word like the desi drinks (गरम, चाय).
 - Keep it to one sticker per card. The welcome card's and planner's चलो, party! and the plan card's पार्टी प्लान are the only other Hindi display text.
 
 ## Illustration

@@ -33,6 +33,8 @@ export function drinkText(drink, serves = 1) {
     '*Make it:*',
     ...drink.steps.map((s, i) => `${i + 1}. ${s.t}`),
     '',
+    `*Jugaad:* ${drink.jugaad}`,
+    '',
     `Watch the pour: ${drinkUrl(drink)}`,
     '— via houseBARty 🎉',
   ].join('\n')
@@ -45,7 +47,9 @@ export function planText(plan) {
     lines.push('*In the bar:*', bar.join(', '), '')
     const ready = plan.drinks.slice(0, plan.ready)
     const later = plan.drinks.slice(plan.ready)
-    if (ready.length) lines.push('*Ready to pour:*', ...ready.map((d) => `• ${d.name}`), '')
+    const MAX = 12
+    const more = ready.length > MAX ? [`…and ${ready.length - MAX} more`] : []
+    if (ready.length) lines.push('*Ready to pour:*', ...ready.slice(0, MAX).map((d) => `• ${d.name}`), ...more, '')
     if (later.length) {
       lines.push(`*After a quick-app run (${plan.toBuy.map((id) => INGREDIENTS[id].name.toLowerCase()).join(', ')}):*`, ...later.map((d) => `• ${d.name}`), '')
     }

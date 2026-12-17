@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "houseBARty prep: things to make before guests arrive",
+  "type": "object",
+  "required": ["prep"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "prep": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["name", "time", "how"],
+        "properties": { "name": { "type": "string" }, "time": { "type": "string" }, "how": { "type": "string" } }
+      }
+    }
+  }
+}
