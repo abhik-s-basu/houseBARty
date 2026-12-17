@@ -8,6 +8,10 @@ import { DRINKS, FLAVOR_AXES, CREW } from './data/drinks.js'
 import { INGREDIENTS, WHERE, SPIRITS } from './data/ingredients.js'
 import { LEVELS, filterDrinks, encodePlan, decodePlan } from './lib/match.js'
 import { drinkText, drinkUrl, planText, planUrl, stripPlan } from './lib/share.js'
+import { COLLECTIONS, collectionFromPath } from './data/collections.js'
+
+// On a seasonal page (/christmas-cocktails/ etc.) the home page gets that page's hero and picks
+const COLLECTION = collectionFromPath(location.pathname)
 
 const save = (k, v) => {
   try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage unavailable */ }
@@ -38,7 +42,7 @@ export default function App() {
   const [openId, setOpenId] = useState(first.drink || null)
   const [planner, setPlanner] = useState(first.planner || null)
   const [share, setShare] = useState(null)
-  const [welcome, setWelcome] = useState(() => !stored('hb-welcomed', false) && !location.hash)
+  const [welcome, setWelcome] = useState(() => !stored('hb-welcomed', false) && !location.hash && !COLLECTION)
 
   useEffect(() => save('hb-crew', crewId), [crewId])
 
@@ -75,7 +79,7 @@ export default function App() {
     <>
       <a className="skip" href="#menu">Skip to the drinks</a>
       <header className="top">
-        <a className="wordmark" href="#" onClick={(e) => { e.preventDefault(); closeDrink(); scrollTo({ top: 0, behavior: 'smooth' }) }}>
+        <a className="wordmark" href={COLLECTION ? '/' : '#'} onClick={(e) => { if (COLLECTION) return; e.preventDefault(); closeDrink(); scrollTo({ top: 0, behavior: 'smooth' }) }}>
           house<b>BAR</b>ty
         </a>
         <button className="plan-btn" onClick={openPlanner}>
@@ -84,7 +88,9 @@ export default function App() {
         </button>
       </header>
 
-      <Hero crewId={crewId} setCrewId={setCrewId} onOpen={openDrink} onPlan={openPlanner} />
+      <Hero crewId={crewId} setCrewId={setCrewId} onOpen={openDrink} onPlan={openPlanner} collection={COLLECTION} />
+
+      {COLLECTION && <CollectionPicks c={COLLECTION} onOpen={openDrink} />}
 
       <main id="menu" className="menu">
         <FilterBar filters={filters} setFilters={setFilters} count={matches.length} />
@@ -123,6 +129,12 @@ export default function App() {
       <footer className="foot">
         <p><strong>Drink responsibly.</strong> The legal drinking age depends on your state, from 18 to 25. Don’t drink and drive; book the cab before the second round.</p>
         <p className="small">Availability checked December 2026 and it changes often, so confirm in your app with your pincode.</p>
+        <p className="small foot-links">
+          {COLLECTION && <><a href="/">All drinks</a> · </>}
+          {COLLECTIONS.filter((c) => c !== COLLECTION).map((c, i) => (
+            <span key={c.id}>{i > 0 && ' · '}<a href={`/${c.id}/`}>{c.linkText}</a></span>
+          ))}
+        </p>
       </footer>
 
       <AnimatePresence>
@@ -180,9 +192,9 @@ export default function App() {
   )
 }
 
-function Hero({ crewId, setCrewId, onOpen, onPlan }) {
+function Hero({ crewId, setCrewId, onOpen, onPlan, collection }) {
   const reduce = useReducedMotion()
-  const featured = DRINKS[0]
+  const featured = (collection && DRINKS.find((d) => d.id === collection.featured)) || DRINKS[0]
   const n = featured.steps.length
   const [step, setStep] = useState(reduce ? n - 1 : 0)
 
@@ -190,13 +202,13 @@ function Hero({ crewId, setCrewId, onOpen, onPlan }) {
     if (reduce) return
     const t = setTimeout(() => setStep((s) => (s + 1) % n), step === n - 1 ? 4200 : 2400)
     return () => clearTimeout(t)
-  }, [step, reduce])
+  }, [step, reduce, n])
 
   return (
     <section className="hero">
       <div className="hero-copy">
-        <h1>What are we pouring tonight?</h1>
-        <p className="lede">House-party cocktails you can make from a quick-commerce order and one trip to the liquor shop. No fancy bitters needed.</p>
+        <h1>{collection ? collection.h1 : 'What are we pouring tonight?'}</h1>
+        <p className="lede">{collection ? collection.lede : 'House-party cocktails you can make from a quick-commerce order and one trip to the liquor shop. No fancy bitters needed.'}</p>
 
         <fieldset className="crew">
           <legend>How many people?</legend>
@@ -213,7 +225,9 @@ function Hero({ crewId, setCrewId, onOpen, onPlan }) {
 
         <div className="hero-cta">
           <button className="big-btn" onClick={onPlan}>Help me plan a party</button>
-          <a className="hero-browse" href="#menu">or browse all {DRINKS.length} drinks ↓</a>
+          {collection
+            ? <a className="hero-browse" href="#picks">or see the {collection.drinks.length} picks ↓</a>
+            : <a className="hero-browse" href="#menu">or browse all {DRINKS.length} drinks ↓</a>}
         </div>
       </div>
 
@@ -270,6 +284,27 @@ function FilterBar({ filters, setFilters, count }) {
         {any ? <>Showing {count} of {DRINKS.length} drinks</> : <>{DRINKS.length} drinks. Tap to filter.</>}
         {any && <button className="f-clear" onClick={() => setFilters({ vibes: [], spirits: [], levels: [] })}>Clear all</button>}
       </p>
+    </section>
+  )
+}
+
+// A seasonal page's picks and hosting tips, built from the same shelf and panel as the home page
+function CollectionPicks({ c, onOpen }) {
+  const drinks = c.drinks.map((id) => DRINKS.find((d) => d.id === id)).filter(Boolean)
+  return (
+    <section id="picks" className="menu collection">
+      <Shelf title={c.picksTitle} sub={c.picksSub} drinks={drinks} onOpen={onOpen} />
+      <section className="where-key">
+        <h2>{c.tipsTitle}</h2>
+        <div className="tips">
+          {c.tips.map((t) => (
+            <div key={t.q}>
+              <h3>{t.q}</h3>
+              <p>{t.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </section>
   )
 }

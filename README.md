@@ -36,6 +36,8 @@ Every drink has its own page at `d/<drink-id>/`, written by `npm run build` (see
 
 The build also writes `sitemap.xml`, `llms.txt` (a plain-text map for AI assistants) and a noindex `404.html`; `robots.txt` is in `public/`. After a deploy, `npm run indexnow` tells Bing, Yandex and the other IndexNow engines what changed. Google reads the sitemap submitted in Search Console.
 
+Seasonal landing pages (`/christmas-cocktails/`, `/new-year-party-drinks/`) are defined in `src/data/collections.js`: headline, featured glass, picks and hosting tips. The app shows them with the home page layout, and the build writes their static page and FAQ structured data. Add a season by adding an entry there.
+
 ## Security
 
 `netlify.toml` sets the security headers, including a Content-Security-Policy that allows only this site's own scripts. If you add analytics or any outside script, add its domain there or it will be blocked. Never commit `.env`: anything in a `VITE_` variable ends up in the public JavaScript, so keep real secrets out of the front end entirely.
@@ -50,4 +52,4 @@ Generate the clips in Higgsfield, save them to `public/videos/<drink-id>/<step>.
 
 ## Deploy
 
-Netlify deploys every push to `main` (see Hosting). `.github/workflows/deploy.yml` also still publishes a copy to GitHub Pages; its pages carry canonical tags pointing at housebarty.com, but it's a duplicate, so switch it off in **Settings → Pages** and delete the workflow when convenient.
+Netlify deploys every push to `main` (see Hosting). `.github/workflows/deploy.yml` now publishes only redirect pages to GitHub Pages, so old abhik-s-basu.github.io/houseBARty/ links land on the same page at housebarty.com. To retire it: **Settings → Pages → Unpublish**, then delete the workflow.

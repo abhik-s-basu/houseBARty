@@ -16,6 +16,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { DRINKS } from '../src/data/drinks.js'
 import { INGREDIENTS, WHERE } from '../src/data/ingredients.js'
 import { scaled } from '../src/lib/amounts.js'
+import { COLLECTIONS } from '../src/data/collections.js'
 
 // ---------- site address ----------
 const envFile = existsSync('.env') ? readFileSync('.env', 'utf8') : ''
@@ -105,6 +106,8 @@ const homeBody = [
       `<ul>${list.map((d) => `<li><a href="/d/${d.id}/">${esc(d.name)}</a>: ${esc(d.line)} ${d.time} min, ${esc(d.level.toLowerCase())}.</li>`).join('')}</ul>`,
     ]
   }),
+  '<h2>For the season</h2>',
+  `<ul>${COLLECTIONS.map((c) => `<li><a href="/${c.id}/">${esc(c.linkText)}</a>: ${esc(c.picksSub)}</li>`).join('')}</ul>`,
   '<h2>Plan a party</h2>',
   '<p>Tell the party planner how many people are coming and what is already in your bar. It suggests drinks you can pour right away, or writes one shopping list for the whole menu that you can send to the group on WhatsApp.</p>',
   RESPONSIBLE,
@@ -199,6 +202,57 @@ for (const d of DRINKS) {
   }))
 }
 
+// ---------- seasonal pages ----------
+const collectionUrl = (c) => `${SITE}${c.id}/`
+for (const c of COLLECTIONS) {
+  const picks = c.drinks.map((id) => DRINKS.find((d) => d.id === id)).filter(Boolean)
+  const body = [
+    `<p><a href="/">houseBARty</a> › ${esc(c.linkText)}</p>`,
+    `<h1>${esc(c.h1)}</h1>`,
+    `<p>${esc(c.lede)}</p>`,
+    `<h2>${esc(c.picksTitle)}</h2>`,
+    `<p>${esc(c.picksSub)}</p>`,
+    `<ul>${picks.map((d) => `<li><a href="/d/${d.id}/">${esc(d.name)}</a>: ${esc(d.line)} ${d.time} min, ${esc(d.level.toLowerCase())}${d.batch ? ', batches well' : ''}.</li>`).join('')}</ul>`,
+    `<h2>${esc(c.tipsTitle)}</h2>`,
+    ...c.tips.map((t) => `<h3>${esc(t.q)}</h3><p>${esc(t.a)}</p>`),
+    `<p><a href="/">See all ${DRINKS.length} drinks</a></p>`,
+    RESPONSIBLE,
+  ].join('\n')
+
+  const jsonld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: c.picksTitle,
+      itemListElement: picks.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: drinkUrl(d), name: d.name })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: c.tips.map((t) => ({ '@type': 'Question', name: t.q, acceptedAnswer: { '@type': 'Answer', text: t.a } })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'houseBARty', item: SITE },
+        { '@type': 'ListItem', position: 2, name: c.linkText, item: collectionUrl(c) },
+      ],
+    },
+  ]
+
+  write(`dist/${c.id}/index.html`, page({
+    title: c.title,
+    description: c.description,
+    canonical: collectionUrl(c),
+    ogTitle: `${c.linkText} · houseBARty`,
+    ogDescription: c.description,
+    ogImage: `${SITE}og/${c.featured}.jpg`,
+    jsonld,
+    body,
+  }))
+}
+
 // ---------- 404 ----------
 write('dist/404.html', page({
   title: 'Page not found · houseBARty',
@@ -210,16 +264,19 @@ write('dist/404.html', page({
 }))
 
 // ---------- sitemap ----------
-const urls = [{ loc: SITE, priority: '1.0' }, ...DRINKS.map((d) => ({ loc: drinkUrl(d), priority: '0.8' }))]
+const urls = [
+  { loc: SITE, priority: '1.0', img: 'home' },
+  ...COLLECTIONS.map((c) => ({ loc: collectionUrl(c), priority: '0.9', img: c.featured })),
+  ...DRINKS.map((d) => ({ loc: drinkUrl(d), priority: '0.8', img: d.id })),
+]
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map((u) => {
-  const id = u.loc.match(/\/d\/([^/]+)\/$/)?.[1] || 'home'
   return `  <url>
     <loc>${esc(u.loc)}</loc>
     <lastmod>${TODAY}</lastmod>
     <priority>${u.priority}</priority>
-    <image:image><image:loc>${SITE}og/${id}.jpg</image:loc></image:image>
+    <image:image><image:loc>${SITE}og/${u.img}.jpg</image:loc></image:image>
   </url>`
 }).join('\n')}
 </urlset>
@@ -237,10 +294,14 @@ ${SHELVES.map(([cat, title]) => {
   return list.length ? `## ${title}\n\n${list.map((d) => `- [${d.name}](${drinkUrl(d)}): ${d.line}`).join('\n')}` : ''
 }).filter(Boolean).join('\n\n')}
 
+## For the season
+
+${COLLECTIONS.map((c) => `- [${c.linkText}](${collectionUrl(c)}): ${c.picksSub}`).join('\n')}
+
 ## Notes
 
 - Drink responsibly. The legal drinking age in India depends on your state, from 18 to 25.
 - Availability and prices change often; confirm in your app with your pincode.
 `)
 
-console.log(`Prerendered home, ${DRINKS.length} drink pages, 404, sitemap.xml and llms.txt for ${ORIGIN}`)
+console.log(`Prerendered home, ${COLLECTIONS.length} seasonal pages, ${DRINKS.length} drink pages, 404, sitemap.xml and llms.txt for ${ORIGIN}`)

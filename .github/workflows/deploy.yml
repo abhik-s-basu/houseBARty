@@ -1,8 +1,14 @@
-name: Deploy to GitHub Pages
+# The site lives on Netlify at housebarty.com. GitHub Pages used to publish a second copy at
+# abhik-s-basu.github.io/houseBARty/, which search engines would see as a duplicate. This now
+# publishes only redirect pages (.github/pages-redirect/) that send every old address to the
+# same page on housebarty.com. To retire it completely: Settings → Pages → Unpublish, then
+# delete this file.
+name: Redirect GitHub Pages to housebarty.com
 
 on:
   push:
     branches: [main]
+    paths: ['.github/pages-redirect/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
 
 permissions:
@@ -19,16 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .github/pages-redirect
 
   deploy:
     needs: build

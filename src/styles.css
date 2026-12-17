@@ -190,6 +190,11 @@ legend span { font-weight: 400; opacity: .7; font-size: .9rem; }
 .where-key h2 { font-size: 1.6rem; margin-bottom: 16px; }
 .where-key ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 24px; }
 .where-key li { display: flex; gap: 12px; align-items: flex-start; }
+.collection { padding-bottom: 0; }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 28px; }
+.tips h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.tips p { max-width: 60ch; }
+.foot-links a { color: inherit; }
 .bitters { margin-top: 20px; padding-top: 16px; border-top: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent); max-width: 70ch; }
 
 .where {
