@@ -20,13 +20,14 @@
   force = true
 
 # Security headers for every page.
-# The CSP allows only this site's own scripts. Styles need 'unsafe-inline' for React style
+# The CSP allows only this site's own scripts, plus Cloudflare Web Analytics
+# (static.cloudflareinsights.com serves the beacon, cloudflareinsights.com receives it). Styles need 'unsafe-inline' for React style
 # attributes and the share-card renderer; data:/blob: cover the share images, the confetti
 # worker and inlined fonts. If you add analytics or any outside script, add its domain here.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://cloudflareinsights.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
