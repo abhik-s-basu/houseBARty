@@ -264,6 +264,21 @@ write('dist/404.html', page({
   body: '<h1>This page doesn’t exist</h1><p><a href="/">See all the drinks</a></p>',
 }))
 
+// ---------- party rooms ----------
+// Every /p/<party-id> address is served this one page (see the redirect in netlify.toml); the app
+// then loads the party. It is never indexed. netlify/edge-functions/party-preview.js swaps in the
+// party's own title and details when a chat app fetches the link for a preview.
+write('dist/p/index.html', page({
+  title: 'You’re invited · houseBARty',
+  description: 'Open the invite for the date, the place and the menu, and RSVP in a few taps.',
+  canonical: null,
+  ogTitle: 'You’re invited to a houseBARty',
+  ogDescription: 'Tap for the date, the place and the menu. RSVP in a few taps.',
+  ogImage: `${SITE}og/invite.jpg`,
+  robots: 'noindex, nofollow',
+  body: '<h1>You’re invited to a houseBARty</h1><p>Loading the invite…</p><p><a href="/">See all the drinks</a></p>',
+}))
+
 // ---------- sitemap ----------
 const urls = [
   { loc: SITE, priority: '1.0', img: 'home' },

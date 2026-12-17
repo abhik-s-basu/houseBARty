@@ -23,7 +23,7 @@ await server.listen()
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1300, height: 700 }, deviceScaleFactor: 1 })
 
-for (const id of ['home', ...DRINKS.map((d) => d.id)]) {
+for (const id of ['home', 'invite', ...DRINKS.map((d) => d.id)]) {
   await page.goto(`http://127.0.0.1:5199/?card=${id}&format=og`)
   const card = page.locator('.sc')
   await card.waitFor()

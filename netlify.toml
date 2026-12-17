@@ -19,6 +19,20 @@
   status = 301
   force = true
 
+# Party rooms: every /p/<party-id> address shows the same page, which then loads that party.
+# /api/party is answered by netlify/functions/party.mjs (it sets its own path).
+[[redirects]]
+  from = "/p/*"
+  to = "/p/index.html"
+  status = 200
+
+# Party pages are private to the people who have the link: keep them out of search engines
+[[headers]]
+  for = "/p/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+
 # Security headers for every page.
 # The CSP allows only this site's own scripts, plus Cloudflare Web Analytics
 # (static.cloudflareinsights.com serves the beacon, cloudflareinsights.com receives it). Styles need 'unsafe-inline' for React style

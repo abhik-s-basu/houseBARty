@@ -1,0 +1,188 @@
+// Party rooms in the browser: talking to /api/party, remembering which parties this phone
+// hosts or has RSVPed to, turning RSVPs into a menu, and writing the messages people send.
+import { buildPlan } from './match.js'
+import { download } from './share.js'
+import { partyTitle, whereText, fmtDate, fmtTime, boozeLabel, validTime } from './partyRules.js'
+
+// ---------- the API ----------
+
+async function api(method, path, { body, hostKey, guest } = {}) {
+  const headers = {}
+  if (body) headers['content-type'] = 'application/json'
+  if (hostKey) headers['x-host-key'] = hostKey
+  if (guest) headers['x-guest'] = guest
+  let res
+  try {
+    res = await fetch(`/api/party${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+  } catch {
+    throw Object.assign(new Error('offline'), { code: 'offline' })
+  }
+  let data = null
+  try { data = await res.json() } catch { /* not JSON */ }
+  if (!res.ok) throw Object.assign(new Error(data?.error || 'server'), { code: data?.error || 'server', status: res.status })
+  return data
+}
+
+export const createParty = (body) => api('POST', '', { body })
+export const loadParty = (id, auth) => api('GET', `/${id}`, auth)
+export const saveParty = (id, hostKey, body) => api('PATCH', `/${id}`, { body, hostKey })
+export const deleteParty = (id, hostKey) => api('DELETE', `/${id}`, { hostKey })
+export const sendRsvp = (id, body) => api('POST', `/${id}/rsvp`, { body })
+export const changeRsvp = (id, gid, auth, body) => api('PUT', `/${id}/rsvp/${gid}`, { body, ...auth })
+export const removeGuest = (id, gid, hostKey) => api('DELETE', `/${id}/rsvp/${gid}`, { hostKey })
+
+// What to tell someone when a call fails
+export const errorText = (e) => ({
+  offline: 'You’re offline. Check your internet and try again.',
+  slow_down: 'That’s a lot in one go. Give it a few minutes and try again.',
+  closed: 'RSVPs are closed for this party.',
+  full: 'This party’s guest list is full.',
+  taken: 'Someone already replied with that name.',
+  not_listed: 'That name isn’t on the guest list.',
+  not_found: 'Can’t find this party any more.',
+  name: 'Add a name with at least one letter.',
+  map: 'That’s not a Google Maps link.',
+  date_past: 'That date’s gone. Pick today or later.',
+  list: 'Add at least one name, or pick Anyone with the link.',
+}[e?.code] || 'Didn’t go through. Check your internet and try again.')
+
+// ---------- what this phone remembers (no login anywhere) ----------
+
+const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {} } catch { return {} } }
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage unavailable */ } }
+
+export const hostKeyFor = (id) => read('hb-host')[id] || ''
+export const rememberHost = (id, key) => write('hb-host', { ...read('hb-host'), [id]: key })
+export const guestFor = (id) => read('hb-guest')[id] || ''
+export const rememberGuest = (id, gid, token) => write('hb-guest', { ...read('hb-guest'), [id]: `${gid}.${token}` })
+export function forgetParty(id) {
+  for (const k of ['hb-host', 'hb-guest']) {
+    const all = read(k)
+    delete all[id]
+    write(k, all)
+  }
+}
+
+// ---------- links ----------
+
+// A party lives on the site it was made on, so its links use this page's own address
+export const partyUrl = (id) => `${location.origin}/p/${id}`
+export const hostUrl = (id, key) => `${partyUrl(id)}#host=${key}`
+
+// ---------- RSVPs -> menu ----------
+
+const top = (counts, n) => Object.entries(counts || {}).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k)
+
+// The planner's result for a party, sized and steered by who has said yes so far
+export function roomPlan(p) {
+  const a = p.agg
+  const answers = { ...p.plan, n: Math.max(1, a.drinkers) }
+  if (p.plan.m === 'have') {
+    answers.s = [...new Set([...(p.plan.s || []), ...a.bottles])]
+  } else {
+    const crowd = top(a.spirits, 2)
+    if ((p.plan.gp || !p.plan.sp?.length) && crowd.length) answers.sp = crowd
+    answers.v = [...new Set([...(p.plan.v || []), ...top(a.flavours, 3)])].slice(0, 3)
+  }
+  const plan = buildPlan(answers)
+  // Things the cocktail maths doesn't cover: beer for the beer drinkers, soft drinks for those not drinking
+  plan.extras = []
+  // One can a round for someone who only drinks beer; half that for someone who also picked a spirit
+  if (a.beer > 0) {
+    const only = a.beerOnly || 0
+    const cans = only * plan.r + Math.ceil(((a.beer - only) * plan.r) / 2)
+    plan.extras.push({ id: 'beer', where: 'liquor', name: 'Beer', main: `${cans} can${cans > 1 ? 's' : ''}`, hint: `for ${a.beer} who picked beer` })
+  }
+  if (a.nd > 0) {
+    const litres = Math.max(1, Math.ceil(a.nd * 0.5 * plan.r))
+    plan.extras.push({ id: 'soft', where: 'qc', name: 'Soda, juice and extra ice', main: `${litres} litre${litres > 1 ? 's' : ''}`, hint: `for ${a.nd} not drinking` })
+  }
+  if (plan.shop) for (const x of plan.extras) plan.shop.groups[x.where].push(x)
+  return plan
+}
+
+// ---------- words ----------
+
+// A sticker for the occasion; चलो, party! when there isn't one we know
+export function occasionSticker(p) {
+  const o = (p.occasion || '').toLowerCase()
+  if (/nye|new year|naya saal/.test(o)) return 'नया साल!'
+  if (/birthday|bday|b'day/.test(o)) return 'हैप्पी बर्थडे!'
+  if (/christmas|xmas/.test(o)) return 'मेरी क्रिसमस!'
+  if (/diwali/.test(o)) return 'शुभ दीवाली!'
+  if (/holi/.test(o)) return 'होली है!'
+  if (/housewarming|house warming|griha/.test(o)) return 'नया घर!'
+  return 'चलो, party!'
+}
+
+// "Riya is in." / "Riya and Kabir are in." / "Riya, Kabir + 6 more are in."
+export function goingLine(going) {
+  if (!going?.n) return ''
+  const [a, b] = going.names
+  if (going.n === 1) return `${a} is in.`
+  if (going.n === 2 && b) return `${a} and ${b} are in.`
+  return b ? `${a}, ${b} + ${going.n - 2} more are in.` : `${a} + ${going.n - 1} more are in.`
+}
+
+export const arriveText = (a) => ({ ontime: 'On time', late: 'Bit late', vlate: 'Fashionably late' }[a] || (validTime(a) ? `Around ${fmtTime(a)}` : ''))
+
+const when = (p) => [fmtDate(p.date), fmtTime(p.time)].filter(Boolean).join(' · ')
+
+export function inviteText(p) {
+  // A line is left out when its detail was never filled in
+  const facts = [
+    when(p) && `📅 ${when(p)}`,
+    whereText(p) && `📍 ${whereText(p)}`,
+    p.booze === 'byob' ? '🍾 BYOB, bring your favourite bottle' : `🍹 ${boozeLabel(p)}`,
+  ].filter(Boolean)
+  return [`🎉 You're invited to *${partyTitle(p)}*!`, '', ...facts, '', 'Tap to RSVP 👇', partyUrl(p.id), '', 'Aana zaroor! 🥳'].join('\n')
+}
+
+export function reminderText(p) {
+  const on = [fmtDate(p.date) && `on ${fmtDate(p.date)}`, fmtTime(p.time) && `at ${fmtTime(p.time)}`].filter(Boolean).join(' ')
+  return [`⏰ *${partyTitle(p)}* is ${on || 'coming up'}!`, 'Coming? RSVP here 👇', partyUrl(p.id)].join('\n')
+}
+
+export const hostLinkText = (p, key) =>
+  [`🔑 Your host link for *${partyTitle(p)}*. Keep it safe, it's your only way back in:`, hostUrl(p.id, key)].join('\n')
+
+export const goingText = (p) => [`I'm going to *${partyTitle(p)}* 🎉`, `Throwing your own? ${location.origin}`].join('\n')
+
+export const sorryText = () => 'Sorry, can’t make it to your houseBARty 😭 Next time, pakka!'
+
+// ---------- calendar ----------
+
+const pad = (n) => String(n).padStart(2, '0')
+const stamp = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`
+
+// Start and end as calendar stamps: four hours from the start time, or the whole day if no time was set
+function span(p) {
+  const day = p.date.replace(/-/g, '')
+  if (!p.time) {
+    const next = new Date(`${p.date}T00:00:00`)
+    next.setDate(next.getDate() + 1)
+    return { allDay: true, start: day, end: `${next.getFullYear()}${pad(next.getMonth() + 1)}${pad(next.getDate())}` }
+  }
+  const start = new Date(`${p.date}T${p.time}:00`)
+  return { allDay: false, start: stamp(start), end: stamp(new Date(start.getTime() + 4 * 3600e3)) }
+}
+
+export function googleCalendarUrl(p) {
+  const { start, end } = span(p)
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: partyTitle(p), dates: `${start}/${end}`, details: `RSVP and menu: ${partyUrl(p.id)}`, location: whereText(p) })
+  return `https://calendar.google.com/calendar/render?${q}`
+}
+
+export function downloadIcs(p) {
+  const { allDay, start, end } = span(p)
+  const text = (s) => String(s).replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n')
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//houseBARty//party//EN', 'BEGIN:VEVENT',
+    `UID:${p.id}@housebarty.com`, `DTSTAMP:${stamp(new Date())}`,
+    allDay ? `DTSTART;VALUE=DATE:${start}` : `DTSTART:${start}`,
+    allDay ? `DTEND;VALUE=DATE:${end}` : `DTEND:${end}`,
+    `SUMMARY:${text(partyTitle(p))}`, whereText(p) && `LOCATION:${text(whereText(p))}`,
+    `DESCRIPTION:${text(`RSVP and menu: ${partyUrl(p.id)}`)}`, 'END:VEVENT', 'END:VCALENDAR',
+  ].filter(Boolean).join('\r\n')
+  download(new Blob([ics], { type: 'text/calendar' }), 'housebarty-party.ics')
+}

@@ -120,10 +120,16 @@ export function shoppingFor(drinks, serves, { skip = [], rounds = ROUNDS } = {})
 }
 
 const PLAN_SIZE = { duo: 3, squad: 4, gang: 4, party: 5 }
+const ROOM_MENU = 4
 
-export const roundsOf = (a) => ([1, 2, 3].includes(a?.r) ? a.r : ROUNDS)
+export const MAX_ROUNDS = 5
+export const roundsOf = (a) => (Number.isInteger(a?.r) && a.r >= 1 && a.r <= MAX_ROUNDS ? a.r : ROUNDS)
 
 export const crewById = (id) => CREW.find((c) => c.id === id) || CREW[1]
+
+// "Gin", "Rum + Whisky": the base spirits of a drink, for its tile
+export const spiritLabel = (drink) =>
+  spiritsOf(drink).map((k) => SPIRITS.find((s) => s.key === k)?.label).filter(Boolean).join(' + ')
 
 export function tipsFor(drinks) {
   const fams = [...new Set(drinks.flatMap(spiritsOf))]
@@ -151,8 +157,12 @@ export function decodePlan(code) {
 }
 
 // Everything the result screen and share card need, from the saved answers
+// answers.n (a party room's live headcount) takes the place of the fixed crew sizes
 export function buildPlan(answers) {
-  const crew = crewById(answers.c)
+  const n = Number.isInteger(answers.n) && answers.n > 0 ? answers.n : 0
+  const crew = n ? { id: 'room', label: String(n), serves: n } : crewById(answers.c)
+  // A party room's menu is always four cocktails, so it doesn't change size as people RSVP
+  const size = n ? ROOM_MENU : PLAN_SIZE[crew.id] || 4
   if (answers.m === 'have') {
     const owned = [...(answers.s || []), ...(answers.x || [])]
     const inv = fromInventory(owned)
@@ -164,6 +174,6 @@ export function buildPlan(answers) {
   }
   const drinks = answers.d?.length
     ? answers.d.map((id) => DRINKS.find((x) => x.id === id)).filter(Boolean)
-    : recommend({ vibes: answers.v, spirits: answers.sp, effort: answers.e, style: answers.st, count: PLAN_SIZE[crew.id] || 4 })
+    : recommend({ vibes: answers.v, spirits: answers.sp, effort: answers.e, style: answers.st, count: size })
   return { ...answers, r: roundsOf(answers), crew, drinks, shop: shoppingFor(drinks, crew.serves, { rounds: roundsOf(answers) }), tips: tipsFor(drinks) }
 }

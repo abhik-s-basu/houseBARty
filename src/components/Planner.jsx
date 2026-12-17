@@ -3,8 +3,11 @@ import { AnimatePresence, motion } from 'motion/react'
 import PourStage from './PourStage.jsx'
 import { CREW, FLAVOR_AXES } from '../data/drinks.js'
 import { INGREDIENTS, SPIRITS, WHERE, BAR_SPIRITS } from '../data/ingredients.js'
-import { buildPlan } from '../lib/match.js'
+import { buildPlan, spiritLabel } from '../lib/match.js'
 import { stripPlan } from '../lib/share.js'
+import { createParty, rememberHost, errorText } from '../lib/party.js'
+import { cleanText, cleanMap, hasLetter, partyTitle, parseDmy, typeDmy, LIMITS } from '../lib/partyRules.js'
+import { Field, Label, Switch, Chip, NamesBox } from './PartyBits.jsx'
 
 const MIXER_GROUPS = [
   ['Fizz', ['soda', 'tonic', 'cola', 'lemonSoda', 'gingerAle']],
@@ -30,23 +33,55 @@ const ROUND_OPTS = [
   [1, '1 round', 'A quick drink before heading out'],
   [2, '2 rounds', 'The usual house party'],
   [3, '3 rounds', 'Going late'],
+  [4, '4 rounds', 'A long night'],
+  [5, '5 rounds', 'Till the sun comes up'],
 ]
 
+// "Just the drinks": the booze question, then these, ending on the plan
 const FLOWS = {
   have: ['spirits', 'mixers', 'crew', 'result'],
   buy: ['style', 'spirit', 'effort', 'crew', 'result'],
 }
 
+// "Plan + invite the gang": the invite first, then the booze question, then these. No crew size
+// (the RSVPs give the headcount) and no result screen (the party page shows the menu).
+const INVITE = ['who', 'when', 'ask']
+const ROOM_FLOWS = {
+  have: ['spirits', 'mixers', 'rounds'],
+  buy: ['style', 'spirit', 'effort', 'rounds'],
+  byob: ['spirits', 'mixers', 'rounds'],
+}
+
+const TIMES = [['19:00', '7 pm'], ['20:00', '8 pm'], ['21:00', '9 pm'], ['22:00', '10 pm']]
+
+const localToday = () => {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 const toggle = (list = [], v) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
 
 export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare, onPlan }) {
-  const [a, setA] = useState(() => ({ m: null, s: [], x: ['ice'], v: [], sp: [], e: 'Medium', st: 'mix', c: crewId, r: 2, ...initial }))
-  const [i, setI] = useState(() => (initial ? FLOWS[initial.m].length - 1 : -1))
+  const [a, setA] = useState(() => ({ m: null, s: [], x: ['ice'], v: [], sp: [], e: 'Medium', st: 'mix', c: crewId, r: 2, gp: false, ...initial }))
+  // intent: 'drinks' (menu and list only) or 'invite' (a party room). bz: who is getting the booze.
+  const [intent, setIntent] = useState(initial ? 'drinks' : null)
+  const [bz, setBz] = useState(initial?.m || null)
+  const [fromPlan, setFromPlan] = useState(false)
+  const [inv, setInvState] = useState({ name: '', occasion: '', title: '', own: false, date: '', time: '', other: false, where: 'My home', map: '', ask: { drinks: true, arrive: true, plus: true }, open: true, list: [], showNames: true })
+  const [touched, setTouched] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  // A shared plan link opens straight on its result: the booze question, then the flow
+  const [i, setI] = useState(() => (initial ? FLOWS[initial.m].length : -1))
   const [dir, setDir] = useState(1)
   const top = useRef(null)
-  const flow = a.m ? FLOWS[a.m] : []
-  const screen = i < 0 ? 'intro' : flow[i]
+  const steps = !intent ? []
+    : intent === 'invite' ? (fromPlan ? INVITE : [...INVITE, 'booze', ...(bz ? ROOM_FLOWS[bz] : [])])
+    : ['booze', ...(a.m ? FLOWS[a.m] : [])]
+  const screen = i < 0 ? 'intro' : steps[i]
+  const dots = steps.filter((x) => x !== 'result')
   const plan = useMemo(() => (screen === 'result' ? buildPlan(a) : null), [screen, a])
+  const setInv = (patch) => setInvState((x) => ({ ...x, ...patch }))
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape' && !document.querySelector('.sheet, .ss')) onClose() }
@@ -65,9 +100,56 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
 
   const set = (patch) => setA((x) => ({ ...x, ...patch, d: undefined }))
   const go = (n) => { setDir(n > i ? 1 : -1); setI(n) }
-  const start = (m) => { setA((x) => ({ ...x, m, d: undefined })); setDir(1); setI(0) }
+  const pickIntent = (what) => { setIntent(what); setFromPlan(false); setErr(''); setDir(1); setI(0) }
+  const pickBooze = (what) => {
+    setBz(what)
+    // BYOB works like "I have the booze": the host's bottles now, the guests' bottles as they RSVP
+    setA((x) => ({ ...x, m: what === 'byob' ? 'have' : what, gp: what === 'buy' && intent === 'invite' && inv.ask.drinks && x.sp.length === 0, d: undefined }))
+    go(i + 1)
+  }
+  const startOver = () => { setA((x) => ({ ...x, m: null, d: undefined })); setIntent(null); setBz(null); setFromPlan(false); setErr(''); go(-1) }
+  // From a finished plan: keep the drinks answers, just ask about the invite
+  const makeParty = () => { setBz(a.m); setFromPlan(true); setIntent('invite'); setErr(''); setDir(1); setI(0) }
+  const back = () => {
+    setErr('')
+    if (fromPlan && i === 0) { setFromPlan(false); setIntent('drinks'); setDir(-1); setI(FLOWS[a.m].length); return }
+    go(i - 1)
+  }
 
-  const canNext = screen !== 'spirits' || a.s.length > 0
+  const name = cleanText(inv.name, LIMITS.name)
+  const nameOk = hasLetter(name)
+  // The date is typed as dd/mm/yyyy; dateYmd is null until it is a full, real date
+  const dateYmd = parseDmy(inv.date)
+  const datePast = !!dateYmd && dateYmd < localToday()
+  const dateBad = dateYmd === null && inv.date.length === 10
+  const mapBad = cleanMap(inv.map) === null
+  const title = partyTitle({ name: name || 'Your name', occasion: cleanText(inv.occasion, LIMITS.occasion), title: inv.own ? cleanText(inv.title, LIMITS.title) : '' })
+  const canNext =
+    screen === 'who' ? nameOk
+    : screen === 'when' ? dateYmd !== null && !datePast && !mapBad
+    : screen === 'ask' ? inv.open || inv.list.length > 0
+    : screen === 'spirits' ? bz === 'byob' || a.s.length > 0
+    : true
+  const isLast = intent === 'invite' && screen !== 'booze' && i === steps.length - 1 && (fromPlan || !!bz)
+
+  async function create() {
+    setBusy(true)
+    setErr('')
+    try {
+      const { id, hostKey } = await createParty({
+        name, occasion: inv.occasion, title: inv.own ? inv.title : '', date: dateYmd || '', time: inv.time, where: inv.where, map: inv.map,
+        ask: inv.ask, open: inv.open, list: inv.open ? [] : inv.list, showNames: inv.showNames,
+        booze: bz,
+        plan: a.m === 'buy' ? { m: 'buy', v: a.v, sp: a.sp, e: a.e, st: a.st, r: a.r, gp: !!a.gp } : { m: 'have', s: a.s, x: a.x, r: a.r },
+      })
+      rememberHost(id, hostKey)
+      // The host key rides after the #, which browsers never send to any server
+      location.assign(`/p/${id}#host=${hostKey}&new=1`)
+    } catch (e) {
+      setErr(errorText(e))
+      setBusy(false)
+    }
+  }
 
   return (
     <motion.div
@@ -82,9 +164,9 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
     >
       <div className="pl-bar">
         <span className="pl-brand">Party planner</span>
-        {flow.length > 0 && screen !== 'result' && (
-          <ol className="pl-dots" aria-label={`Question ${i + 1} of ${flow.length - 1}`}>
-            {flow.slice(0, -1).map((f, n) => <li key={f} className={n < i ? 'done' : n === i ? 'now' : ''} />)}
+        {dots.length > 0 && screen !== 'result' && screen !== 'intro' && (
+          <ol className="pl-dots" aria-label={`Step ${i + 1} of ${dots.length}`}>
+            {dots.map((f, n) => <li key={f} className={n < i ? 'done' : n === i ? 'now' : ''} />)}
           </ol>
         )}
         <button className="close pl-close" onClick={onClose} aria-label="Close planner">✕</button>
@@ -93,7 +175,7 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
       <div className="pl-wrap">
         <AnimatePresence mode="wait" initial={false} custom={dir}>
           <motion.section
-            key={screen + a.m}
+            key={screen + a.m + intent}
             className={`pl-screen pl-${screen}`}
             custom={dir}
             initial={{ opacity: 0, x: 40 * dir }}
@@ -101,10 +183,99 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
             exit={{ opacity: 0, x: -40 * dir, transition: { duration: 0.15 } }}
             transition={{ type: 'spring', stiffness: 260, damping: 28 }}
           >
-            {screen === 'intro' && <Intro onPick={start} />}
+            {screen === 'intro' && <Intro onPick={pickIntent} />}
+
+            {screen === 'who' && (
+              <Q title="Whose party is it?" sub="This goes on the invite. Only your name is a must.">
+                <div className="pr-form">
+                  <Field
+                    label="Your name" value={inv.name} placeholder="Type your name" max={LIMITS.name} autoFocus
+                    onChange={(v) => { setInv({ name: v }); setTouched(true) }}
+                    error={touched && !nameOk ? 'Add a name so friends know whose party it is.' : ''}
+                  />
+                  <Field label="What’s the occasion?" optional value={inv.occasion} placeholder="e.g. birthday, NYE" max={LIMITS.occasion} onChange={(v) => setInv({ occasion: v })} />
+                  <div className="pr-says">
+                    <small>Your invite will say</small>
+                    <span className="pr-title-card">{title}</span>
+                  </div>
+                  {inv.own
+                    ? <Field label="Party title" optional value={inv.title} placeholder="e.g. Riya & Kabir’s houseBARty" max={LIMITS.title} onChange={(v) => setInv({ title: v })} />
+                    : <button type="button" className="pr-link" onClick={() => setInv({ own: true })}>Write your own title</button>}
+                </div>
+              </Q>
+            )}
+
+            {screen === 'when' && (
+              <Q title="When and where?" sub="Skip anything you haven’t decided. You can change it later.">
+                <div className="pr-form">
+                  <Field
+                    label="Date" optional inputMode="numeric" value={inv.date} placeholder="dd/mm/yyyy" max={10}
+                    onChange={(v) => setInv({ date: typeDmy(v) })}
+                    error={datePast ? 'That date’s gone. Pick today or later.' : dateBad ? 'That’s not a real date. Type it as dd/mm/yyyy.' : ''}
+                  />
+                  <div className="pr-block">
+                    <Label optional>Time</Label>
+                    <div className="pl-chipset">
+                      {TIMES.map(([v, text]) => (
+                        <Chip key={v} on={!inv.other && inv.time === v} onClick={() => setInv({ other: false, time: !inv.other && inv.time === v ? '' : v })}>{text}</Chip>
+                      ))}
+                      <Chip on={inv.other} onClick={() => setInv({ other: !inv.other, time: '' })}>Other</Chip>
+                    </div>
+                    {inv.other && <input type="time" className="pr-input pr-time" aria-label="Start time" value={inv.time} onChange={(e) => setInv({ time: e.target.value })} />}
+                  </div>
+                  <Field label="Where?" optional value={inv.where} placeholder={`e.g. ${name ? `${name}’s` : 'My'} place, Bandra`} max={LIMITS.where} helper="Anyone with the invite sees this." onChange={(v) => setInv({ where: v })} />
+                  <Field
+                    label="Google Maps link" optional type="url" inputMode="url" value={inv.map} placeholder="Paste a Google Maps link" max={LIMITS.map}
+                    helper="Only guests who RSVP see the map. In Google Maps: Share → Copy link."
+                    error={mapBad ? 'That’s not a Google Maps link. Paste one from Google Maps, or leave it empty.' : ''}
+                    onChange={(v) => setInv({ map: v })}
+                  />
+                </div>
+              </Q>
+            )}
+
+            {screen === 'ask' && (
+              <Q title="What should guests tell you?" sub="We always ask their name. Everything else is your call, and guests can skip it too.">
+                <div className="pr-switches">
+                  <Switch label="What they’re drinking" note="So the menu fits the crowd." on={inv.ask.drinks} onChange={(v) => setInv({ ask: { ...inv.ask, drinks: v } })} />
+                  <Switch label="When they’re coming" note="So you know when to start the first round." on={inv.ask.arrive} onChange={(v) => setInv({ ask: { ...inv.ask, arrive: v } })} />
+                  <Switch label="If they’re bringing anyone" note="Up to 3 plus-ones each." on={inv.ask.plus} onChange={(v) => setInv({ ask: { ...inv.ask, plus: v } })} />
+                </div>
+                <h3 className="pl-sub">Who can RSVP?</h3>
+                <div className="pl-options pr-two">
+                  <button className={`pl-opt ${inv.open ? 'on' : ''}`} aria-pressed={inv.open} onClick={() => setInv({ open: true })}>
+                    <b>Anyone with the link</b><small>Friends can forward it.</small>
+                  </button>
+                  <button className={`pl-opt ${!inv.open ? 'on' : ''}`} aria-pressed={!inv.open} onClick={() => setInv({ open: false })}>
+                    <b>Only my guest list</b><small>You add the names. Nobody else can join.</small>
+                  </button>
+                </div>
+                {!inv.open && <NamesBox names={inv.list} onChange={(list) => setInv({ list })} />}
+                <div className="pr-switches pr-gap">
+                  <Switch label="Show who’s coming to guests" note="First names only, like “Riya, Kabir + 6 more are in”." on={inv.showNames} onChange={(v) => setInv({ showNames: v })} />
+                </div>
+              </Q>
+            )}
+
+            {screen === 'booze' && <Booze invite={intent === 'invite'} onPick={pickBooze} />}
+
+            {screen === 'rounds' && (
+              <Q title="How many rounds?" sub="Two suits most parties. The headcount comes from your RSVPs.">
+                <div className="pl-options pl-rounds" role="radiogroup" aria-label="Rounds">
+                  {ROUND_OPTS.map(([n, label, note]) => (
+                    <button key={n} role="radio" aria-checked={a.r === n} className={`pl-opt ${a.r === n ? 'on' : ''}`} onClick={() => set({ r: n })}>
+                      <b>{label}</b><small>{note}</small>
+                    </button>
+                  ))}
+                </div>
+              </Q>
+            )}
 
             {screen === 'spirits' && (
-              <Q title="What’s in the bar?" sub="Tap every bottle you’ve got, even the half-finished ones.">
+              <Q
+                title={bz === 'byob' ? 'What are you bringing?' : 'What’s in the bar?'}
+                sub={bz === 'byob' ? 'Your bottles. Guests add theirs when they RSVP.' : 'Tap every bottle you’ve got, even the half-finished ones.'}
+              >
                 <Chips ids={BAR_SPIRITS} on={a.s} onToggle={(id) => set({ s: toggle(a.s, id) })} />
               </Q>
             )}
@@ -149,14 +320,19 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
                   {SPIRITS.map((s) => {
                     const on = a.sp.includes(s.key)
                     return (
-                      <button key={s.key} className={`pl-opt ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => set({ sp: toggle(a.sp, s.key) })}>
+                      <button key={s.key} className={`pl-opt ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => set({ sp: toggle(a.sp, s.key), gp: false })}>
                         <b>{s.label}</b>
                       </button>
                     )
                   })}
-                  <button className={`pl-opt ${a.sp.length === 0 ? 'on' : ''}`} aria-pressed={a.sp.length === 0} onClick={() => set({ sp: [] })}>
+                  <button className={`pl-opt ${a.sp.length === 0 && !a.gp ? 'on' : ''}`} aria-pressed={a.sp.length === 0 && !a.gp} onClick={() => set({ sp: [], gp: false })}>
                     <b>Surprise me</b>
                   </button>
+                  {intent === 'invite' && inv.ask.drinks && (
+                    <button className={`pl-opt ${a.gp ? 'on' : ''}`} aria-pressed={!!a.gp} onClick={() => set({ sp: [], gp: true })}>
+                      <b>Let my guests pick</b><small>We’ll go with what most people choose.</small>
+                    </button>
+                  )}
                 </div>
               </Q>
             )}
@@ -198,21 +374,37 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
                 ? <HaveResult plan={plan} onOpenDrink={onOpenDrink} />
                 : <BuyResult plan={plan} onOpenDrink={onOpenDrink} />
             )}
+
+            {screen === 'result' && plan && (
+              <section className="pr-upsell">
+                <div>
+                  <h3>Calling people over?</h3>
+                  <p>Turn this into an invite. Every RSVP keeps the menu and the list right.</p>
+                </div>
+                <button className="big-btn" onClick={makeParty}>Make it a party →</button>
+              </section>
+            )}
+
+            {err && <p className="pr-error pr-alert" role="alert">{err}</p>}
           </motion.section>
         </AnimatePresence>
       </div>
 
       {screen !== 'intro' && (
         <div className="pl-nav">
-          <button className="ghost-btn" onClick={() => go(i - 1)}>← Back</button>
+          <button className="ghost-btn" onClick={back}>← Back</button>
           {screen === 'result' ? (
             <>
-              <button className="ghost-btn" onClick={() => { setA((x) => ({ ...x, m: null, d: undefined })); go(-1) }}>Start over</button>
+              <button className="ghost-btn" onClick={startOver}>Start over</button>
               <button className="big-btn pl-share" onClick={() => onShare(plan)}>Share this plan</button>
             </>
+          ) : screen === 'booze' ? null : isLast ? (
+            <button className="big-btn pl-share" disabled={!canNext || busy} onClick={create}>
+              {busy ? 'Making your invite…' : 'Create my invite'}
+            </button>
           ) : (
-            <button className="big-btn" disabled={!canNext} onClick={() => go(i + 1)}>
-              {flow[i + 1] === 'result' ? 'Show my plan' : 'Next'}
+            <button className="big-btn" disabled={!canNext} onClick={() => { if (screen === 'who') setTouched(true); go(i + 1) }}>
+              {steps[i + 1] === 'result' ? 'Show my plan' : 'Next'}
             </button>
           )}
         </div>
@@ -226,16 +418,43 @@ function Intro({ onPick }) {
     <div className="pl-intro">
       <p className="pl-hi">चलो, party!</p>
       <h2>Let’s plan your party.</h2>
-      <p className="pl-lede">A few quick taps and you’ll have a drinks menu, a shopping list and recipes to share with the group.</p>
+      <p className="pl-lede">Drinks menu, shopping list, recipes. Add an invite if you’re calling people over.</p>
       <div className="pl-pick">
+        <button className="pl-door buy" onClick={() => onPick('invite')}>
+          <span className="pl-new">New</span>
+          <b>Plan + invite the gang</b>
+          <small>One link for everyone. Every RSVP keeps the menu and the shopping list right.</small>
+        </button>
+        <button className="pl-door have" onClick={() => onPick('drinks')}>
+          <b>Just the drinks</b>
+          <small>Menu, shopping list and recipes. No invites, no fuss.</small>
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// Who is getting the booze. BYOB is only offered when there are guests to bring bottles.
+function Booze({ invite, onPick }) {
+  return (
+    <div className="pl-intro">
+      <h2>{invite ? 'Now, the booze situation.' : 'First, the booze situation.'}</h2>
+      <p className="pl-lede">This decides what we ask next.</p>
+      <div className={`pl-pick ${invite ? 'pl-pick3' : ''}`}>
         <button className="pl-door have" onClick={() => onPick('have')}>
-          <b>I already have the booze</b>
+          <b>I’ve got the booze</b>
           <small>Tell us what’s in the bar. We’ll tell you what to make.</small>
         </button>
         <button className="pl-door buy" onClick={() => onPick('buy')}>
           <b>I need to buy it</b>
           <small>Tell us the vibe. We’ll pick the drinks and write the list.</small>
         </button>
+        {invite && (
+          <button className="pl-door byob" onClick={() => onPick('byob')}>
+            <b>Everyone brings a bottle</b>
+            <small>BYOB. Tell us what you’ve got. The menu grows as guests bring theirs.</small>
+          </button>
+        )}
       </div>
     </div>
   )
@@ -266,7 +485,7 @@ function Chips({ ids, on, onToggle }) {
   )
 }
 
-function Tile({ d, note, onOpen }) {
+export function Tile({ d, note, onOpen }) {
   return (
     <li>
       <button className="pt" style={{ '--drink': d.color, '--drink2': d.color2 }} onClick={() => onOpen(d.id)}>
@@ -274,6 +493,7 @@ function Tile({ d, note, onOpen }) {
         <span className="pt-body">
           <b>{d.name}</b>
           <small>{d.level} · {d.time} min</small>
+          {spiritLabel(d) && <span className="pt-spirit">{spiritLabel(d)}</span>}
           {note && <span className="pt-need">{note}</span>}
         </span>
       </button>
@@ -281,7 +501,7 @@ function Tile({ d, note, onOpen }) {
   )
 }
 
-const names = (ids) => ids.map((id) => INGREDIENTS[id].name.toLowerCase()).join(', ')
+export const names = (ids) => ids.map((id) => INGREDIENTS[id].name.toLowerCase()).join(', ')
 
 function HaveResult({ plan, onOpenDrink }) {
   const { ready, almost, buy } = plan.inv
@@ -363,7 +583,7 @@ function BuyResult({ plan, onOpenDrink }) {
   )
 }
 
-function Tips({ tips, extra }) {
+export function Tips({ tips, extra }) {
   if (!tips.length && !extra) return null
   return (
     <section className="pl-tips">
