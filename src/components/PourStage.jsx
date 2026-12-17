@@ -22,6 +22,16 @@ const GLASSES = {
     body: 'M128 140 L272 140 L272 372 Q272 396 248 396 L152 396 Q128 396 128 372 Z',
     bottom: 384, top: 158, xL: 138, xR: 262, rimY: 116, rimL: 124, rimR: 276,
   },
+  // glass mug with a handle (mules, hot drinks)
+  mug: {
+    body: 'M128 168 L258 168 L254 382 Q253 396 239 396 L147 396 Q133 396 132 382 Z',
+    bottom: 382, top: 186, xL: 140, xR: 248, rimY: 168, rimL: 128, rimR: 258, cx: 193,
+  },
+  // big balloon wine glass (G&Ts)
+  wine: {
+    body: 'M134 112 L266 112 Q300 196 274 254 Q250 300 200 302 Q150 300 126 254 Q100 196 134 112 Z',
+    bottom: 300, top: 130, xL: 122, xR: 278, rimY: 112, rimL: 134, rimR: 266,
+  },
 }
 
 const mlOf = (drink, id) => {
@@ -98,7 +108,7 @@ export default function PourStage({ drink, step = -1, mode = 'play', className =
       const row = Math.floor(i / perRow)
       const col = i % perRow
       const rowCount = Math.min(perRow, ice.n - row * perRow)
-      const startX = 200 - (rowCount * (ice.size + 6)) / 2
+      const startX = (g.cx || 200) - (rowCount * (ice.size + 6)) / 2
       out.push({
         x: startX + col * (ice.size + 6) + rand(i + 3) * 4,
         y: g.bottom - (row + 1) * (ice.size + 4) - 6 - rand(i) * 6,
@@ -136,6 +146,19 @@ export default function PourStage({ drink, step = -1, mode = 'play', className =
           <path d="M194 268 L206 268 L204 388 L196 388 Z" fill="#ffffff" fillOpacity="0.6" stroke={INK} strokeWidth="3" />
           <ellipse cx="200" cy="392" rx="58" ry="9" fill="#ffffff" fillOpacity="0.7" stroke={INK} strokeWidth="3" />
         </g>
+      )}
+
+      {drink.glass === 'wine' && (
+        <g>
+          <path d="M195 300 L205 300 L204 388 L196 388 Z" fill="#ffffff" fillOpacity="0.6" stroke={INK} strokeWidth="3" />
+          <ellipse cx="200" cy="392" rx="62" ry="9" fill="#ffffff" fillOpacity="0.7" stroke={INK} strokeWidth="3" />
+        </g>
+      )}
+      {drink.glass === 'mug' && (
+        <path d="M256 206 C 312 206, 312 334, 254 334" fill="none" stroke={INK} strokeWidth="18" strokeLinecap="round" />
+      )}
+      {drink.glass === 'mug' && (
+        <path d="M256 206 C 312 206, 312 334, 254 334" fill="none" stroke="#ffffff" strokeOpacity="0.85" strokeWidth="9" strokeLinecap="round" />
       )}
 
       {/* liquid + ice + muddled bits, clipped to the glass */}
@@ -242,6 +265,20 @@ export default function PourStage({ drink, step = -1, mode = 'play', className =
           transition={{ delay: 0.3 + i * 0.04, type: 'spring', stiffness: 400 }}
         />
       ))}
+
+      {/* steam */}
+      {drink.hot && rects.length > 0 && [0, 1, 2].map((i) => {
+        const x = 170 + i * 26
+        const d = `M${x} ${g.rimY - 8} q -12 -14 0 -28 q 12 -14 0 -28`
+        return animate ? (
+          <motion.path key={i} d={d} fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: [0, 0.45, 0], y: [10, -14, -30] }}
+            transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.6, ease: 'easeOut' }} />
+        ) : (
+          <path key={i} d={d} fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" opacity={0.3} transform={`translate(0 ${i === 1 ? -8 : 0})`} />
+        )
+      })}
 
       {/* garnish */}
       {state.garnish && drink.garnish.map((type, i) => (
@@ -588,6 +625,128 @@ function Garnish({ type, g, slot, animate, surface }) {
           ))}
         </g>
       )
+    case 'lemon':
+    case 'grapefruit':
+    case 'cucumber': {
+      const [rind, flesh, line] = { lemon: ['#F6D33C', '#FFF3A6', '#F6D33C'], grapefruit: ['#F28C6B', '#FFC2B0', '#F28C6B'], cucumber: ['#2E7D32', '#D8EFA8', '#B5DC7A'] }[type]
+      return wrap(
+        <g transform={`translate(${at.x} ${at.y})`}>
+          <circle r="26" fill={rind} stroke={INK} strokeWidth="3" />
+          <circle r="19" fill={flesh} />
+          {type === 'cucumber'
+            ? [0, 72, 144, 216, 288].map((d) => <ellipse key={d} cx={8 * Math.cos((d * Math.PI) / 180)} cy={8 * Math.sin((d * Math.PI) / 180)} rx="2" ry="3.4" fill="#F4FBE6" stroke={line} strokeWidth="1" transform={`rotate(${d + 90} ${8 * Math.cos((d * Math.PI) / 180)} ${8 * Math.sin((d * Math.PI) / 180)})`} />)
+            : [0, 60, 120, 180, 240, 300].map((d) => <line key={d} x1="0" y1="0" x2={19 * Math.cos((d * Math.PI) / 180)} y2={19 * Math.sin((d * Math.PI) / 180)} stroke={line} strokeWidth="2.5" />)}
+        </g>,
+      )
+    }
+    case 'kiwi':
+      return wrap(
+        <g transform={`translate(${at.x} ${at.y})`}>
+          <circle r="26" fill="#8A6A3A" stroke={INK} strokeWidth="3" />
+          <circle r="21" fill="#8DC63F" />
+          <circle r="7" fill="#F1F7D2" />
+          {[...Array(12)].map((_, i) => {
+            const a = (i / 12) * Math.PI * 2
+            return <ellipse key={i} cx={11 * Math.cos(a)} cy={11 * Math.sin(a)} rx="1.4" ry="2.4" fill={INK} transform={`rotate(${(a * 180) / Math.PI + 90} ${11 * Math.cos(a)} ${11 * Math.sin(a)})`} />
+          })}
+        </g>,
+      )
+    case 'basil':
+      return wrap(
+        <g transform={`translate(${at.x} ${at.y - 10})`}>
+          <path d="M0 30 L0 -6" stroke="#2E7D32" strokeWidth="4" strokeLinecap="round" />
+          {[[-15, -10, -40], [15, -12, 40], [0, -30, 0]].map(([x, y, r], i) => (
+            <g key={i} transform={`rotate(${r} ${x} ${y})`}>
+              <ellipse cx={x} cy={y} rx="13" ry="19" fill="#3E9B3A" stroke={INK} strokeWidth="2.5" />
+              <path d={`M${x} ${y + 16} L${x} ${y - 16}`} stroke="#8CCB6E" strokeWidth="2" />
+            </g>
+          ))}
+        </g>,
+      )
+    case 'curry':
+      return wrap(
+        <g transform={`translate(${at.x} ${at.y + 6}) rotate(-25)`}>
+          <path d="M0 30 L0 -50" stroke="#3E5B22" strokeWidth="3.5" strokeLinecap="round" />
+          {[20, 4, -12, -28].map((y, i) => (
+            <g key={i}>
+              <ellipse cx="-10" cy={y} rx="11" ry="5" transform={`rotate(-25 -10 ${y})`} fill="#2E7D32" stroke={INK} strokeWidth="2" />
+              <ellipse cx="10" cy={y - 4} rx="11" ry="5" transform={`rotate(25 10 ${y - 4})`} fill="#2E7D32" stroke={INK} strokeWidth="2" />
+            </g>
+          ))}
+          <ellipse cx="0" cy="-48" rx="5" ry="10" fill="#2E7D32" stroke={INK} strokeWidth="2" />
+        </g>,
+      )
+    case 'rosemary':
+      return wrap(
+        <g transform={`translate(${at.x} ${at.y + 10}) rotate(20)`}>
+          <path d="M0 40 L0 -60" stroke="#6B4E2E" strokeWidth="4" strokeLinecap="round" />
+          {[...Array(11)].map((_, i) => {
+            const y = 30 - i * 8.5
+            return (
+              <g key={i} stroke="#5F8A55" strokeWidth="4" strokeLinecap="round">
+                <line x1="0" y1={y} x2="-13" y2={y - 8} />
+                <line x1="0" y1={y} x2="13" y2={y - 8} />
+              </g>
+            )
+          })}
+        </g>,
+      )
+    case 'cherry':
+      return wrap(
+        <g transform={`translate(${at.x} ${at.y})`}>
+          <path d="M-12 14 Q -6 -20 8 -34 M12 18 Q 10 -14 8 -34" stroke="#3E6B22" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <circle cx="-12" cy="20" r="13" fill="#B0102A" stroke={INK} strokeWidth="3" />
+          <circle cx="12" cy="24" r="13" fill="#C8183A" stroke={INK} strokeWidth="3" />
+          <circle cx="-16" cy="15" r="3.5" fill="#fff" opacity="0.7" />
+          <circle cx="8" cy="19" r="3.5" fill="#fff" opacity="0.7" />
+        </g>,
+      )
+    case 'star':
+      return wrap(
+        <g transform={`translate(${at.x} ${at.y - 4})`}>
+          {[...Array(8)].map((_, i) => (
+            <ellipse key={i} cx="0" cy="-14" rx="6" ry="14" transform={`rotate(${i * 45})`} fill="#8B4A23" stroke={INK} strokeWidth="2.2" />
+          ))}
+          <circle r="6" fill="#5A2E12" stroke={INK} strokeWidth="2" />
+          {[...Array(8)].map((_, i) => <circle key={i} cx={18 * Math.sin((i * Math.PI) / 4)} cy={-18 * Math.cos((i * Math.PI) / 4)} r="2.4" fill="#D9A15C" />)}
+        </g>,
+      )
+    case 'flower':
+      return wrap(
+        <g transform={`translate(${at.x} ${at.y - 4}) rotate(-15)`}>
+          {[0, 72, 144, 216, 288].map((d) => (
+            <ellipse key={d} cx="0" cy="-15" rx="11" ry="16" transform={`rotate(${d})`} fill="#2B3DB8" stroke={INK} strokeWidth="2.5" />
+          ))}
+          <circle r="8" fill="#F6F0D8" stroke={INK} strokeWidth="2" />
+          <circle r="3.5" fill="#FFB627" />
+        </g>,
+      )
+    case 'anar':
+    case 'dust':
+    case 'marshmallow': {
+      const n = type === 'marshmallow' ? 5 : type === 'anar' ? 14 : 22
+      return (
+        <g>
+          {[...Array(n)].map((_, i) => {
+            const cx = g.xL + 16 + rand(i + 40) * (g.xR - g.xL - 32)
+            const cy = surface + 2 + rand(i + 50) * 5
+            const from = animate ? { opacity: 0, y: -60 } : false
+            const t = { delay: 0.2 + i * 0.05, duration: 0.6 }
+            if (type === 'marshmallow') {
+              return (
+                <motion.rect key={i} x={cx - 11} y={cy - 12} width="22" height="18" rx="6" fill="#FFFFFF" stroke={INK} strokeWidth="2"
+                  transform={`rotate(${(rand(i) - 0.5) * 40} ${cx} ${cy})`} initial={from} animate={{ opacity: 1, y: 0 }} transition={t} />
+              )
+            }
+            return (
+              <motion.circle key={i} cx={cx} cy={cy} r={type === 'anar' ? 4.5 : 1.8 + rand(i) * 1.6}
+                fill={type === 'anar' ? '#C2143B' : '#8B4A23'} stroke={type === 'anar' ? INK : 'none'} strokeWidth="1.2"
+                initial={from} animate={{ opacity: 1, y: 0 }} transition={t} />
+            )
+          })}
+        </g>
+      )
+    }
     default:
       return null
   }

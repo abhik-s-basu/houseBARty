@@ -13,7 +13,7 @@
 // The plain-HTML block sits inside #root, so React replaces it the moment the app starts.
 // It only becomes visible if the app hasn't started after 4 seconds (JavaScript blocked).
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
-import { DRINKS } from '../src/data/drinks.js'
+import { DRINKS, SHELVES } from '../src/data/drinks.js'
 import { INGREDIENTS, WHERE } from '../src/data/ingredients.js'
 import { scaled } from '../src/lib/amounts.js'
 import { COLLECTIONS } from '../src/data/collections.js'
@@ -30,11 +30,6 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // JSON inside <script type="application/ld+json">: stop "</script>" from closing the tag early
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`
 
-const SHELVES = [
-  ['desi', 'Desi house-party hits', 'Built from things you can buy at a kirana, a quick-commerce app and a liquor shop.'],
-  ['classic', 'Classics, India edition', 'The ones everyone knows, with swaps for the bottles you can’t find here.'],
-  ['call', 'Quick pours', 'One spirit, one mixer, lots of ice. What most house parties actually run on.'],
-]
 const drinkUrl = (d) => `${SITE}d/${d.id}/`
 const spiritOf = (d) => INGREDIENTS[d.ingredients.find(([id]) => INGREDIENTS[id].spirit)?.[0]]?.name
 

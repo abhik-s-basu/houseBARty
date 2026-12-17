@@ -1,0 +1,27 @@
+{
+  "$schema": "./prep.schema.json",
+  "prep": {
+    "sugarSyrup": { "name": "Sugar syrup", "time": "5 min", "how": "Stir 1 cup sugar into 1 cup hot water until it turns clear. Cool it. Keeps 2 weeks in the fridge." },
+    "chaiSyrup": { "name": "Masala chai syrup", "time": "10 min", "how": "Simmer 1 cup water with 2 tsp chai patti, 4 elaichi, 3 laung and an inch of ginger for 5 minutes. Stir in ½ cup sugar, strain and cool." },
+    "jaggerySyrup": { "name": "Gur syrup", "time": "5 min", "how": "Melt ½ cup grated jaggery in ½ cup hot water. Strain out any grit." },
+    "roastedJeera": { "name": "Roasted jeera", "time": "5 min", "how": "Dry-roast 2 tbsp jeera on a tawa until it smells nutty, then crush it in a mortar." },
+    "chilliSalt": { "name": "Chilli salt", "time": "2 min", "how": "Mix 2 tbsp salt, 1 tsp red chilli powder and ½ tsp chaat masala on a flat plate." },
+    "chillGlasses": { "name": "Chill the glasses", "time": "20 min", "how": "Put the glasses in the freezer 20 minutes before you pour." },
+    "watermelonJuice": { "name": "Watermelon juice", "time": "10 min", "how": "Blend watermelon cubes for 20 seconds and strain through a chai strainer. 1 kg of watermelon gives about 500 ml." },
+    "aamPanna": { "name": "Homemade aam panna", "time": "25 min", "how": "Pressure-cook 2 raw mangoes for 2 whistles. Scoop the pulp and blend with ½ cup sugar, 1 tsp roasted jeera, ½ tsp kala namak and 2 cups water." },
+    "thandaiMix": { "name": "Thandai milk", "time": "2 min", "how": "Mix 1 part thandai syrup with 3 parts chilled milk. Keep it in the fridge until you pour." },
+    "saltRim": { "name": "Rim plate", "time": "2 min", "how": "Spread the salt or masala on a flat plate, and keep a lime wedge next to it to wet the rims." },
+    "decoction": { "name": "Coffee decoction", "time": "15 min", "how": "Brew a strong decoction in a filter (or mix 2 tsp instant coffee in 60 ml hot water). Let it cool completely in the fridge." },
+    "sangriaSoak": { "name": "Soak the fruit", "time": "2 hours", "how": "Chop an apple and an orange into the jug with the wine, orange juice and cinnamon. Leave it in the fridge for at least 2 hours." },
+    "honeySyrup": { "name": "Honey syrup", "time": "2 min", "how": "Stir 1 part honey into 1 part warm water. No cooking needed. Straight honey sinks in a cold drink; this doesn’t." },
+    "cinnamonSyrup": { "name": "Dalchini syrup", "time": "10 min", "how": "Simmer 1 cup sugar syrup with 2 cinnamon sticks for 5 minutes. Cool, strain, keep in the fridge." },
+    "herbSyrup": { "name": "Rosemary syrup", "time": "10 min", "how": "Warm ¼ cup sugar in ¼ cup water with half a rosemary sprig and 3 thyme sprigs (or just rosemary) until the sugar melts. Cool and strain." },
+    "infuseRum": { "name": "Infuse the rum", "time": "30 min", "how": "Crush the spice (laung, elaichi or kadi patta and ginger, as the recipe says) and drop it into the rum. Leave 30 minutes to a few hours, then strain." },
+    "bluePeaGin": { "name": "Aparajita gin", "time": "2 hours", "how": "Lightly crush 30 dried butterfly pea flowers into 180 ml gin. Leave 2 hours, until deep blue, then strain. Makes 3 drinks." },
+    "earlGreyVodka": { "name": "Earl Grey vodka", "time": "1 hour", "how": "Drop 2 Earl Grey tea bags into 180 ml vodka. Leave 1 hour, no longer, or it turns bitter. Squeeze and remove. Makes 3 drinks." },
+    "jellyMoulds": { "name": "Orange cups and agar", "time": "2 hours", "how": "Cut oranges in half lengthwise, scoop out the pulp and keep the peels as cups. The shots need 2 hours in the fridge (never the freezer) to set." },
+    "coldBrew": { "name": "Coffee shot", "time": "2 min", "how": "Dissolve 2 tsp instant coffee and 2 tsp gur or brown sugar in 60 ml just-boiled water." },
+    "gingerSyrup": { "name": "Ginger juice", "time": "5 min", "how": "Grate a thumb of ginger and squeeze the pulp through a cloth or strainer. A thumb gives about 15 ml." },
+    "blueIce": { "name": "Blue flower ice", "time": "4 hours", "how": "Steep 20 dried butterfly pea flowers in 2 cups hot water for 10 minutes, strain, freeze in a tray. Crush the cubes in a kitchen towel before serving." }
+  }
+}

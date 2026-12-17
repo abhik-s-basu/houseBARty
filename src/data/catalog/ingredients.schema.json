@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "houseBARty ingredients and where to buy them",
+  "type": "object",
+  "required": ["availabilityChecked", "ingredients"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "availabilityChecked": { "type": "string", "pattern": "^\\d{4}-\\d{2}$", "description": "Month the prices and availability were last checked." },
+    "ingredients": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["name", "where", "color"],
+        "properties": {
+          "name": { "type": "string", "description": "Generic name. No brand names unless it is a flavour hint." },
+          "where": { "enum": ["qc", "liquor", "online", "kitchen"], "description": "qc = Blinkit/Zepto/Instamart, liquor = liquor shop, online = Amazon/BigBasket, kitchen = at home." },
+          "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "spirit": { "type": "string", "description": "Spirit family, for bottles: vodka, gin, rum, whisky, tequila, wine, feni." },
+          "alt": { "type": "array", "items": { "type": "string" }, "description": "Ingredient ids that can stand in. '__kitchen' = always available. Bottles only stand in for their own family." },
+          "optional": { "type": "boolean", "description": "A garnish: nice to have, never blocks a drink." },
+          "note": { "type": "string", "description": "Buying tip: which app or shop, rough price." },
+          "swap": { "type": "string", "description": "What to use if you can't find it." }
+        }
+      }
+    }
+  }
+}

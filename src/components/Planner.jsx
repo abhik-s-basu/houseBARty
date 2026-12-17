@@ -7,15 +7,18 @@ import { buildPlan } from '../lib/match.js'
 import { stripPlan } from '../lib/share.js'
 
 const MIXER_GROUPS = [
-  ['Fizz', ['soda', 'tonic', 'cola', 'lemonSoda', 'gingerAle']],
-  ['Fresh stuff', ['lime', 'mint', 'ice', 'greenChilli', 'ginger', 'apple', 'orange']],
-  ['Juices', ['orangeJuice', 'guava', 'mangoJuice', 'pineappleJuice', 'cranberry', 'coconutWater', 'watermelon']],
+  ['Fizz', ['soda', 'tonic', 'grapefruitTonic', 'cola', 'lemonSoda', 'gingerAle', 'gingerBeer']],
+  ['Fresh stuff', ['lime', 'mint', 'ice', 'greenChilli', 'ginger', 'basil', 'curryLeaves', 'cucumber', 'kiwi', 'anar', 'apple', 'orange']],
+  ['Juices', ['orangeJuice', 'guava', 'mangoJuice', 'pineappleJuice', 'cranberry', 'appleJuice', 'pomegranate', 'coconutWater', 'watermelon']],
   ['Syrups & desi', ['jamunSyrup', 'kalaKhatta', 'kokum', 'roseSyrup', 'aamPanna', 'jaljeera', 'thandai', 'imli', 'coconutCream', 'paan', 'gulkand']],
+  ['Dairy & sweet', ['cream', 'fullCreamMilk', 'darkChocolate']],
 ]
 
 const STYLES = [
   ['desi', 'Desi twists', 'Jamun, kokum, aam panna, chai'],
   ['classic', 'Classics', 'Mojito, margarita, mule'],
+  ['mule', 'Mules', 'Any spirit, lime, ginger beer'],
+  ['winter', 'Winter warmers', 'Toddies, mulled wine, hot chocolate'],
   ['call', 'Easy highballs', 'One spirit, one mixer'],
   ['mix', 'A bit of everything', 'We’ll mix it up'],
 ]
@@ -283,8 +286,11 @@ function Tile({ d, note, onOpen }) {
 
 const names = (ids) => ids.map((id) => INGREDIENTS[id].name.toLowerCase()).join(', ')
 
+const READY_PEEK = 12
+
 function HaveResult({ plan, onOpenDrink }) {
   const { ready, almost, buy } = plan.inv
+  const [allReady, setAllReady] = useState(false)
   const ownedFams = [...new Set(plan.s.map((id) => INGREDIENTS[id].spirit).filter(Boolean))]
   const tips = SPIRITS.filter((s) => ownedFams.includes(s.key))
   return (
@@ -297,7 +303,10 @@ function HaveResult({ plan, onOpenDrink }) {
       {ready.length > 0 && (
         <section>
           <h3>Ready to pour</h3>
-          <ul className="pt-grid">{ready.map(({ d }) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
+          <ul className="pt-grid">{(allReady ? ready : ready.slice(0, READY_PEEK)).map(({ d }) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
+          {ready.length > READY_PEEK && !allReady && (
+            <button className="shelf-more" onClick={() => setAllReady(true)}>Show all {ready.length}</button>
+          )}
         </section>
       )}
 

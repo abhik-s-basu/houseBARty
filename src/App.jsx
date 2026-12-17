@@ -4,7 +4,7 @@ import PourStage from './components/PourStage.jsx'
 import DrinkSheet from './components/DrinkSheet.jsx'
 import Planner from './components/Planner.jsx'
 import ShareSheet from './components/ShareSheet.jsx'
-import { DRINKS, FLAVOR_AXES, CREW } from './data/drinks.js'
+import { DRINKS, FLAVOR_AXES, CREW, SHELVES } from './data/drinks.js'
 import { INGREDIENTS, WHERE, SPIRITS } from './data/ingredients.js'
 import { LEVELS, filterDrinks, encodePlan, decodePlan } from './lib/match.js'
 import { drinkText, drinkUrl, planText, planUrl, stripPlan } from './lib/share.js'
@@ -69,11 +69,6 @@ export default function App() {
   }
 
   const matches = useMemo(() => filterDrinks(filters), [filters])
-  const shelves = [
-    ['desi', 'Desi house-party hits', 'Built from things you can buy at a kirana, a quick-commerce app and a liquor shop.'],
-    ['classic', 'Classics, India edition', 'The ones everyone knows, with swaps for the bottles you can’t find here.'],
-    ['call', 'Quick pours', 'One spirit, one mixer, lots of ice. What most house parties actually run on.'],
-  ]
 
   return (
     <>
@@ -104,9 +99,10 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {shelves.map(([cat, title, sub]) => {
+        {SHELVES.map(([cat, title, sub]) => {
           const list = matches.filter((d) => d.category === cat)
-          return list.length > 0 && <Shelf key={cat} title={title} sub={sub} drinks={list} onOpen={openDrink} />
+          const filtering = filters.vibes.length + filters.spirits.length + filters.levels.length > 0
+          return list.length > 0 && <Shelf key={cat} id={`shelf-${cat}`} title={title} sub={sub} drinks={list} onOpen={openDrink} collapse={!filtering} />
         })}
 
         <section className="where-key" aria-label="Where to buy">
@@ -117,7 +113,7 @@ export default function App() {
                 <span className="where" style={{ background: w.color }}>{w.short}</span>
                 <span>{k === 'qc' && 'Mixers, juice, mint, nimbu, ice. Delivered in 10–15 minutes.'}
                   {k === 'liquor' && 'Spirits, wine and liqueurs from a licensed shop. Quick-commerce apps don’t sell alcohol in most cities.'}
-                  {k === 'online' && 'Jamun and kokum syrups. Order a day or two before the party.'}
+                  {k === 'online' && 'Jamun and kokum syrups, aparajita flowers, agave. Order a day or two before the party.'}
                   {k === 'kitchen' && 'Kala namak, jeera, chaat masala and the syrups you make at home.'}</span>
               </li>
             ))}
@@ -311,16 +307,22 @@ function CollectionPicks({ c, onOpen }) {
   )
 }
 
-function Shelf({ title, sub, drinks, onOpen }) {
+// Long shelves show a first row or two, then a button for the rest
+const SHELF_PEEK = 8
+
+function Shelf({ id, title, sub, drinks, onOpen, collapse }) {
+  const [open, setOpen] = useState(false)
+  const folded = collapse && !open && drinks.length > SHELF_PEEK + 2
+  const shown = folded ? drinks.slice(0, SHELF_PEEK) : drinks
   return (
-    <section className="shelf">
+    <section className="shelf" id={id}>
       <div className="shelf-head">
-        <h2>{title}</h2>
+        <h2>{title} <small className="shelf-count">{drinks.length}</small></h2>
         <p>{sub}</p>
       </div>
       <motion.ul className="grid" layout>
         <AnimatePresence initial={false}>
-          {drinks.map((d, i) => (
+          {shown.map((d, i) => (
             <motion.li
               key={d.id}
               layout
@@ -334,6 +336,16 @@ function Shelf({ title, sub, drinks, onOpen }) {
           ))}
         </AnimatePresence>
       </motion.ul>
+      {folded && (
+        <button className="shelf-more" onClick={() => setOpen(true)}>
+          Show all {drinks.length} <span aria-hidden="true">↓</span>
+        </button>
+      )}
+      {collapse && open && drinks.length > SHELF_PEEK + 2 && (
+        <button className="shelf-more less" onClick={() => { setOpen(false); document.getElementById(id)?.scrollIntoView({ block: 'start' }) }}>
+          Show fewer <span aria-hidden="true">↑</span>
+        </button>
+      )}
     </section>
   )
 }

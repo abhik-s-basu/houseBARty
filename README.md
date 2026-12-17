@@ -1,6 +1,6 @@
 # houseBARty
 
-House-party cocktails you can make in India: 19 desi favourites, 7 classics and 8 quick highballs, scaled for 1–2, 3–4 or 8–10 people, with a step-by-step pour animation for every recipe, a party planner, and share cards for WhatsApp and Instagram.
+House-party cocktails you can make in India: 118 drinks across six shelves (45 desi favourites, 25 classics, 10 mules, 7 winter warmers, 13 zero-proof and 18 quick pours), scaled for 1–2, 3–4, 5–6 or 8–10 people, with a step-by-step pour animation for every recipe, a party planner, and share cards for WhatsApp and Instagram.
 
 ## Run it
 
@@ -13,8 +13,9 @@ Then open http://localhost:5173.
 
 ## What's inside
 
-- `src/data/drinks.js`: recipes, flavour scores (0–5), effort level, crew sizes
-- `src/data/ingredients.js`: every ingredient, where to buy it (quick-commerce app, liquor shop, Amazon/BigBasket, kitchen), swaps, stand-ins for the planner, spirit tips and prep recipes
+- `src/data/catalog/`: **the drink catalog, the single source of truth.** `drinks.json` (every recipe with its steps, flavour, glass, colours, shelf, tags and source), `ingredients.json` (where to buy each thing in India, swaps, stand-ins), `prep.json`, JSON Schemas for editor autocomplete, and a [README](src/data/catalog/README.md) on adding drinks
+- `src/data/drinks.js`, `src/data/ingredients.js`: load the catalog, plus shelves, flavour axes, crew sizes, spirit tips and what the planner asks about
+- `scripts/check-catalog.mjs`: `npm run check`, run before every build, catches broken references in the catalog
 - `src/lib/match.js`: filters, the planner's "what can I make from my bar" and "what should I buy" logic, and plan links
 - `src/components/Planner.jsx`: the party planner
 - `src/components/ShareCard.jsx`, `ShareSheet.jsx`, `src/lib/share.js`: share cards, WhatsApp messages and links
@@ -22,7 +23,7 @@ Then open http://localhost:5173.
 - `src/components/FlavourRadar.jsx`: the flavour radar
 - `src/components/DrinkSheet.jsx`: the recipe view (steps, shopping list, flavour)
 
-To add a drink, add an object to `DRINKS`. The animation, shopping list and card are all built from the data.
+To add a drink, add an entry to `src/data/catalog/drinks.json` (see the [catalog README](src/data/catalog/README.md)) and run `npm run check`. The animation, shopping list, card, planner and share page are all built from it.
 
 ## Hosting
 

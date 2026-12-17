@@ -1,0 +1,60 @@
+# The houseBARty catalog
+
+Everything the site knows about drinks lives in these files. The app, the share cards, the
+party planner, the static share pages, the OG images and the video prompt pack all read from here.
+Change it here and everything else follows.
+
+| File | What's in it |
+| --- | --- |
+| `drinks.json` | Every drink: recipe, steps, flavour, glass, colours, shelf, tags, source |
+| `ingredients.json` | Every ingredient: generic name, where to buy it in India, buying note, swap |
+| `prep.json` | Things to make before guests arrive (syrups, infusions, rims) |
+| `*.schema.json` | JSON Schemas. VS Code and most editors use them for autocomplete and red squiggles |
+
+Run `npm run check` after any edit. `npm run build` runs it too and stops if something is wrong
+(an ingredient that doesn't exist, a garnish with no drawing, a step using something that isn't in
+the ingredient list, flavour out of range, and so on).
+
+## Add a drink
+
+1. Copy a drink in `drinks.json` that is close to yours and give it a new `id` (lower-case,
+   hyphens). The id becomes the share link, `housebarty.com/d/<id>/`, so don't change it once it's live.
+2. Pick the shelf (`category`):
+
+   | category | shelf | sticker |
+   | --- | --- | --- |
+   | `desi` | Desi house-party hits | a Hindi word in Devanagari |
+   | `classic` | Classics, India edition | `classic` |
+   | `mule` | The mule club | `mule` |
+   | `winter` | Winter warmers (set `"hot": true`, glass `mug`) | a Hindi word |
+   | `zero` | Zero-proof, full flavour (no spirit allowed) | `zero` |
+   | `call` | Quick pours | `quick` |
+
+3. Write `ingredients` as `[id, amount, unit]` for **one serve**. Ids come from `ingredients.json`.
+   Need something new? Add it there first, with `where` and a buying `note`.
+4. Write `steps`. Each one has an action `a` (it drives the animation), the instruction `t`, and
+   `ing`, the ingredients going in on that step (their colour fills the glass). End with a
+   `garnish` step if the drink has a garnish.
+5. Fill in `spirits` (the check tells you the right value), `flavor` (0–5 on six axes), `hue`
+   (how it looks, for the video prompts) and `source`.
+6. `npm run check`, then `npm run og` to make its link preview image, then `npm run dev` to look at it.
+
+## Field cheat sheet
+
+- **glass**: `highball`, `rocks`, `coupe`, `jar`, `mug`, `wine`
+- **garnish** (up to 2): `lime`, `lemon`, `mint`, `basil`, `curry`, `chilli`, `orange`, `grapefruit`,
+  `paan`, `mango`, `guava`, `watermelon`, `pineapple`, `kiwi`, `cucumber`, `cherry`, `anar`,
+  `rosemary`, `cinnamon`, `star`, `flower`, `beans`, `pista`, `marshmallow`, `dust`
+- **step actions**: `rim`, `ice`, `muddle`, `pour`, `top`, `stir`, `shake`, `blend`, `strain`, `garnish`, `chill`
+- **tags**: `showstopper`, `brunch`, `seasonal`, `festive`, `monsoon`, `egg`, `infusion`, `zero-proof`
+- **level**: `Easy` (pour and stir), `Medium` (shaking, a syrup made ahead), `Hard` (foams, infusions)
+- **color / color2**: bottom and top of the drink in the animation; **rim**: crumb colour or `null`
+
+## House rules
+
+- Generic names, no brand names, unless the brand is a flavour hint (“a minty jamun vodka works”).
+- Everything should be buyable in Delhi, Mumbai or Bangalore: a quick-commerce app, a liquor shop,
+  or Amazon/BigBasket. If it's hard to find, say so in the ingredient `note` and give a `swap`.
+- Desi mixers are welcome: cola, lemon-lime soda, aam panna, jaljeera, kokum, rose sherbet,
+  kala khatta, thandai, nimbu pani.
+- Write steps in your own words. When a recipe is adapted from someone, credit them in `source`.

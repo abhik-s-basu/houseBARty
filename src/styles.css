@@ -142,6 +142,8 @@ legend span { font-weight: 400; opacity: .7; font-size: .9rem; }
 }
 .sticker.latin { font-family: var(--display); font-weight: 800; font-size: .95rem; padding: 6px 12px; background: var(--nimbu); }
 .sticker.latin.quick { background: var(--mango); }
+.sticker.latin.mule { background: #F0D9A0; }
+.sticker.latin.zero { background: #8EE3C0; }
 
 /* ---------- menu ---------- */
 .menu { padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 48px); max-width: 1320px; margin: 0 auto; }
@@ -149,6 +151,17 @@ legend span { font-weight: 400; opacity: .7; font-size: .9rem; }
 .shelf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 28px; }
 .shelf-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -0.03em; font-variation-settings: 'wdth' 82; }
 .shelf-head p { max-width: 52ch; opacity: .8; }
+.shelf-count {
+  display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em; padding: 0 .45em; margin-left: .2em;
+  font-size: .42em; vertical-align: .55em; letter-spacing: 0; border: var(--line); border-radius: 999px; background: #fff;
+}
+.shelf-more {
+  display: flex; align-items: center; gap: 10px; margin: 28px auto 0; padding: 14px 28px;
+  font: inherit; font-weight: 800; font-size: 1.05rem; color: var(--ink); background: var(--nimbu);
+  border: var(--line); border-radius: 999px; box-shadow: 4px 4px 0 var(--ink); cursor: pointer;
+}
+.shelf-more.less { background: #fff; font-weight: 700; }
+.shelf-more:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 
 .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px 24px; }
 .card {
