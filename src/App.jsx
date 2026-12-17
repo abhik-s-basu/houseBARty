@@ -4,7 +4,8 @@ import PourStage from './components/PourStage.jsx'
 import DrinkSheet from './components/DrinkSheet.jsx'
 import Planner from './components/Planner.jsx'
 import ShareSheet from './components/ShareSheet.jsx'
-import { DRINKS, FLAVOR_AXES, CREW, SHELVES } from './data/drinks.js'
+import ShelfPicker from './components/ShelfPicker.jsx'
+import { DRINKS, FLAVOR_AXES, CREW, SHELVES, shelfOf } from './data/drinks.js'
 import { INGREDIENTS, WHERE, SPIRITS } from './data/ingredients.js'
 import { LEVELS, filterDrinks, encodePlan, decodePlan } from './lib/match.js'
 import { drinkText, drinkUrl, planText, planUrl, stripPlan } from './lib/share.js'
@@ -34,11 +35,13 @@ const clearHash = () => {
 }
 
 const latin = (s) => /^[a-z]/i.test(s)
+const NO_FILTERS = { shelf: null, vibes: [], spirits: [], levels: [] }
+const isFiltering = (f) => Boolean(f.shelf) || f.vibes.length + f.spirits.length + f.levels.length > 0
 
 export default function App() {
   const first = useMemo(readHash, [])
   const [crewId, setCrewId] = useState(() => stored('hb-crew', 'squad'))
-  const [filters, setFilters] = useState({ vibes: [], spirits: [], levels: [] })
+  const [filters, setFilters] = useState(NO_FILTERS)
   const [openId, setOpenId] = useState(first.drink || null)
   const [planner, setPlanner] = useState(first.planner || null)
   const [share, setShare] = useState(null)
@@ -68,7 +71,11 @@ export default function App() {
     try { history.replaceState(null, '', answers ? `#plan-${encodePlan(answers)}` : '#plan') } catch { /* ignore */ }
   }
 
-  const matches = useMemo(() => filterDrinks(filters), [filters])
+  // `pool` ignores the counter so the picker can count each one; `matches` is what's on show
+  const pool = useMemo(() => filterDrinks(filters), [filters])
+  const matches = filters.shelf ? pool.filter((d) => shelfOf(d) === filters.shelf) : pool
+  const setShelf = (shelf) => setFilters((f) => ({ ...f, shelf }))
+  const spin = () => matches.length && openDrink(matches[Math.floor(Math.random() * matches.length)].id)
 
   return (
     <>
@@ -88,21 +95,21 @@ export default function App() {
       {COLLECTION && <CollectionPicks c={COLLECTION} onOpen={openDrink} />}
 
       <main id="menu" className="menu">
+        <ShelfPicker shelf={filters.shelf} setShelf={setShelf} pool={pool} onSpin={spin} />
         <FilterBar filters={filters} setFilters={setFilters} count={matches.length} />
 
         <AnimatePresence initial={false}>
           {matches.length === 0 && (
             <motion.div className="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <p>Nothing ticks every box. Drop a filter to see more.</p>
-              <button className="big-btn" onClick={() => setFilters({ vibes: [], spirits: [], levels: [] })}>Clear filters</button>
+              <button className="big-btn" onClick={() => setFilters(NO_FILTERS)}>Clear filters</button>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {SHELVES.map(([cat, title, sub]) => {
-          const list = matches.filter((d) => d.category === cat)
-          const filtering = filters.vibes.length + filters.spirits.length + filters.levels.length > 0
-          return list.length > 0 && <Shelf key={cat} id={`shelf-${cat}`} title={title} sub={sub} drinks={list} onOpen={openDrink} collapse={!filtering} />
+        {SHELVES.map((s) => {
+          const list = matches.filter((d) => shelfOf(d) === s.id)
+          return list.length > 0 && <Shelf key={s.id} id={`shelf-${s.id}`} title={s.title} sub={s.sub} drinks={list} onOpen={openDrink} collapse={!isFiltering(filters)} />
         })}
 
         <section className="where-key" aria-label="Where to buy">
@@ -255,7 +262,7 @@ function Hero({ crewId, setCrewId, onOpen, onPlan, collection }) {
 
 function FilterBar({ filters, setFilters, count }) {
   const flip = (key, v) => setFilters((f) => ({ ...f, [key]: f[key].includes(v) ? f[key].filter((x) => x !== v) : [...f[key], v] }))
-  const any = filters.vibes.length + filters.spirits.length + filters.levels.length > 0
+  const any = isFiltering(filters)
   const rows = [
     ['vibes', 'Vibe', FLAVOR_AXES.map((a) => [a.key, a.vibe, a.color])],
     ['spirits', 'Spirit', SPIRITS.map((s) => [s.key, s.label])],
@@ -280,7 +287,7 @@ function FilterBar({ filters, setFilters, count }) {
       ))}
       <p className="f-count" aria-live="polite">
         {any ? <>Showing {count} of {DRINKS.length} drinks</> : <>{DRINKS.length} drinks. Tap to filter.</>}
-        {any && <button className="f-clear" onClick={() => setFilters({ vibes: [], spirits: [], levels: [] })}>Clear all</button>}
+        {any && <button className="f-clear" onClick={() => setFilters(NO_FILTERS)}>Clear all</button>}
       </p>
     </section>
   )

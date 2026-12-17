@@ -5,6 +5,7 @@
       "id": "minty-jamun-limonata",
       "name": "Minty Jamun Limonata",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "जामुन",
       "line": "Purple, tangy and a little salty. The one everyone asks you to make again.",
       "spirits": ["gin"],
@@ -40,12 +41,14 @@
         { "a": "garnish", "t": "Slap a mint sprig between your palms and tuck it in next to a lime wheel." }
       ],
       "batchTip": "Mix gin, jamun syrup, lime and jeera in a jug ahead of time. Add soda only to each glass as you pour, or it goes flat.",
+      "jugaad": "No jamun syrup? Blitz a handful of fresh jamun with sugar and a splash of water in the mixie, then strain it through a chai strainer.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "masala-rum-cola",
       "name": "Masala Rum Cola",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "मसाला",
       "line": "Rum and cola, but it went to a chaat stall first.",
       "spirits": ["rum"],
@@ -76,12 +79,14 @@
         { "a": "top", "t": "Top up slowly with cola, down the side of the glass so it keeps its fizz.", "ing": ["cola"] },
         { "a": "garnish", "t": "Finish with a lime wedge on the rim." }
       ],
+      "jugaad": "Mix the chaat masala and roasted jeera in a katori before guests come and leave a small spoon in it. One pinch per glass, no measuring.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "kala-khatta-slush",
       "name": "Kala Khatta Vodka Slush",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "काला खट्टा",
       "line": "The gola from outside school, now with a licence.",
       "spirits": ["vodka"],
@@ -112,12 +117,14 @@
         { "a": "garnish", "t": "Add a lime wedge and a slit green chilli for the brave." }
       ],
       "batchTip": "A big mixer jar makes 4 at a time. Keep the blended slush in a steel dabba in the freezer and stir it every 20 minutes.",
+      "jugaad": "No blender? Freeze the kala khatta and vodka mix in a steel dabba for two hours, then scrape it with a fork, gola-style.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "aam-panna-mojito",
       "name": "Aam Panna Mojito",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "आम पन्ना",
       "line": "Raw mango, pudina and rum. Summer in a glass.",
       "spirits": ["rum"],
@@ -152,12 +159,14 @@
         { "a": "garnish", "t": "Garnish with a raw mango slice and a mint sprig." }
       ],
       "batchTip": "Stir rum, aam panna and lime in a jug. Muddle the mint straight into each glass, then add the jug mix and soda.",
+      "jugaad": "No muddler? The handle end of a belan or the back of a steel ladle works. Press the mint, don’t pound it.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "kokum-gin-fizz",
       "name": "Kokum Gin Fizz",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "कोकम",
       "line": "Konkan coast pink, sharp and very refreshing.",
       "spirits": ["gin"],
@@ -190,12 +199,14 @@
         { "a": "garnish", "t": "Finish with a lime wheel." }
       ],
       "batchTip": "No shaker? A steel tiffin with a tight lid works. Shake 3 drinks at a time.",
+      "jugaad": "Kokum syrup too thick? Loosen it with a spoon of warm water first, or it sinks to the bottom and stays there.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "amrood-mirchi-margarita",
       "name": "Amrood Mirchi Margarita",
       "category": "desi",
+      "shelf": "mirchi",
       "sticker": "अमरूद",
       "line": "Guava, green chilli and a chilli-salt rim. Like the cart outside the station.",
       "spirits": ["tequila"],
@@ -229,12 +240,14 @@
         { "a": "garnish", "t": "Garnish with a guava slice and a slit chilli." }
       ],
       "batchTip": "Steep 2 slit chillies in the whole jug of guava juice for 30 minutes, then take them out. Every glass gets the same heat.",
+      "jugaad": "No shaker? Use a steel tiffin with a tight lid or a clean jam jar. Hold the lid down with a towel and shake hard for 15 seconds.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "shikanji-gnt",
       "name": "Shikanji G&T",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "शिकंजी",
       "line": "Your nani’s nimbu paani met a gin and tonic.",
       "spirits": ["gin"],
@@ -267,12 +280,14 @@
         { "a": "stir", "t": "One slow stir. Any more and it loses the fizz." },
         { "a": "garnish", "t": "Finish with mint and a lime wheel." }
       ],
+      "jugaad": "Roast the jeera on a dry tawa, let it cool, then crush it inside a folded zip bag with a belan. Freshly roasted jeera is the whole drink.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "thandai-white-russian",
       "name": "Thandai White Russian",
       "category": "desi",
+      "shelf": "mithai",
       "sticker": "ठंडाई",
       "line": "Holi meets the Dude. Creamy, saunf-y, dangerously smooth.",
       "spirits": ["vodka"],
@@ -303,12 +318,14 @@
         { "a": "garnish", "t": "Sprinkle crushed pista and rose petals. Stir at the table." }
       ],
       "batchTip": "Pre-mix vodka and coffee liqueur in a bottle. At the party, it is ice, 65 ml of the mix and a float of thandai.",
+      "jugaad": "No thandai mix? Blitz a spoon each of badam and saunf with two elaichi, milk and sugar in the mixie, then strain.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "chai-old-fashioned",
       "name": "Masala Chai Old Fashioned",
       "category": "desi",
+      "shelf": "mithai",
       "sticker": "चाय",
       "line": "Whisky that tastes like a 4pm cutting chai. No bitters needed.",
       "spirits": ["whisky"],
@@ -338,12 +355,14 @@
         { "a": "garnish", "t": "Squeeze an orange peel over the top, drop it in, and add a cinnamon stick." }
       ],
       "batchTip": "Bottle it: 600 ml whisky and 100 ml chai syrup make 10. Pour 70 ml over ice and stir.",
+      "jugaad": "Chai syrup is just strong masala chai with no milk: sweeten it while hot and cool it. Keeps a week in the fridge.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "meetha-paan-smash",
       "name": "Meetha Paan Smash",
       "category": "desi",
+      "shelf": "mithai",
       "sticker": "पान",
       "line": "The after-dinner paan, but make it a drink.",
       "spirits": ["gin"],
@@ -376,12 +395,14 @@
         { "a": "top", "t": "Add a splash of soda.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with a folded paan leaf and a pinch of saunf." }
       ],
+      "jugaad": "Ask the paanwala for a plain meetha paan with no supari or chuna. Tear it in and muddle; it already carries half the flavour.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "tarbooz-chaat-cooler",
       "name": "Tarbooz Chaat Cooler",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "तरबूज़",
       "line": "Watermelon, vodka and chaat masala. Big-jug energy.",
       "spirits": ["vodka"],
@@ -414,12 +435,14 @@
         { "a": "garnish", "t": "Add a small watermelon wedge and some mint." }
       ],
       "batchTip": "Built for a jug: 1 kg watermelon, 250 ml vodka, 4 nimbu and 1 tbsp chaat masala serves 5. Ice goes in the glasses, not the jug.",
+      "jugaad": "No juicer? Mash tarbooz chunks in a big bowl with the aloo masher and pour them through a chai strainer.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "imli-whisky-sour",
       "name": "Imli Gur Whisky Sour",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "इमली",
       "line": "Tamarind chutney energy. Sweet, sour and smoky.",
       "spirits": ["whisky"],
@@ -449,12 +472,14 @@
         { "a": "strain", "t": "Strain into the glass.", "ing": ["whisky", "imli", "jaggerySyrup", "lime"] },
         { "a": "garnish", "t": "Dust with a pinch of chaat masala and add an orange peel." }
       ],
+      "jugaad": "No imli concentrate? Soak a lemon-sized ball of imli in hot water for 15 minutes, squeeze and strain. Same thing, half the price.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "jaljeera-gin-fizz",
       "name": "Jaljeera Gin Fizz",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "जलजीरा",
       "line": "The street-side jaljeera matka, now with gin.",
       "spirits": ["gin"],
@@ -489,12 +514,14 @@
         { "a": "garnish", "t": "Finish with mint and a lime wheel." }
       ],
       "batchTip": "Stir 1 tbsp jaljeera into 300 ml gin with the lime and syrup. Pour 75 ml over ice and top with soda.",
+      "jugaad": "Jaljeera sachets from the kirana work fine. Dissolve one in a little water first so it doesn’t clump in the glass.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "nariyal-paani-rum-cooler",
       "name": "Nariyal Paani Rum Cooler",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "नारियल",
       "line": "Goa beach shack in a glass. Light, salty-sweet, gone in two sips.",
       "spirits": ["rum"],
@@ -526,12 +553,14 @@
         { "a": "garnish", "t": "Finish with a lime wheel and mint." }
       ],
       "batchTip": "One litre of nariyal paani, 300 ml rum and 6 nimbu makes a jug for 6. Ice goes in the glasses.",
+      "jugaad": "Ask the nariyal cart to pour the water straight into a clean bottle, then chill it. Warm nariyal paani tastes flat.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "aam-mirchi-cooler",
       "name": "Aam Mirchi Vodka Cooler",
       "category": "desi",
+      "shelf": "mirchi",
       "sticker": "आम",
       "line": "Thick mango, a green-chilli kick and fizz. A summer crowd-pleaser.",
       "spirits": ["vodka"],
@@ -566,12 +595,14 @@
         { "a": "garnish", "t": "Finish with a slit chilli and a mango slice." }
       ],
       "batchTip": "Steep 2 slit chillies in the jug of mango juice for 30 minutes, then take them out. A mango-flavoured vodka is great here too.",
+      "jugaad": "Slit the green chilli instead of chopping it. You can pull it out when the heat is right, and nobody bites a seed.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "pineapple-ginger-rum-punch",
       "name": "Pineapple Ginger Rum Punch",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "पंच",
       "line": "A big bowl of tropical, gingery punch. Set it down and walk away.",
       "spirits": ["rum"],
@@ -606,12 +637,14 @@
         { "a": "garnish", "t": "Finish with a pineapple wedge and mint." }
       ],
       "batchTip": "Built for a bowl: 1 litre pineapple juice, 500 ml rum, 60 ml ginger juice, 6 nimbu. Add soda and ice at the last minute.",
+      "jugaad": "Keep a piece of ginger in the freezer. Frozen ginger grates straight into the jug, no peeling needed.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "masala-sangria",
       "name": "Masala Sangria",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "सांगरिया",
       "line": "Red wine, fruit and a whisper of cinnamon. The easiest jug you’ll ever make.",
       "spirits": ["wine"],
@@ -647,12 +680,14 @@
         { "a": "garnish", "t": "Finish with an orange twist and the cinnamon stick." }
       ],
       "batchTip": "One bottle of red, 300 ml orange juice, an apple, an orange and 2 cinnamon sticks serves 6. Soak for 2 hours, then add soda.",
+      "jugaad": "Cheap red wine is fine here. Let the fruit soak in a covered steel patila in the fridge for an hour; time does the rest.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "gulab-gin-sour",
       "name": "Gulab Gin Sour",
       "category": "desi",
+      "shelf": "mithai",
       "sticker": "गुलाब",
       "line": "Rose sherbet, gin and a pillowy foam. The show-off drink.",
       "spirits": ["gin"],
@@ -683,12 +718,14 @@
         { "a": "strain", "t": "Strain into the glass and let the foam settle on top.", "ing": ["gin", "roseSyrup", "lime"] },
         { "a": "garnish", "t": "Sprinkle crushed pista and rose petals on the foam." }
       ],
+      "jugaad": "Tired arms? Put everything except the ice in a jar and blitz for 10 seconds with a hand blender. Thick foam, no workout.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "filter-kaapi-espresso-martini",
       "name": "Filter Kaapi Espresso Martini",
       "category": "desi",
+      "shelf": "mithai",
       "sticker": "कापी",
       "line": "Madras filter coffee, shaken till it foams. Wakes up any party at 11pm.",
       "spirits": ["vodka"],
@@ -718,12 +755,14 @@
         { "a": "strain", "t": "Strain fast into the glass so the crema sits on top.", "ing": ["vodka", "decoction", "coffeeLiqueur", "jaggerySyrup"] },
         { "a": "garnish", "t": "Float three coffee beans on the foam." }
       ],
+      "jugaad": "No filter at home? Two spoons of instant coffee in 30 ml of hot water, chilled, gets you most of the way. Shake hard for the foam.",
       "source": { "name": "houseBARty" }
     },
     {
       "id": "mango-picante",
       "name": "Mango Picante",
       "category": "desi",
+      "shelf": "mirchi",
       "sticker": "तीखा",
       "line": "Ripe mango, tequila and green chilli under a red-chilli rim. Sweet first, then the kick.",
       "spirits": ["tequila"],
@@ -756,12 +795,14 @@
         { "a": "garnish", "t": "Finish with a mango slice and a slit chilli." }
       ],
       "batchTip": "Blend the mango, lime, agave and tequila in a jug with 2 slit chillies. Fish the chillies out after 20 minutes or it gets too hot.",
+      "jugaad": "Tinned mango pulp or the 1 L mango drink both work. The drink is sweeter, so halve the agave.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=uRrgMMMx1Zw", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "jamun-teeny",
       "name": "Jamun Teeny",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "जामुन",
       "line": "A jamun martini with a kala namak rim. Tastes like the fruit cart in June.",
       "spirits": ["vodka"],
@@ -792,12 +833,14 @@
         { "a": "strain", "t": "Strain into the glass.", "ing": ["vodka", "jamunSyrup", "lime"] },
         { "a": "garnish", "t": "Finish with a thin lime wheel." }
       ],
+      "jugaad": "Fill the glasses with ice and water while you shake, then tip them out just before pouring. Instant chilled glass.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=uRrgMMMx1Zw", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "phalsa-daiquiri",
       "name": "Phalsa Daiquiri",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "फालसा",
       "line": "Tart little phalsa berries, white rum and honey. A two-month-a-year drink, worth the wait.",
       "spirits": ["rum"],
@@ -829,12 +872,14 @@
         { "a": "shake", "t": "Add the rum, honey syrup and ice. Shake hard.", "ing": ["whiteRum", "honeySyrup"] },
         { "a": "strain", "t": "Strain twice, through the shaker and a chai strainer, to catch the seeds.", "ing": ["whiteRum", "phalsa", "honeySyrup", "lime"] }
       ],
+      "jugaad": "Phalsa out of season? Use 30 ml kala khatta syrup and an extra squeeze of lime. Different fruit, same purple and tangy.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=uRrgMMMx1Zw", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "kairi-gin-fizz",
       "name": "Kairi Gin Fizz",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "कैरी",
       "line": "Raw mango, gur, jeera and gin, topped with soda. Aam panna, grown up.",
       "spirits": ["gin"],
@@ -868,12 +913,14 @@
         { "a": "garnish", "t": "Finish with a raw mango slice and mint." }
       ],
       "batchTip": "Mix everything except the soda in a jug. Top each glass with soda as you pour.",
+      "jugaad": "Got a raw kairi? Pressure-cook it, scoop the pulp and mix it with gur and kala namak. You just made your own aam panna.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=uRrgMMMx1Zw", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "kokum-coconut-daiquiri",
       "name": "Kokum Coconut Daiquiri",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "कोकम",
       "line": "Konkan coast in a coupe. Sour kokum, sweet coconut rum, nothing else.",
       "spirits": ["rum"],
@@ -901,12 +948,14 @@
         { "a": "strain", "t": "Strain into the glass.", "ing": ["coconutRum", "kokum", "lime"] },
         { "a": "garnish", "t": "Finish with a lime wheel." }
       ],
+      "jugaad": "No coconut rum? Use white rum and 15 ml coconut milk from the tetra pack. Shake extra hard so it blends in.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=5YDifuyaLD4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "kadi-patta-beach",
       "name": "Kadi Patta Beach",
       "category": "desi",
+      "shelf": "bagicha",
       "sticker": "कढ़ी पत्ता",
       "line": "Pineapple and vodka with a fistful of curry leaves. Smells like a Kerala kitchen, drinks like a beach.",
       "spirits": ["vodka"],
@@ -936,12 +985,14 @@
         { "a": "strain", "t": "Strain over the ice, leaving the leaves behind.", "ing": ["vodka", "pineappleJuice", "lime", "sugarSyrup"] },
         { "a": "garnish", "t": "Finish with a fresh curry leaf sprig." }
       ],
+      "jugaad": "Clap the curry leaves between your palms before they go in. It wakes up the oil, and that oil is all the flavour.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=5YDifuyaLD4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "aam-chaat-rum-punch",
       "name": "Aam Chaat Rum Punch",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "आम",
       "line": "Mango, orange and coconut rum with a dusting of chaat masala. Holiday punch with a street-food finish.",
       "spirits": ["rum"],
@@ -972,12 +1023,14 @@
         { "a": "garnish", "t": "Dust the top with chaat masala and add a mango slice." }
       ],
       "batchTip": "One bottle of coconut rum, 750 ml mango, 375 ml orange juice and 180 ml lime fills a punch bowl for 12. Chaat masala on each glass, not in the bowl.",
+      "jugaad": "Sprinkle the chaat masala on the ice, not into the juice. It hits on the first sip, like chaat on a plate.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=5YDifuyaLD4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "imli-martini",
       "name": "Imli Martini",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "इमली",
       "line": "Tamarind, vodka and lime, served ice-cold. Sour, sweet and very grown-up.",
       "spirits": ["vodka"],
@@ -1006,12 +1059,14 @@
         { "a": "strain", "t": "Strain into the cold glass.", "ing": ["vodka", "imli", "lime", "sugarSyrup"] },
         { "a": "garnish", "t": "Finish with a lime wheel." }
       ],
+      "jugaad": "Strain twice: through the shaker, then through a chai strainer. Imli bits look like dust in a clear coupe.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=7PoHLlr5ynA", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "imli-mojito",
       "name": "Imli Mojito",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "इमली",
       "line": "A mojito with a spoon of tamarind in it. Sounds odd, tastes like imli candy.",
       "spirits": ["rum"],
@@ -1044,12 +1099,14 @@
         { "a": "top", "t": "Top with a splash of soda.", "ing": ["soda"] },
         { "a": "garnish", "t": "Slap a mint sprig and tuck it in." }
       ],
+      "jugaad": "Make imli syrup once: boil the pulp with equal sugar for 5 minutes. It keeps two weeks and works in five drinks here.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=7PoHLlr5ynA", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "coconut-curry-leaf-gimlet",
       "name": "Coconut Curry Leaf Gimlet",
       "category": "desi",
+      "shelf": "bagicha",
       "sticker": "नारियल",
       "line": "Gin, nariyal paani and curry leaf. Light, savoury and gone too fast.",
       "spirits": ["gin"],
@@ -1079,12 +1136,14 @@
         { "a": "strain", "t": "Strain twice into the glass.", "ing": ["gin", "coconutWater", "lime", "honeySyrup"] },
         { "a": "garnish", "t": "Float one curry leaf on top." }
       ],
+      "jugaad": "Freeze some nariyal paani in an ice tray. Coconut ice keeps the drink cold without watering it down.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rFSd5EVUuZ4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "aparajita-gnt",
       "name": "Aparajita G&T",
       "category": "desi",
+      "shelf": "bagicha",
       "sticker": "अपराजिता",
       "line": "Gin steeped with butterfly pea flowers turns from blue to violet the moment the tonic hits.",
       "spirits": ["gin"],
@@ -1115,12 +1174,14 @@
         { "a": "garnish", "t": "Finish with a dried flower and a lime wheel." }
       ],
       "batchTip": "Infuse a whole 750 ml bottle with about 100 flowers the morning of the party. Pour the gin in front of your guests for the colour change.",
+      "jugaad": "Steep 10 dried aparajita flowers in the gin for 20 minutes, then strain. Blue gin for weeks. Pour the tonic in front of guests.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=l7q4qRAuuOo", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "jaadu-gnt",
       "name": "Jaadu G&T",
       "category": "desi",
+      "shelf": "bagicha",
       "sticker": "जादू",
       "line": "Cranberry G&T crowned with blue flower ice that bleeds purple as it melts.",
       "spirits": ["gin"],
@@ -1150,12 +1211,14 @@
         { "a": "top", "t": "Top with tonic.", "ing": ["tonic"] },
         { "a": "garnish", "t": "Crown it with crushed blue flower ice and let the colour run down." }
       ],
+      "jugaad": "Pour the tonic last and slowly, over the back of a spoon. The colour changes where the layers meet.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=WL4Xddkgdcg", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "mast-guava-mary",
       "name": "Mast Guava Mary",
       "category": "desi",
+      "shelf": "mirchi",
       "sticker": "मस्त",
       "line": "A Bloody Mary made with guava juice, chilli sauce and chaat masala. The slow-sipping brunch drink.",
       "spirits": ["vodka"],
@@ -1189,12 +1252,14 @@
         { "a": "garnish", "t": "Finish with a guava slice and a lime wedge." }
       ],
       "batchTip": "Make a jug of everything except the ice. It holds for hours in the fridge, which is why it is the brunch drink.",
+      "jugaad": "No hot sauce? A slit green chilli and a pinch of red chilli powder in the shaker gives the same kick.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=v2183YRy8nY", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "jam-jar-gin-sour",
       "name": "Jam Jar Gin Sour",
       "category": "desi",
+      "shelf": "mithai",
       "sticker": "जैम",
       "line": "Finish the jam, keep the jar. A spoon of mixed-fruit jam, gin and lime, shaken right in it.",
       "spirits": ["gin"],
@@ -1223,12 +1288,14 @@
         { "a": "strain", "t": "Strain the drink back in.", "ing": ["gin", "jam", "honeySyrup", "lime"] },
         { "a": "garnish", "t": "Finish with a lemon slice." }
       ],
+      "jugaad": "Use the last of any jam: mixed fruit, strawberry or orange marmalade. Shake it in the jar itself so nothing is wasted.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=GzK7Frs0y0M", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "hari-mirch-margarita",
       "name": "Hari Mirch Margarita",
       "category": "desi",
+      "shelf": "mirchi",
       "sticker": "मिर्ची",
       "line": "Green chilli, tequila and a silky foam, under a degi mirch rim you can smell from across the room.",
       "spirits": ["tequila"],
@@ -1260,12 +1327,14 @@
         { "a": "strain", "t": "Strain into the rimmed glass. The foam settles on top.", "ing": ["tequila", "lime", "agave", "eggWhite"] },
         { "a": "garnish", "t": "Finish with a slit green chilli on the rim." }
       ],
+      "jugaad": "Green chilli salt at home: pound one chilli with a spoon of salt in the khal-batta and spread it on a plate to dry for 10 minutes.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rPhLjccv0ek", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "whisky-ananas",
       "name": "Whisky Ananas",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "अनानास",
       "line": "Whisky and pineapple. Char the pineapple on a tawa first if you want it smoky.",
       "spirits": ["whisky"],
@@ -1294,12 +1363,14 @@
         { "a": "strain", "t": "Strain over the ice.", "ing": ["whisky", "pineappleJuice", "lime", "sugarSyrup"] },
         { "a": "garnish", "t": "Finish with a pineapple slice." }
       ],
+      "jugaad": "Freeze some pineapple juice in an ice tray. Pineapple ice makes the second round better than the first.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yi8UyInTjSM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "mango-lassi-whisky",
       "name": "Mango Lassi Whisky",
       "category": "desi",
+      "shelf": "mithai",
       "sticker": "लस्सी",
       "line": "Dahi, mango pulp, honey and whisky, shaken till it turns into a proper lassi.",
       "spirits": ["whisky"],
@@ -1330,12 +1401,14 @@
         { "a": "garnish", "t": "Finish with a mango slice." }
       ],
       "batchTip": "Use the mixer jar: 400 g dahi, 500 ml mango pulp, 100 ml honey syrup and 400 ml whisky with a cup of ice makes 6 or 7.",
+      "jugaad": "Use thick dahi, not the runny pouch kind, and whisk it smooth with a fork first. Lumps are the only way this goes wrong.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yi8UyInTjSM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "shaitani-margarita",
       "name": "Shaitani Margarita",
       "category": "desi",
+      "shelf": "mirchi",
       "sticker": "शैतानी",
       "line": "A chilli margarita with a red wine float. Looks wicked, tastes even better.",
       "spirits": ["tequila", "wine"],
@@ -1368,12 +1441,14 @@
         { "a": "pour", "t": "Float the red wine on top, slowly over the back of a spoon.", "ing": ["redWine"] },
         { "a": "garnish", "t": "Hang a chilli on the rim." }
       ],
+      "jugaad": "For the wine float, hold a spoon upside down just above the drink and pour slowly over it. The wine sits on top.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=WL4Xddkgdcg", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "nok-jhok",
       "name": "Nok Jhok",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "नोक-झोंक",
       "line": "Tequila, tamarind and kala namak. A little salty, a little sour, like siblings.",
       "spirits": ["tequila"],
@@ -1404,12 +1479,14 @@
         { "a": "strain", "t": "Strain over the ice.", "ing": ["tequila", "imli", "agave", "lime"] },
         { "a": "garnish", "t": "Finish with a dried lemon slice." }
       ],
+      "jugaad": "Imli varies a lot. Taste the first one and adjust: more agave if it’s too sour, more lime if it tastes flat.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=VGlYcmxJOM0", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "shikanji-margarita",
       "name": "Shikanji Margarita",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "शिकंजी",
       "line": "Nimbu pani spices in a tequila sour. A splash of limoncello in place of the syrup, if you have it.",
       "spirits": ["tequila"],
@@ -1440,12 +1517,14 @@
         { "a": "strain", "t": "Strain twice into the glass.", "ing": ["tequila", "lime", "sugarSyrup"] },
         { "a": "garnish", "t": "Finish with a dried lemon slice." }
       ],
+      "jugaad": "Already have shikanji masala at home? A pinch of it replaces both the jeera and the kala namak.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=VGlYcmxJOM0", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "anar-pudina-smash",
       "name": "Anar Pudina Smash",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "अनार",
       "line": "Pomegranate seeds and mint, smashed with vodka, honey and kala namak.",
       "spirits": ["vodka"],
@@ -1476,12 +1555,14 @@
         { "a": "strain", "t": "Strain over the ice.", "ing": ["vodka", "lime", "honeySyrup", "anar"] },
         { "a": "garnish", "t": "Scatter a few pomegranate seeds on top, with a mint leaf." }
       ],
+      "jugaad": "Fastest anar seeds: cut the fruit in half, hold it cut-side down over a bowl and whack the back with a steel spoon.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=VGlYcmxJOM0", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "kadi-patta-rum-tonic",
       "name": "Kadi Patta Rum Tonic",
       "category": "desi",
+      "shelf": "bagicha",
       "sticker": "कढ़ी पत्ता",
       "line": "Dark rum steeped with ginger and curry leaves, topped with tonic. Your rum and cola’s clever cousin.",
       "spirits": ["rum"],
@@ -1512,12 +1593,14 @@
         { "a": "top", "t": "Top with tonic.", "ing": ["tonic"] },
         { "a": "garnish", "t": "Finish with a curry leaf sprig and a lime wedge." }
       ],
+      "jugaad": "Toss the curry leaves in a dry pan for 20 seconds before muddling. It smells like tadka and loves dark rum.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yBfM2ECI0xs", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "chooran-goli-rum-sour",
       "name": "Chooran Goli Rum Sour",
       "category": "desi",
+      "shelf": "chaat",
       "sticker": "चूरन",
       "line": "Crushed digestive golis, dark rum and lime. The after-dinner candy, now the after-dinner drink.",
       "spirits": ["rum"],
@@ -1547,12 +1630,14 @@
         { "a": "strain", "t": "Strain over the ice.", "ing": ["darkRum", "lime", "chooranGoli", "sugarSyrup"] },
         { "a": "garnish", "t": "Finish with a lime wedge." }
       ],
+      "jugaad": "Crush the golis inside a folded paper with a belan. The powder dissolves; whole golis just sit at the bottom.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=R6ysXOfAUys", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "santra-rum-highball",
       "name": "Santra Rum Highball",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "संतरा",
       "line": "Dark rum, kinnow juice and ginger ale. Built in the glass in a minute, and everyone asks for another.",
       "spirits": ["rum"],
@@ -1582,12 +1667,14 @@
         { "a": "top", "t": "Top with ginger ale and stir once.", "ing": ["gingerAle"] },
         { "a": "garnish", "t": "Twist an orange peel over it. A few drops of aromatic bitters, if you have them, go on now." }
       ],
+      "jugaad": "No juicer? Halve the santra and twist it hard over a fork. Fresh beats packet juice here.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=ayb5l5LswfM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "meghalaya-gin-julep",
       "name": "Meghalaya Gin Julep",
       "category": "desi",
+      "shelf": "bagicha",
       "sticker": "शहद",
       "line": "Mint, wild honey and gin over crushed ice. A gin with a smoky tea note, from the North-East, is the dream.",
       "spirits": ["gin"],
@@ -1616,12 +1703,14 @@
         { "a": "stir", "t": "Stir until the glass frosts." },
         { "a": "garnish", "t": "Slap a mint sprig to wake it up and tuck it in." }
       ],
+      "jugaad": "A julep needs crushed ice. Wrap cubes in a clean kitchen towel and bash them with a belan.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=ayb5l5LswfM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
       "id": "baga-politan",
       "name": "Baga-politan",
       "category": "desi",
+      "shelf": "phal",
       "sticker": "फेणी",
       "line": "A Cosmopolitan on cashew feni. 60-30-15-15-15, and the one that converts feni sceptics.",
       "spirits": ["feni"],
@@ -1652,6 +1741,7 @@
         { "a": "strain", "t": "Strain into the glass.", "ing": ["feni", "cranberry", "orangeJuice", "lime", "honeySyrup"] },
         { "a": "garnish", "t": "Warm a coin of orange peel, then squeeze it through a lit match over the drink." }
       ],
+      "jugaad": "No feni? Vodka works. Or ask the friend who just got back from Goa; there’s always one.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rFSd5EVUuZ4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -1688,6 +1778,7 @@
         { "a": "top", "t": "Top with soda and churn.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with a big mint sprig and a lime wheel." }
       ],
+      "jugaad": "Sugar syrup in two minutes: equal sugar and hot water in a bottle, shaken till clear. Make a big one; half this menu uses it.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -1724,6 +1815,7 @@
         { "a": "garnish", "t": "Finish with a lime wheel on the rim." }
       ],
       "batchTip": "For 15: 750 ml tequila, 300 ml triple sec (or orange juice), 375 ml lime. Shake a jugful at a time, or serve it straight up from the fridge.",
+      "jugaad": "No orange liqueur? 15 ml fresh orange juice and a strip of orange peel in the shaker. Not the same, still a good margarita.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -1765,6 +1857,7 @@
         { "a": "garnish", "t": "Add a lime wedge, and maybe a warning." }
       ],
       "batchTip": "For 15: 225 ml each of vodka, rum, gin, tequila and triple sec, plus lime and syrup to taste, in a big jug. Cola goes in each glass as you serve (90 ml at most), never in the jug.",
+      "jugaad": "Mix the five spirits in one bottle before the party and pour 75 ml per glass. Five pours become one.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -1800,6 +1893,7 @@
         { "a": "garnish", "t": "Squeeze an orange peel over the top and drop it in." }
       ],
       "batchTip": "Pre-batch the whole bottle: 250 ml of each makes 8. Keep it in the fridge.",
+      "jugaad": "Stir it with ice in a steel tumbler for 30 seconds, then pour it through a chai strainer. That tumbler is your mixing glass.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -1835,6 +1929,7 @@
         { "a": "garnish", "t": "Finish with a pineapple wedge." }
       ],
       "batchTip": "The mixer jar makes 4 at once. Keep the blended batch in the freezer and stir it every 20 minutes.",
+      "jugaad": "No coconut cream? Thick coconut milk from the tetra pack and an extra spoon of sugar. Blend it in the mixie’s big jar.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -1870,6 +1965,7 @@
         { "a": "strain", "t": "Strain into the glass.", "ing": ["vodka", "cranberry", "lime", "orangeLiqueur"] },
         { "a": "garnish", "t": "Warm a coin of orange peel and squeeze it through a lit match over the drink, or just twist it." }
       ],
+      "jugaad": "Flaming the peel is easy: hold a lit matchstick over the glass and squeeze the peel through the flame, skin side out.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -1903,6 +1999,7 @@
         { "a": "strain", "t": "Strain into the glass.", "ing": ["whiteRum", "lime", "sugarSyrup"] },
         { "a": "garnish", "t": "Finish with a lime wheel." }
       ],
+      "jugaad": "A daiquiri lives on balance. No jigger? A tablespoon is 15 ml, so count spoons.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=aU42wgVCsCY", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -1936,6 +2033,7 @@
         { "a": "strain", "t": "Strain into the glass.", "ing": ["gin", "lime", "sugarSyrup"] },
         { "a": "garnish", "t": "Finish with a lime wheel." }
       ],
+      "jugaad": "Hard nimbu? Roll it under your palm on the counter and microwave it for 10 seconds. You’ll get almost twice the juice.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=aU42wgVCsCY", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -1972,6 +2070,7 @@
         { "a": "strain", "t": "Strain over the ice.", "ing": ["tequila", "orangeJuice", "lime", "agave"] },
         { "a": "garnish", "t": "Finish with an orange slice." }
       ],
+      "jugaad": "Using packet orange juice? Add an extra squeeze of lime; it’s sweeter than fresh.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=v2183YRy8nY", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2007,6 +2106,7 @@
         { "a": "stir", "t": "Churn from the bottom up." },
         { "a": "garnish", "t": "Finish with a mint sprig and a lime wedge." }
       ],
+      "jugaad": "Smash it right in the glass with the end of a belan: lime and mint, then ice, then whisky. One glass, no shaker.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=Gmyy3WD9ovA", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2043,6 +2143,7 @@
         { "a": "strain", "t": "Strain into the glass and let the foam settle.", "ing": ["vodka", "lime", "sugarSyrup", "eggWhite"] },
         { "a": "garnish", "t": "Finish with a lemon twist." }
       ],
+      "jugaad": "Quick Earl Grey vodka: 2 tea bags in 200 ml vodka for 30 minutes. Squeeze the bags out and it’s done.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=7CS_yNvpJh4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2077,6 +2178,7 @@
         { "a": "strain", "t": "Strain into the glass.", "ing": ["vodka", "appleJuice", "honeySyrup", "lime"] },
         { "a": "garnish", "t": "Finish with a thin lime wheel." }
       ],
+      "jugaad": "Dip thin apple slices in lime juice and they won’t brown for the whole party.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=M5SDijWeVKM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2110,6 +2212,7 @@
         { "a": "top", "t": "Top with grapefruit tonic.", "ing": ["grapefruitTonic"] },
         { "a": "garnish", "t": "Finish with a grapefruit or orange wedge." }
       ],
+      "jugaad": "Cranberry juice in the fridge, tonic chilled, vodka in the freezer. Then it’s a 20-second drink.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=M5SDijWeVKM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2144,6 +2247,7 @@
         { "a": "strain", "t": "Strain twice, through a chai strainer, so no basil bits get in.", "ing": ["gin", "lime", "honeySyrup", "basil"] },
         { "a": "garnish", "t": "Rest a basil leaf on the ice." }
       ],
+      "jugaad": "Market out of basil? Tulsi from the balcony works. Use half as much; it’s stronger.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=v2183YRy8nY", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2180,6 +2284,7 @@
         { "a": "top", "t": "Top with grapefruit tonic or soda and stir once.", "ing": ["grapefruitTonic"] },
         { "a": "garnish", "t": "Slide a grapefruit slice down the side." }
       ],
+      "jugaad": "No grapefruit tonic? Lemon soda with a squeeze of orange gets you close.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rPhLjccv0ek", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2214,6 +2319,7 @@
         { "a": "garnish", "t": "Finish with an orange slice." }
       ],
       "batchTip": "500 ml orange juice, 120 ml tequila and 60 ml lime makes 8 or 9. The wine goes in each glass at the last moment, never in the jug.",
+      "jugaad": "Chill the sparkling wine in a bucket of ice, water and a fistful of salt. Cold in 15 minutes instead of two hours.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=nEOFUbiIdCk", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2247,6 +2353,7 @@
         { "a": "stir", "t": "Stir until the outside of the glass frosts." },
         { "a": "garnish", "t": "Bury a big bunch of mint in the top. A smoky whisky works well here." }
       ],
+      "jugaad": "Make it in a steel tumbler. With crushed ice the outside frosts over, which is the whole point of a julep.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=DkVto5nRDW4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2280,6 +2387,7 @@
         { "a": "strain", "t": "Strain twice into the glass.", "ing": ["whisky", "orangeLiqueur", "lime"] },
         { "a": "garnish", "t": "Finish with a lemon peel." }
       ],
+      "jugaad": "Sugar rim without mess: spread sugar on a thali, wet the rim with lime and rim only half the glass so people can choose.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=DkVto5nRDW4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2316,6 +2424,7 @@
         { "a": "top", "t": "Top with soda.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with a rosemary or thyme sprig and a lemon slice." }
       ],
+      "jugaad": "Rosemary is pricey. A sprig of pudina or a curl of orange peel looks just as good on top.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=dcEj8hXbA8g", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2353,6 +2462,7 @@
         { "a": "strain", "t": "Strain into the glass.", "ing": ["tequila", "orangeLiqueur", "agave", "cranberry", "lime"] },
         { "a": "garnish", "t": "Finish with a lime wheel." }
       ],
+      "jugaad": "Freeze leftover cranberry juice in an ice tray. Pink ice for the next round, and nothing goes to waste.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=dcEj8hXbA8g", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2388,6 +2498,7 @@
         { "a": "top", "t": "Top with soda.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with a lemon slice." }
       ],
+      "jugaad": "Batch the base: gin and nimbu pani (lime plus sugar syrup) 1:1 in the fridge, then top each glass with soda as you serve.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=XFRE__AwbEc", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2423,6 +2534,7 @@
         { "a": "strain", "t": "Strain over the ice.", "ing": ["whisky", "lime", "sugarSyrup", "eggWhite"] },
         { "a": "garnish", "t": "Finish with an orange peel." }
       ],
+      "jugaad": "Someone not into raw egg? 30 ml of the water from a tin of chickpeas foams exactly the same.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=XFRE__AwbEc", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2457,6 +2569,7 @@
         { "a": "stir", "t": "Stir well." },
         { "a": "garnish", "t": "Finish with a lime wedge." }
       ],
+      "jugaad": "Cut the lime into small wedges and slice out the white core in the middle. That’s the bitter bit.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rFSd5EVUuZ4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2492,6 +2605,7 @@
         { "a": "strain", "t": "Strain over the ice.", "ing": ["darkRum", "bitterAperitif", "pineappleJuice", "lime", "honeySyrup"] },
         { "a": "garnish", "t": "Finish with a pineapple wedge." }
       ],
+      "jugaad": "Pineapple juice foams when shaken hard. Give it a full 15 seconds and the top looks like a bar made it.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=ayb5l5LswfM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2527,6 +2641,7 @@
         { "a": "garnish", "t": "Slice each half into wedges and serve." }
       ],
       "batchTip": "Same method for a Cosmopolitan (60 vodka, 30 cranberry, 15 orange, 22 lime, 15 honey syrup) or a Moscow Mule (60 vodka, 22 lime, 150 ginger beer; it loses its fizz, which is fine).",
+      "jugaad": "No jelly moulds? Use an ice tray or small steel katoris. Dip the bottoms in hot water for 5 seconds and they pop out.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=jYJwkMK1WIM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2560,6 +2675,7 @@
         { "a": "top", "t": "Top with ginger beer and stir once. No ginger beer? Ginger ale with a little fresh ginger juice.", "ing": ["gingerBeer"] },
         { "a": "garnish", "t": "Finish with a lime wheel and mint." }
       ],
+      "jugaad": "No copper mug? A steel tumbler frosts up the same way and keeps it colder than glass.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -2594,6 +2710,7 @@
         { "a": "pour", "t": "Float the dark rum on top, slowly over the back of a spoon.", "ing": ["darkRum"] },
         { "a": "garnish", "t": "Finish with a lime wedge. Stir before you sip." }
       ],
+      "jugaad": "No ginger beer in the app? Ginger ale plus a teaspoon of fresh ginger juice (grate, then squeeze) brings the bite back.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=VP91I0GSjj8", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2627,6 +2744,7 @@
         { "a": "top", "t": "Top with ginger beer.", "ing": ["gingerBeer"] },
         { "a": "garnish", "t": "Finish with a lime wheel." }
       ],
+      "jugaad": "Run a lime wedge round the rim and dip half of it in chilli salt. Not traditional, totally worth it.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rPhLjccv0ek", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2662,6 +2780,7 @@
         { "a": "pour", "t": "Pour the whisky slowly over the back of a spoon so it sits on top.", "ing": ["whisky"] },
         { "a": "garnish", "t": "Finish with a dried lemon slice. Stir before drinking." }
       ],
+      "jugaad": "Keep the whisky in the freezer for an hour. Cold whisky melts less ice, so the mule stays fizzier.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yi8UyInTjSM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2697,6 +2816,7 @@
         { "a": "top", "t": "Top with ginger beer and stir.", "ing": ["gingerBeer"] },
         { "a": "garnish", "t": "Finish with a basil sprig." }
       ],
+      "jugaad": "Out of basil? Tulsi from the pot or pudina. Slap it between your palms before it goes in.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=ayb5l5LswfM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2731,6 +2851,7 @@
         { "a": "top", "t": "Top with ginger beer.", "ing": ["gingerBeer"] },
         { "a": "garnish", "t": "Finish with a lime wedge." }
       ],
+      "jugaad": "Crack two elaichi pods with the flat of a knife and drop them into the rum an hour ahead. Elaichi rum, zero effort.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yBfM2ECI0xs", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2766,6 +2887,7 @@
         { "a": "top", "t": "Top with ginger beer.", "ing": ["gingerBeer"] },
         { "a": "garnish", "t": "Finish with an orange slice." }
       ],
+      "jugaad": "Got sweet imli chutney from the samosas, the khajur kind with no garlic? A teaspoon stirred in does the job.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yi8UyInTjSM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2801,6 +2923,7 @@
         { "a": "pour", "t": "Float the vodka on top.", "ing": ["vodka"] },
         { "a": "garnish", "t": "Finish with a rosemary sprig you’ve briefly singed, and a lemon slice." }
       ],
+      "jugaad": "Pour the cranberry slowly after the ginger beer. It sinks in a pink cloud; stir just before the first sip.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=dcEj8hXbA8g", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2837,6 +2960,7 @@
         { "a": "top", "t": "Top with ginger beer and stir.", "ing": ["gingerBeer"] },
         { "a": "garnish", "t": "Finish with a tulsi or basil leaf." }
       ],
+      "jugaad": "Laung is strong: two cloves crushed with the tulsi is plenty. Or steep them in the rum for an hour.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=VGlYcmxJOM0", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2873,6 +2997,7 @@
         { "a": "top", "t": "Top with ginger beer and stir.", "ing": ["gingerBeer"] },
         { "a": "garnish", "t": "Burn a rosemary sprig for 10 seconds, trap the smoke under the glass for a moment, then lay it on top with an orange slice." }
       ],
+      "jugaad": "A pinch of dalchini powder over the ice and the room smells like December.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=dcEj8hXbA8g", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2909,6 +3034,7 @@
         { "a": "top", "t": "Strain the spice water in and top with hot water to taste.", "ing": ["hotWater"] },
         { "a": "garnish", "t": "Finish with a lemon slice and a cinnamon stick. A star anise is nice too." }
       ],
+      "jugaad": "Warm the mug with hot water first and tip it out. A cold mug kills a toddy in two minutes.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=3G_BSR0W6yo", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2944,6 +3070,7 @@
         { "a": "top", "t": "Top with hot water.", "ing": ["hotWater"] },
         { "a": "garnish", "t": "Finish with a cinnamon stick and a twist of orange peel." }
       ],
+      "jugaad": "Heating water in the chai patila? Take it off just before it boils. Boiling water flattens the honey.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yBfM2ECI0xs", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -2980,6 +3107,7 @@
         { "a": "top", "t": "Top with hot water and stir.", "ing": ["hotWater"] },
         { "a": "garnish", "t": "Finish with an orange slice." }
       ],
+      "jugaad": "Keep the chai on the lowest flame in a big patila and add the rum to each mug, never the pot, or it cooks off.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yBfM2ECI0xs", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3016,6 +3144,7 @@
         { "a": "garnish", "t": "Finish with the warm orange wheel from the pan and a cinnamon stick." }
       ],
       "batchTip": "One bottle of red, 400 ml water and the spices fill 4 mugs. Keep the pan on the lowest flame through the party.",
+      "jugaad": "Never let it boil. The lowest flame with a lid on keeps it warm for the whole party.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=3G_BSR0W6yo", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3051,6 +3180,7 @@
         { "a": "pour", "t": "Float lightly whipped cream on top, over the back of a spoon. Soft peaks, not stiff.", "ing": ["cream"] },
         { "a": "garnish", "t": "Dust with cinnamon." }
       ],
+      "jugaad": "Whip cream in a jar: half-fill it with cold cream and shake for 30 seconds till it just thickens, then pour over a spoon.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=3G_BSR0W6yo", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3086,6 +3216,7 @@
         { "a": "garnish", "t": "Top with marshmallows." }
       ],
       "batchTip": "For a thick Spanish-style version, stir 1 tsp cornflour into a little water and add it with the milk.",
+      "jugaad": "No chocolate bar? Two spoons of cocoa and one of sugar per mug, whisked into the warm milk.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=nUuMF-1BBYA", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3123,6 +3254,7 @@
         { "a": "pour", "t": "Off the heat, stir in the whisky.", "ing": ["whisky"] },
         { "a": "garnish", "t": "Finish with a star anise and marshmallows." }
       ],
+      "jugaad": "Make the pot without whisky and let each person add their own 30 ml. Non-drinkers get the same mug.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=nUuMF-1BBYA", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3157,6 +3289,7 @@
         { "a": "top", "t": "Top with tonic.", "ing": ["tonic"] },
         { "a": "garnish", "t": "Finish with a basil sprig and a lemon slice." }
       ],
+      "jugaad": "Serve it in the same glass as everyone’s G&T. Nobody needs to ask what the non-drinker is having.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=JuFFUPMOE_g", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3192,6 +3325,7 @@
         { "a": "top", "t": "Top with soda.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with a cinnamon stick." }
       ],
+      "jugaad": "Cinnamon syrup in 5 minutes: simmer one dalchini stick in sugar syrup, then cool it in the bottle.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=JuFFUPMOE_g", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3229,6 +3363,7 @@
         { "a": "top", "t": "Top with soda and churn.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with mint and a lemon wedge." }
       ],
+      "jugaad": "Too sweet? Add a pinch more kala namak instead of more lime. It balances like golgappa water does.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=JuFFUPMOE_g", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3265,6 +3400,7 @@
         { "a": "top", "t": "Top with soda.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with a kiwi wheel." }
       ],
+      "jugaad": "Kiwi too firm to muddle? Leave it overnight in a paper bag with a banana.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=JuFFUPMOE_g", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3302,6 +3438,7 @@
         { "a": "strain", "t": "Strain over the ice.", "ing": ["guava", "sugarSyrup", "lime"] },
         { "a": "garnish", "t": "Finish with a guava slice." }
       ],
+      "jugaad": "Guava juice is thick. A hard shake airs it out and makes the drink feel lighter.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=JuFFUPMOE_g", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3338,6 +3475,7 @@
         { "a": "top", "t": "Top with lemon-lime soda.", "ing": ["lemonSoda"] },
         { "a": "garnish", "t": "Finish with an orange slice." }
       ],
+      "jugaad": "Salt only half the rim. Anyone who doesn’t like salt drinks from the other side.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=4TmmvlA3kwM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3375,6 +3513,7 @@
         { "a": "top", "t": "Top with grapefruit tonic and a splash of lemon-lime soda.", "ing": ["grapefruitTonic", "lemonSoda"] },
         { "a": "garnish", "t": "Finish with a grapefruit slice." }
       ],
+      "jugaad": "Glass-bottle lemon soda from the kirana is fizzier than the big plastic bottles. Worth the walk.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=4TmmvlA3kwM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3410,6 +3549,7 @@
         { "a": "top", "t": "Top with tonic.", "ing": ["tonic"] },
         { "a": "garnish", "t": "Finish with a cucumber ribbon." }
       ],
+      "jugaad": "Shave a long kheera ribbon with the peeler and press it inside the glass before the ice goes in. Looks like a bar made it.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=4TmmvlA3kwM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3444,6 +3584,7 @@
         { "a": "strain", "t": "Strain over the ice.", "ing": ["orangeJuice", "lime", "ginger", "sugarSyrup"] },
         { "a": "garnish", "t": "Finish with an orange twist." }
       ],
+      "jugaad": "Grate the adrak on the fine side and squeeze the pulp in your fist over the shaker. Juice only, no strings.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=4TmmvlA3kwM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3477,6 +3618,7 @@
         { "a": "top", "t": "Top with ginger beer and stir.", "ing": ["gingerBeer"] },
         { "a": "garnish", "t": "Finish with a lemon slice." }
       ],
+      "jugaad": "Serve it in the same steel tumbler or mug as everyone’s mule.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=5fdvsIDzIms", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3512,6 +3654,7 @@
         { "a": "strain", "t": "Strain twice into the glass.", "ing": ["cherries", "lime", "honeySyrup"] },
         { "a": "garnish", "t": "Finish with a cherry." }
       ],
+      "jugaad": "Fresh cherries out of season? Tinned or frozen work too; skip the honey, they’re already sweet.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=5fdvsIDzIms", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3547,6 +3690,7 @@
         { "a": "top", "t": "Top with soda.", "ing": ["soda"] },
         { "a": "garnish", "t": "Twist an orange peel over the top." }
       ],
+      "jugaad": "Stir the chaat masala into the cranberry jug, not each glass. Done once, even every time.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=5fdvsIDzIms", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3581,6 +3725,7 @@
         { "a": "top", "t": "Top with soda.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with a rosemary sprig." }
       ],
+      "jugaad": "Herb syrup from whatever you have: simmer sugar syrup with a sprig of rosemary, tulsi or pudina for 2 minutes.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=5fdvsIDzIms", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3615,6 +3760,7 @@
         { "a": "top", "t": "Top up with tonic water and give it one gentle stir.", "ing": ["tonic"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Freezer gin, fridge-cold tonic, a glass full of ice. A great G&T is mostly about cold.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -3649,6 +3795,7 @@
         { "a": "top", "t": "Top up with cola and give it one gentle stir.", "ing": ["cola"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Tilt the glass and pour the cola down the side to keep the fizz. The rum mixes in anyway.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -3684,6 +3831,7 @@
         { "a": "top", "t": "Top up with soda and give it one gentle stir.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Make nimbu pani syrup ahead: lime juice and sugar syrup 1:1 in a bottle. Then it’s vodka, 30 ml syrup, soda.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -3715,6 +3863,7 @@
         { "a": "pour", "t": "Pour in 60 ml whisky.", "ing": ["whisky"] },
         { "a": "top", "t": "Top up with soda and give it one gentle stir.", "ing": ["soda"] }
       ],
+      "jugaad": "Big ice melts slowly. Freeze water in a muffin tray or a small steel katori for one huge cube.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -3749,6 +3898,7 @@
         { "a": "top", "t": "Top up with ginger ale and give it one gentle stir.", "ing": ["gingerAle"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Add a thin slice of fresh adrak. Ginger ale alone is sweet; real ginger gives it bite.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -3781,6 +3931,7 @@
         { "a": "top", "t": "Top up with orange juice and give it one gentle stir.", "ing": ["orangeJuice"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Squeeze one fresh orange into the packet juice. Half the cost of fresh, tastes almost as good.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -3815,6 +3966,7 @@
         { "a": "top", "t": "Top up with lemon-lime soda and give it one gentle stir.", "ing": ["lemonSoda"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Rim the glass with chaat masala and it turns into a nimbu-soda-wala special.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -3849,6 +4001,7 @@
         { "a": "top", "t": "Top up with cola and give it one gentle stir.", "ing": ["cola"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Squeeze the lime and drop the shell in. The oil in the peel is what makes it a Cuba Libre, not just a rum and cola.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=XFRE__AwbEc", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3881,6 +4034,7 @@
         { "a": "top", "t": "Top up with lemon-lime soda and give it one gentle stir.", "ing": ["lemonSoda"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Add two mint leaves and a pinch of kala namak and it becomes a whisky shikanji.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yi8UyInTjSM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3913,6 +4067,7 @@
         { "a": "top", "t": "Top up with grapefruit tonic and give it one gentle stir.", "ing": ["grapefruitTonic"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "No grapefruit tonic? Plain tonic and a twist of orange peel.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=yi8UyInTjSM", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3949,6 +4104,7 @@
         { "a": "top", "t": "Top up with soda and give it one gentle stir.", "ing": ["soda"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Open a fresh soda for every two drinks. Ranch water is basically fizzy lime with tequila, so the fizz is everything.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=apRxmEcAO4k", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -3985,6 +4141,7 @@
         { "a": "top", "t": "Top up with lemon-lime soda and give it one gentle stir.", "ing": ["lemonSoda"] },
         { "a": "garnish", "t": "Finish with the garnish." }
       ],
+      "jugaad": "Put the lemon soda in the freezer 20 minutes before guests arrive. Set a timer: forget it and it bursts.",
       "source": { "name": "houseBARty" }
     },
     {
@@ -4019,6 +4176,7 @@
         { "a": "top", "t": "Top with tonic.", "ing": ["tonic"] },
         { "a": "garnish", "t": "Finish with a raw mango slice." }
       ],
+      "jugaad": "Freeze aam panna in an ice tray. As the cubes melt the drink gets more mango, not more water.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=5YDifuyaLD4", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -4053,6 +4211,7 @@
         { "a": "top", "t": "Top with tonic.", "ing": ["tonic"] },
         { "a": "garnish", "t": "Slide in a whole green chilli, uncut, with a lime wedge." }
       ],
+      "jugaad": "Drop one slit green chilli into the gin bottle the night before. Every G&T from it has the heat built in.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rLMWjN18rDE", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -4085,6 +4244,7 @@
         { "a": "top", "t": "Top with grapefruit tonic.", "ing": ["grapefruitTonic"] },
         { "a": "garnish", "t": "Finish with a grapefruit wedge." }
       ],
+      "jugaad": "Fill the wine glass to the top with ice. More ice melts slower, so the drink stays sharp.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rLMWjN18rDE", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -4120,6 +4280,7 @@
         { "a": "top", "t": "Top with tonic.", "ing": ["tonic"] },
         { "a": "garnish", "t": "Let the spices show." }
       ],
+      "jugaad": "Dip thin apple slices in lime so they don’t brown, then fan three inside the glass before the ice.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rLMWjN18rDE", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -4155,6 +4316,7 @@
         { "a": "top", "t": "Top with tonic.", "ing": ["tonic"] },
         { "a": "garnish", "t": "Finish with a cucumber ribbon. An elderflower tonic is lovely here." }
       ],
+      "jugaad": "Freeze kheera slices on a plate and use them as ice. They chill the drink and garnish it at the same time.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=rLMWjN18rDE", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     },
     {
@@ -4185,6 +4347,7 @@
         { "a": "top", "t": "Top with fresh orange juice. A not-too-sweet juice makes all the difference.", "ing": ["orangeJuice"] },
         { "a": "garnish", "t": "Finish with an orange slice." }
       ],
+      "jugaad": "Pour the sparkling wine first and the juice second. Juice first and it foams over.",
       "source": { "name": "Mix It Up With Mendi (YouTube)", "url": "https://www.youtube.com/watch?v=nEOFUbiIdCk", "note": "Adapted for Indian shops: generic bottles, quick-app mixers." }
     }
   ]

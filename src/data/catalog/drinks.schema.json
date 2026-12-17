@@ -12,11 +12,12 @@
     "drink": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "category", "sticker", "line", "spirits", "level", "time", "batch", "tags", "flavor", "glass", "color", "color2", "rim", "garnish", "hue", "ingredients", "prep", "steps", "source"],
+      "required": ["id", "name", "category", "sticker", "line", "spirits", "level", "time", "batch", "tags", "flavor", "glass", "color", "color2", "rim", "garnish", "hue", "ingredients", "prep", "steps", "jugaad", "source"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "URL slug, never change it once live: share links use it (#id and /d/id/)." },
         "name": { "type": "string" },
-        "category": { "enum": ["desi", "classic", "mule", "winter", "zero", "call"], "description": "Which shelf it sits on." },
+        "category": { "enum": ["desi", "classic", "mule", "winter", "zero", "call"], "description": "Which part of the menu it belongs to. The planner and search pages use it." },
+        "shelf": { "enum": ["chaat", "phal", "mirchi", "bagicha", "mithai"], "description": "Desi drinks only: which desi counter it sits on. chaat = imli, jeera, kala namak; phal = fruit-led; mirchi = chilli heat; bagicha = herbs, curry leaf and colour-changing gins; mithai = chai, coffee, paan, dessert flavours." },
         "sticker": { "type": "string", "description": "A Hindi word in Devanagari, or 'classic' / 'mule' / 'zero' / 'quick'." },
         "line": { "type": "string", "description": "One-line pitch shown on the card." },
         "spirits": { "type": "array", "items": { "type": "string" }, "description": "Spirit families in the drink. Derived from the ingredients; the check tells you if it is out of date." },
@@ -64,6 +65,7 @@
           }
         },
         "batchTip": { "type": "string" },
+        "jugaad": { "type": "string", "minLength": 20, "description": "One desi hack shown in the yellow tip box: a swap for a hard-to-find ingredient, or a kitchen tool that stands in for bar gear (steel tiffin as a shaker, belan as a muddler, chai strainer). Specific to this drink, one or two sentences." },
         "source": {
           "type": "object", "additionalProperties": false, "required": ["name"],
           "properties": { "name": { "type": "string" }, "url": { "type": "string" }, "note": { "type": "string" } },

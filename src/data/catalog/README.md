@@ -19,16 +19,25 @@ the ingredient list, flavour out of range, and so on).
 
 1. Copy a drink in `drinks.json` that is close to yours and give it a new `id` (lower-case,
    hyphens). The id becomes the share link, `housebarty.com/d/<id>/`, so don't change it once it's live.
-2. Pick the shelf (`category`):
+2. Pick the shelf. Non-desi drinks sit on their `category`'s shelf; desi drinks also need a `shelf`,
+   one of the five desi counters:
 
-   | category | shelf | sticker |
-   | --- | --- | --- |
-   | `desi` | Desi house-party hits | a Hindi word in Devanagari |
-   | `classic` | Classics, India edition | `classic` |
-   | `mule` | The mule club | `mule` |
-   | `winter` | Winter warmers (set `"hot": true`, glass `mug`) | a Hindi word |
-   | `zero` | Zero-proof, full flavour (no spirit allowed) | `zero` |
-   | `call` | Quick pours | `quick` |
+   | category | shelf | on the site | sticker |
+   | --- | --- | --- | --- |
+   | `desi` | `chaat` | Chaat counter: imli, jeera, kala namak, chaat masala | a Hindi word in Devanagari |
+   | `desi` | `phal` | Phalwala: fruit-led (jamun, kokum, aam, anar, nariyal) | a Hindi word |
+   | `desi` | `mirchi` | Mirchi mode: green chilli, chilli salt, hot sauce | a Hindi word |
+   | `desi` | `bagicha` | Garden & jaadu: curry leaf, herbs, colour-changing gins | a Hindi word |
+   | `desi` | `mithai` | Chai & mithai: chai, kaapi, paan, thandai, dessert flavours | a Hindi word |
+   | `classic` | | Classics, India edition | `classic` |
+   | `mule` | | The mule club | `mule` |
+   | `winter` | | Winter warmers (set `"hot": true`, glass `mug`) | a Hindi word |
+   | `zero` | | Zero-proof, full flavour (no spirit allowed) | `zero` |
+   | `call` | | Quick pours | `quick` |
+
+   The shelf titles, blurbs, colours and the three drinks drawn on each picker tile (`fan`) live
+   in `SHELVES` in `src/data/drinks.js`. Adding a new shelf means adding it there and to the
+   `shelf` or `category` enum in `drinks.schema.json`.
 
 3. Write `ingredients` as `[id, amount, unit]` for **one serve**. Ids come from `ingredients.json`.
    Need something new? Add it there first, with `where` and a buying `note`.
@@ -37,7 +46,10 @@ the ingredient list, flavour out of range, and so on).
    `garnish` step if the drink has a garnish.
 5. Fill in `spirits` (the check tells you the right value), `flavor` (0–5 on six axes), `hue`
    (how it looks, for the video prompts) and `source`.
-6. `npm run check`, then `npm run og` to make its link preview image, then `npm run dev` to look at it.
+6. Write a `jugaad`: one desi hack for this drink, shown in the yellow box under the recipe. A swap
+   for the hard-to-find thing, or the kitchen tool that stands in for bar gear (steel tiffin or jam
+   jar for a shaker, belan for a muddler, chai strainer, mixie). Add a `batchTip` too if it works in a jug.
+7. `npm run check`, then `npm run og` to make its link preview image, then `npm run dev` to look at it.
 
 ## Field cheat sheet
 

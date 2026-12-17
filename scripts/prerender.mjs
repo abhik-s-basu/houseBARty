@@ -13,7 +13,7 @@
 // The plain-HTML block sits inside #root, so React replaces it the moment the app starts.
 // It only becomes visible if the app hasn't started after 4 seconds (JavaScript blocked).
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
-import { DRINKS, SHELVES } from '../src/data/drinks.js'
+import { DRINKS, SHELVES, shelfOf } from '../src/data/drinks.js'
 import { INGREDIENTS, WHERE } from '../src/data/ingredients.js'
 import { scaled } from '../src/lib/amounts.js'
 import { COLLECTIONS } from '../src/data/collections.js'
@@ -92,8 +92,8 @@ const HOME_DESC = `${DRINKS.length} house-party cocktails you can make in India 
 const homeBody = [
   `<h1>${esc(HOME_H1)}</h1>`,
   `<p>${esc(HOME_DESC)} Every ingredient says where to buy it: a quick-commerce app (Blinkit, Zepto or Instamart), the liquor shop, a day-ahead order, or your own kitchen. Hard-to-find bottles come with a swap, and no recipe needs Angostura bitters.</p>`,
-  ...SHELVES.flatMap(([cat, title, sub]) => {
-    const list = DRINKS.filter((d) => d.category === cat)
+  ...SHELVES.flatMap(({ id, title, sub }) => {
+    const list = DRINKS.filter((d) => shelfOf(d) === id)
     if (!list.length) return []
     return [
       `<h2>${esc(title)}</h2>`,
@@ -141,7 +141,7 @@ for (const d of DRINKS) {
     const amt = scaled(row, 1)
     return { text: `${amt.main} ${ing.name.toLowerCase()}`, name: ing.name, amount: amt.main, where: WHERE[ing.where]?.label, optional: ing.optional }
   })
-  const related = DRINKS.filter((x) => x.category === d.category && x.id !== d.id).slice(0, 6)
+  const related = DRINKS.filter((x) => shelfOf(x) === shelfOf(d) && x.id !== d.id).slice(0, 6)
 
   const body = [
     `<p><a href="/">houseBARty</a> › ${esc(d.name)}</p>`,
@@ -153,6 +153,7 @@ for (const d of DRINKS) {
     '<p>Making it for a crowd? The app scales everything for 2, 4, 6 or 10 and writes the shopping list for you.</p>',
     '<h2>How to make it</h2>',
     `<ol>${d.steps.map((s) => `<li>${esc(s.t)}</li>`).join('')}</ol>`,
+    `<h2>Jugaad</h2><p>${esc(d.jugaad)}</p>`,
     d.batchTip ? `<h2>Making a batch</h2><p>${esc(d.batchTip)}</p>` : '',
     related.length ? `<h2>More like this</h2><ul>${related.map((x) => `<li><a href="/d/${x.id}/">${esc(x.name)}</a>: ${esc(x.line)}</li>`).join('')}</ul>` : '',
     RESPONSIBLE,
@@ -285,8 +286,8 @@ writeFileSync('dist/llms.txt', `# houseBARty
 
 houseBARty is a free web app for planning house-party drinks in India. Every recipe lists where each ingredient is sold (a quick-commerce app such as Blinkit, Zepto or Instamart; a licensed liquor shop; Amazon or BigBasket a day ahead; or the kitchen), offers swaps for bottles that are hard to find in India, and scales to 2, 4, 6 or 10 people. A party planner suggests drinks from what is already in your bar or writes one shopping list for a whole menu.
 
-${SHELVES.map(([cat, title]) => {
-  const list = DRINKS.filter((d) => d.category === cat)
+${SHELVES.map(({ id, title }) => {
+  const list = DRINKS.filter((d) => shelfOf(d) === id)
   return list.length ? `## ${title}\n\n${list.map((d) => `- [${d.name}](${drinkUrl(d)}): ${d.line}`).join('\n')}` : ''
 }).filter(Boolean).join('\n\n')}
 ${COLLECTIONS.length ? `\n## For the season\n\n${COLLECTIONS.map((c) => `- [${c.linkText}](${collectionUrl(c)}): ${c.picksSub}`).join('\n')}\n` : ''}

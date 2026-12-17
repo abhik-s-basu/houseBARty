@@ -227,12 +227,16 @@ export default function DrinkSheet({ drink, crew, onClose, onCrew, onShare }) {
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" strokeWidth="2.4" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
                 Copy recipe
               </button>
-              {drink.batchTip && (
-                <div className="tip">
-                  <h3>Making a jug?</h3>
-                  <p>{drink.batchTip}</p>
-                </div>
-              )}
+              <div className="tip">
+                <h3><span className="sticker tip-sticker">जुगाड़</span> Jugaad</h3>
+                <p>{drink.jugaad}</p>
+                {drink.batchTip && (
+                  <>
+                    <h3 className="tip-jug">Making a jug?</h3>
+                    <p>{drink.batchTip}</p>
+                  </>
+                )}
+              </div>
             </div>
           )}
 

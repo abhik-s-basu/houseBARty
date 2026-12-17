@@ -1,6 +1,6 @@
 # houseBARty
 
-House-party cocktails you can make in India: 118 drinks across six shelves (45 desi favourites, 25 classics, 10 mules, 7 winter warmers, 13 zero-proof and 18 quick pours), scaled for 1–2, 3–4, 5–6 or 8–10 people, with a step-by-step pour animation for every recipe, a party planner, and share cards for WhatsApp and Instagram.
+House-party cocktails you can make in India: 118 drinks across ten counters (45 desi favourites split into chaat, fruit, mirchi, garden and chai-and-mithai counters, plus 25 classics, 10 mules, 7 winter warmers, 13 zero-proof and 18 quick pours), each with a desi jugaad tip, scaled for 1–2, 3–4, 5–6 or 8–10 people, with a step-by-step pour animation for every recipe, a party planner, and share cards for WhatsApp and Instagram.
 
 ## Run it
 

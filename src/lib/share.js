@@ -33,6 +33,8 @@ export function drinkText(drink, serves = 1) {
     '*Make it:*',
     ...drink.steps.map((s, i) => `${i + 1}. ${s.t}`),
     '',
+    `*Jugaad:* ${drink.jugaad}`,
+    '',
     `Watch the pour: ${drinkUrl(drink)}`,
     '— via houseBARty 🎉',
   ].join('\n')

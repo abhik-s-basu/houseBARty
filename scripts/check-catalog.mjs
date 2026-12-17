@@ -10,7 +10,7 @@ const { ingredients, availabilityChecked } = load('ingredients.json')
 const { prep } = load('prep.json')
 const schema = load('drinks.schema.json').$defs.drink
 const enums = Object.fromEntries(
-  ['category', 'level', 'glass', 'tags', 'garnish'].map((k) => {
+  ['category', 'shelf', 'level', 'glass', 'tags', 'garnish'].map((k) => {
     const p = schema.properties[k]
     return [k, new Set(p.enum || p.items.enum)]
   }),
@@ -49,6 +49,8 @@ for (const d of drinks) {
   if (seen.has(d.id)) err(w, 'duplicate id')
   seen.add(d.id)
   for (const k of ['category', 'level', 'glass']) if (!enums[k].has(d[k])) err(w, `${k} "${d[k]}" is not one of ${[...enums[k]].join(', ')}`)
+  if (d.category === 'desi' && !enums.shelf.has(d.shelf)) err(w, `desi drinks need a shelf: one of ${[...enums.shelf].join(', ')}`)
+  if (d.category !== 'desi' && 'shelf' in d) err(w, 'only desi drinks have a shelf; the others sit on their category\'s shelf')
   for (const t of d.tags || []) if (!enums.tags.has(t)) err(w, `unknown tag "${t}"`)
   for (const g of d.garnish || []) if (!enums.garnish.has(g)) err(w, `garnish "${g}" has no drawing; use one of ${[...enums.garnish].join(', ')}`)
   if ((d.garnish || []).length > 2) err(w, 'at most two garnishes')
@@ -60,6 +62,7 @@ for (const d of drinks) {
   }
   if (!(d.time >= 1)) err(w, 'time should be at least 1 minute')
   if (!d.hue) err(w, 'hue is empty')
+  if ((d.jugaad || '').trim().length < 20) err(w, 'jugaad tip is missing or too short')
   if (!d.source?.name) err(w, 'source.name is empty')
 
   const used = new Set()
@@ -87,9 +90,23 @@ for (const d of drinks) {
   if (d.hot && d.glass !== 'mug') err(w, 'hot drinks go in a mug')
 }
 
+// Shelves (src/data/drinks.js): every drink has a home, every tile draws drinks from its own shelf
+const { SHELVES, shelfOf } = await import('../src/data/drinks.js')
+const shelfIds = new Set(SHELVES.map((s) => s.id))
+for (const d of drinks) if (!shelfIds.has(shelfOf(d))) err(`drink ${d.id}`, `no shelf "${shelfOf(d)}" in SHELVES`)
+for (const s of SHELVES) {
+  if (!drinks.some((d) => shelfOf(d) === s.id)) err(`shelf ${s.id}`, 'has no drinks')
+  if (s.fan?.length !== 3) err(`shelf ${s.id}`, 'fan should list three drinks')
+  for (const id of s.fan || []) {
+    const d = drinks.find((x) => x.id === id)
+    if (!d || shelfOf(d) !== s.id) err(`shelf ${s.id}`, `fan drink "${id}" is not on this shelf`)
+  }
+}
+
 if (errors.length) {
   console.error(`Catalog check failed (${errors.length}):\n  ` + errors.join('\n  '))
   process.exit(1)
 }
-const by = drinks.reduce((m, d) => ({ ...m, [d.category]: (m[d.category] || 0) + 1 }), {})
+const label = (d) => (d.category === 'desi' ? `desi/${d.shelf}` : d.category)
+const by = drinks.reduce((m, d) => ({ ...m, [label(d)]: (m[label(d)] || 0) + 1 }), {})
 console.log(`Catalog OK: ${drinks.length} drinks (${Object.entries(by).map(([k, n]) => `${k} ${n}`).join(', ')}), ${Object.keys(ingredients).length} ingredients, ${Object.keys(prep).length} prep recipes.`)
