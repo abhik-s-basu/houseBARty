@@ -1,6 +1,6 @@
 import { DRINKS, CREW } from '../data/drinks.js'
 import { INGREDIENTS, SPIRITS } from '../data/ingredients.js'
-import { scaled } from './amounts.js'
+import { scaled, iceGrams, iceToBuy } from './amounts.js'
 
 export const LEVELS = ['Easy', 'Medium', 'Hard']
 export const ROUNDS = 2
@@ -97,9 +97,12 @@ export function shoppingFor(drinks, serves, { skip = [], rounds = ROUNDS } = {})
   const total = serves * rounds
   const each = Math.ceil(total / drinks.length)
   const sums = {}
+  let ice = 0
   for (const d of drinks) {
     for (const [id, amount, unit] of d.ingredients) {
-      if (id === 'ice' || skip.includes(id)) continue
+      // Ice is counted from each recipe (a hot toddy needs none, a slush needs a cupful)
+      if (id === 'ice') { ice += iceGrams([id, amount, unit]) * each; continue }
+      if (skip.includes(id)) continue
       const key = `${id}|${unit}`
       sums[key] = sums[key] || { id, unit, amount: 0 }
       sums[key].amount += amount * each
@@ -113,12 +116,11 @@ export function shoppingFor(drinks, serves, { skip = [], rounds = ROUNDS } = {})
       const bottles = Math.ceil(amount / BOTTLE)
       amt = { main: `${bottles} bottle${bottles > 1 ? 's' : ''}`, hint: `${amount} ml` }
     }
-    groups[ing.where].push({ id, name: ing.name, ...amt })
+    // The same thing measured two ways (4 laung in one drink, a pinch in another) stays on one line
+    const same = groups[ing.where].find((x) => x.id === id)
+    if (same) { same.main += ` + ${amt.main}`; same.hint = null } else groups[ing.where].push({ id, name: ing.name, ...amt })
   }
-  if (!skip.includes('ice')) {
-    const kg = Math.max(1, Math.ceil(total * 0.3 * 2) / 2)
-    groups.qc.push({ id: 'ice', name: 'Ice', main: `${kg} kg`, hint: `about ${Math.ceil(kg)} bag${kg > 1 ? 's' : ''}` })
-  }
+  if (ice > 0 && !skip.includes('ice')) groups.qc.push({ id: 'ice', name: 'Ice', ...iceToBuy(ice) })
   return { groups, total, each }
 }
 
