@@ -106,8 +106,9 @@ const homeBody = [
       `<ul>${list.map((d) => `<li><a href="/d/${d.id}/">${esc(d.name)}</a>: ${esc(d.line)} ${d.time} min, ${esc(d.level.toLowerCase())}.</li>`).join('')}</ul>`,
     ]
   }),
-  '<h2>For the season</h2>',
-  `<ul>${COLLECTIONS.map((c) => `<li><a href="/${c.id}/">${esc(c.linkText)}</a>: ${esc(c.picksSub)}</li>`).join('')}</ul>`,
+  ...(COLLECTIONS.length
+    ? ['<h2>For the season</h2>', `<ul>${COLLECTIONS.map((c) => `<li><a href="/${c.id}/">${esc(c.linkText)}</a>: ${esc(c.picksSub)}</li>`).join('')}</ul>`]
+    : []),
   '<h2>Plan a party</h2>',
   '<p>Tell the party planner how many people are coming and what is already in your bar. It suggests drinks you can pour right away, or writes one shopping list for the whole menu that you can send to the group on WhatsApp.</p>',
   RESPONSIBLE,
@@ -293,11 +294,7 @@ ${SHELVES.map(([cat, title]) => {
   const list = DRINKS.filter((d) => d.category === cat)
   return list.length ? `## ${title}\n\n${list.map((d) => `- [${d.name}](${drinkUrl(d)}): ${d.line}`).join('\n')}` : ''
 }).filter(Boolean).join('\n\n')}
-
-## For the season
-
-${COLLECTIONS.map((c) => `- [${c.linkText}](${collectionUrl(c)}): ${c.picksSub}`).join('\n')}
-
+${COLLECTIONS.length ? `\n## For the season\n\n${COLLECTIONS.map((c) => `- [${c.linkText}](${collectionUrl(c)}): ${c.picksSub}`).join('\n')}\n` : ''}
 ## Notes
 
 - Drink responsibly. The legal drinking age in India depends on your state, from 18 to 25.

@@ -129,12 +129,14 @@ export default function App() {
       <footer className="foot">
         <p><strong>Drink responsibly.</strong> The legal drinking age depends on your state, from 18 to 25. Don’t drink and drive; book the cab before the second round.</p>
         <p className="small">Availability checked December 2026 and it changes often, so confirm in your app with your pincode.</p>
-        <p className="small foot-links">
-          {COLLECTION && <><a href="/">All drinks</a> · </>}
-          {COLLECTIONS.filter((c) => c !== COLLECTION).map((c, i) => (
-            <span key={c.id}>{i > 0 && ' · '}<a href={`/${c.id}/`}>{c.linkText}</a></span>
-          ))}
-        </p>
+        {COLLECTIONS.length > 0 && (
+          <p className="small foot-links">
+            {COLLECTION && <><a href="/">All drinks</a> · </>}
+            {COLLECTIONS.filter((c) => c !== COLLECTION).map((c, i) => (
+              <span key={c.id}>{i > 0 && ' · '}<a href={`/${c.id}/`}>{c.linkText}</a></span>
+            ))}
+          </p>
+        )}
       </footer>
 
       <AnimatePresence>

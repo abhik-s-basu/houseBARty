@@ -4,10 +4,14 @@
 //
 // h1 and lede show in the hero, so keep the h1 short (it's set very large).
 // tips are shown on the page and also become FAQ structured data, so keep them true and practical.
+//
+// live: false keeps a page out of everything (app, build, sitemap, footer, llms.txt); its address
+// then returns 404. Flip it to true to publish.
 
-export const COLLECTIONS = [
+const ALL = [
   {
     id: 'christmas-cocktails',
+    live: false,
     linkText: 'Christmas cocktails',
     title: 'Christmas cocktails with Indian ingredients | houseBARty',
     description: 'Christmas cocktails you can make in India: a chai Old Fashioned, masala sangria, a thandai White Russian and a rum punch for the whole crowd, with a shopping list.',
@@ -50,6 +54,7 @@ export const COLLECTIONS = [
   },
   {
     id: 'new-year-party-drinks',
+    live: false,
     linkText: 'New Year’s Eve drinks',
     title: 'New Year’s Eve party drinks for a crowd | houseBARty',
     description: 'New Year’s Eve drinks for 10 from one quick-commerce order and one liquor-shop trip: jugs, slushes and a midnight fizz, with quantities and a shopping list.',
@@ -91,5 +96,8 @@ export const COLLECTIONS = [
     ],
   },
 ]
+
+// Only published pages. Everything else in the site reads this list, never ALL.
+export const COLLECTIONS = ALL.filter((c) => c.live)
 
 export const collectionFromPath = (pathname) => COLLECTIONS.find((c) => pathname.replace(/\/+$/, '') === `/${c.id}`) || null
