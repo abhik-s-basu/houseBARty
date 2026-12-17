@@ -87,11 +87,12 @@ const ORG = {
 }
 
 // ---------- home ----------
-const HOME_TITLE = 'houseBARty: desi house-party cocktails for India'
+const HOME_TITLE = 'houseBARty | cocktail recipes with Indian ingredients'
+const HOME_H1 = 'Cocktail recipes with Indian ingredients'
 const HOME_DESC = `${DRINKS.length} house-party cocktails you can make in India from one quick-commerce order and one liquor-shop trip. Scaled for 2 to 10, with a party planner and a step-by-step pour for every drink.`
 
 const homeBody = [
-  `<h1>${esc(HOME_TITLE)}</h1>`,
+  `<h1>${esc(HOME_H1)}</h1>`,
   `<p>${esc(HOME_DESC)} Every ingredient says where to buy it: a quick-commerce app (Blinkit, Zepto or Instamart), the liquor shop, a day-ahead order, or your own kitchen. Hard-to-find bottles come with a swap, and no recipe needs Angostura bitters.</p>`,
   ...SHELVES.flatMap(([cat, title, sub]) => {
     const list = DRINKS.filter((d) => d.category === cat)
