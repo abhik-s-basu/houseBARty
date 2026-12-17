@@ -89,6 +89,8 @@ const ORG = {
 // ---------- home ----------
 const HOME_TITLE = 'houseBARty | cocktail recipes with Indian ingredients'
 const HOME_H1 = 'Cocktail recipes with Indian ingredients'
+// The search-result snippet. HOME_DESC (below) stays the factual summary for the fallback text and llms.txt
+const HOME_META = 'Plan your house party, get recipes tailored to your palate and a shopping list for your Zepto, Blinkit or Instamart order. Don’t sip on boring Gin & Tonic anymore!'
 const HOME_DESC = `${DRINKS.length} house-party cocktails you can make in India from one quick-commerce order and one liquor-shop trip. Scaled for 2 to 10, with a party planner and a step-by-step pour for every drink.`
 
 const homeBody = [
@@ -121,7 +123,7 @@ const homeLd = [
 
 write('dist/index.html', page({
   title: HOME_TITLE,
-  description: HOME_DESC,
+  description: HOME_META,
   canonical: SITE,
   ogTitle: 'houseBARty · house-party cocktails for India',
   ogDescription: 'Pick your crew, plan the party, and watch every drink get poured step by step.',
