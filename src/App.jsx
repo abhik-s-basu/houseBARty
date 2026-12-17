@@ -6,7 +6,7 @@ import Planner from './components/Planner.jsx'
 import ShareSheet from './components/ShareSheet.jsx'
 import { DRINKS, FLAVOR_AXES, CREW } from './data/drinks.js'
 import { INGREDIENTS, WHERE, SPIRITS } from './data/ingredients.js'
-import { LEVELS, filterDrinks, encodePlan, decodePlan } from './lib/match.js'
+import { LEVELS, filterDrinks, encodePlan, decodePlan, spiritLabel } from './lib/match.js'
 import { drinkText, drinkUrl, planText, planUrl, stripPlan } from './lib/share.js'
 import { COLLECTIONS, collectionFromPath } from './data/collections.js'
 
@@ -368,6 +368,7 @@ function DrinkCard({ drink, tilt, onOpen }) {
           ))}
         </span>
         <span className="card-meta">
+          {spiritLabel(drink) && <span className="spirit">{spiritLabel(drink)}</span>}
           <span>{drink.time} min</span>
           <span className={`lvl lvl-${drink.level.toLowerCase()}`}>{drink.level}</span>
           {orderAhead && <span className="warn">Order ahead</span>}

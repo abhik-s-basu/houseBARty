@@ -183,6 +183,7 @@ legend span { font-weight: 400; opacity: .7; font-size: .9rem; }
 .card-meta { display: flex; flex-wrap: wrap; gap: 6px; }
 .card-meta span { font-size: .8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--paper); border: 2px solid var(--ink); }
 .card-meta .warn, .facts .warn { background: var(--neela); color: #fff; }
+.card-meta .spirit { background: var(--nimbu); font-weight: 800; }
 
 .empty { text-align: center; padding: 48px 0; display: grid; gap: 16px; justify-items: center; font-size: 1.2rem; }
 
@@ -617,6 +618,7 @@ legend span { font-weight: 400; opacity: .7; font-size: .9rem; }
 /* ---------- party rooms: the invite screens in the planner and the /p/<id> page ---------- */
 .pl-new { justify-self: start; font-size: .78rem; font-weight: 800; background: var(--nimbu); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; transform: rotate(-4deg); }
 .pl-door.byob { background: var(--nimbu); }
+.pl-door { align-content: start; }
 .pl-pick3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-align: center; }
 
