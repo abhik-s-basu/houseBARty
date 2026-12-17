@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="624" viewBox="-2 -2 312 312" role="img" aria-label="blob">
+<title>blob</title>
+<defs><radialGradient id="g0" cx="0.35" cy="0.3" r="0.96"><stop offset="0" stop-color="#FFD36B"/><stop offset="0.6" stop-color="#FFB627"/></radialGradient></defs>
+<g>
+<rect x="8" y="8" width="300" height="300" rx="150" fill="#FF3D8B"/>
+<rect x="1.5" y="1.5" width="297" height="297" rx="148.5" fill="url(#g0)" stroke="#2A0A3B" stroke-width="3"/>
+</g>
+</svg>

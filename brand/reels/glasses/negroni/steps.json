@@ -1,0 +1,36 @@
+{
+  "id": "negroni",
+  "name": "Negroni",
+  "sticker": "classic",
+  "line": "Three equal parts, bitter and bold. For the friend who says they \"like strong drinks\".",
+  "glass": "rocks",
+  "color": "#B3122E",
+  "color2": "#D93A4F",
+  "frame": "step-N.svg/png: 400x440 viewBox, the glass after step N; finished.svg/png: the card crop of the finished drink",
+  "steps": [
+    {
+      "n": 0,
+      "file": "step-0",
+      "action": "ice",
+      "caption": "Put one big ice cube in a short glass."
+    },
+    {
+      "n": 1,
+      "file": "step-1",
+      "action": "pour",
+      "caption": "Pour in equal parts gin, red bitter aperitif and sweet vermouth."
+    },
+    {
+      "n": 2,
+      "file": "step-2",
+      "action": "stir",
+      "caption": "Stir for 20 seconds."
+    },
+    {
+      "n": 3,
+      "file": "step-3",
+      "action": "garnish",
+      "caption": "Squeeze an orange peel over the top and drop it in."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Highlight cover 1080x1920</title>
+<!--
+  ?h=christmas | nye | desi-hits | classics | how-to | party-plan
+  Each cover is one existing site element, centred in Instagram's highlight circle:
+  the share card's mango circle with a PourStage glass, or a sticker.
+-->
+<style>
+  body { margin: 0; }
+  .k-hl { width: 1080px; height: 1920px; background: #3A0F52; display: grid; place-items: center; }
+  .k-hl .sc-sticker { align-self: center; justify-self: center; font-size: 150px; padding: 50px 66px 36px; border-width: 10px; border-radius: 64px; box-shadow: 16px 16px 0 #FF3D8B; transform: rotate(-6deg); }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="k-hl">
+    {{#drink}}<hb-glass drink="{{drink}}" size="660" shadow="#FF3D8B" step="{{step}}"></hb-glass>{{/drink}}
+    {{#sticker}}<span class="sc-sticker">{{sticker}}</span>{{/sticker}}
+  </div>
+</template>
+<script type="application/json" id="sample">{ "h": "desi-hits" }</script>
+<script>
+  const COVERS = {
+    christmas: { drink: 'masala-sangria' },
+    nye: { drink: 'cosmopolitan' },
+    'desi-hits': { drink: 'minty-jamun-limonata' },
+    classics: { drink: 'negroni' },
+    'how-to': { drink: 'kokum-gin-fizz', step: '0' },
+    'party-plan': { sticker: 'पार्टी प्लान' },
+  }
+  // runs before the template is filled: pick the cover from ?h=
+  const h = new URLSearchParams(location.search).get('h') || 'desi-hits'
+  document.getElementById('sample').textContent = JSON.stringify({ h, ...COVERS[h] })
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Reel cover 1080x1920</title>
+<!--
+  Everything that matters sits inside the central 1080x1350 area (y 285 to 1635), so the
+  profile grid's 4:5 crop still shows the full cover. ?guides=1 outlines that area.
+  Fields: accent, sticker, title, line, glass (drink id)
+-->
+<style>
+  .sc.k-story.k-reel { padding: 0; display: block; }
+  .sc.k-reel .k-safe {
+    position: absolute; left: 0; top: 285px; width: 1080px; height: 1350px; box-sizing: border-box;
+    padding: 56px 64px 60px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between;
+  }
+  .k-reel .sc-sticker { align-self: center; margin-top: 18px; }
+  .k-reel .sc-name { font-size: 128px; margin-top: 20px; }
+  .k-reel .sc-line { font-size: 34px; max-width: 880px; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-story k-reel" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <div class="k-safe">
+      <span class="sc-word">house<b>BAR</b>ty</span>
+      <div>
+        <span class="sc-sticker">{{sticker}}</span>
+        <h1 class="sc-name" data-fit="260">{{title}}</h1>
+        <p class="sc-line">{{line}}</p>
+      </div>
+      <hb-glass drink="{{glass}}" size="560"></hb-glass>
+    </div>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#6B1E7A",
+  "sticker": "जामुन",
+  "title": "Minty Jamun Limonata",
+  "line": "Purple, tangy and a little salty. The one everyone asks you to make again.",
+  "glass": "minty-jamun-limonata"
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

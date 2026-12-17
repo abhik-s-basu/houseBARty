@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>houseBARty app icon</title>
+<!-- public/icon.svg, unchanged. ?profile=1 enlarges the art a little so it reads at 110px inside Instagram's circle crop. -->
+<style>
+  body { margin: 0; }
+  .k-icon { width: 1080px; height: 1080px; background: #3A0F52; overflow: hidden; position: relative; }
+  .k-icon img { position: absolute; inset: 0; width: 1080px; height: 1080px; transform-origin: 50% 51.17%; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="k-icon {{#profile}}k-profile{{/profile}}"><img src="/icon.svg" alt="houseBARty" style="{{#profile}}transform: scale({{zoom}}){{/profile}}" /></div>
+</template>
+<script type="application/json" id="sample">{ "zoom": "1.16" }</script>
+<script>
+  window.__afterFill = () => document.querySelector('img').decode()
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

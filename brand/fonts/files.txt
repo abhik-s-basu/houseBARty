@@ -1,0 +1,5 @@
+brand/fonts/bricolage-grotesque-latin-ext-wdth-normal.woff2
+brand/fonts/bricolage-grotesque-latin-wdth-normal.woff2
+brand/fonts/yatra-one-devanagari-400-normal.woff2
+brand/fonts/yatra-one-latin-400-normal.woff2
+brand/fonts/fonts.css

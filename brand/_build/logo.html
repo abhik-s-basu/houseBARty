@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>houseBARty wordmark</title>
+<!--
+  The header wordmark (src/styles.css .wordmark), measured and redrawn.
+  ?v=night | paper | clear-light | clear-dark     &svg=1 also builds window.__svg with the font embedded
+  Proportions are the header's: 1.7rem type, BAR block padding 0 6px, margin 0 2px, radius 8px, rotate -4deg.
+-->
+<style>
+  body { margin: 0; }
+  #canvas { display: inline-block; }
+  .k-logo { display: inline-block; box-sizing: border-box; }
+  .k-word {
+    position: relative; /* so offsetLeft/Top of the pieces are measured from the wordmark */
+    display: inline-block; white-space: nowrap; font-family: var(--display); font-weight: 800; line-height: 1.5;
+    letter-spacing: -0.03em; font-variation-settings: 'wdth' 85; color: #FFF0F7;
+  }
+  .k-word b {
+    display: inline-block; color: #3A0F52; background: #FFB627; font-weight: 800;
+    padding: 0 0.2222em; margin: 0 0.0741em; border-radius: 0.2963em; transform: rotate(-4deg);
+  }
+  .k-base { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+  .v-night { background: #3A0F52; }
+  .v-paper { background: #FFF0F7; }
+  .v-paper .k-word, .v-clear-dark .k-word { color: #2A0A3B; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="k-logo v-{{v}}"><span class="k-word"><span id="w-h">house</span><b id="w-b">BAR</b><span id="w-t">ty</span><span class="k-base" id="w-base"></span></span></div>
+</template>
+<script type="application/json" id="sample">{ "v": "night" }</script>
+<script>
+  const params = new URLSearchParams(location.search)
+  window.__afterFill = async ({ v }) => {
+    const W = 600
+    const logo = document.querySelector('.k-logo')
+    const word = document.querySelector('.k-word')
+    const clear = v.startsWith('clear')
+    const measure = (F) => {
+      word.style.fontSize = F + 'px'
+      const blockH = document.getElementById('w-b').offsetHeight
+      const pad = clear ? Math.round(blockH * 0.2) : blockH
+      return { blockH, pad, total: word.offsetWidth + 2 * pad }
+    }
+    let F = 100
+    F = (F * W) / measure(F).total
+    let m = measure(F)
+    // nudge until the canvas is exactly W wide
+    for (let i = 0; i < 6 && Math.abs(m.total - W) > 0.5; i++) { F *= W / m.total; m = measure(F) }
+    logo.style.padding = `${m.pad}px`
+    logo.style.width = W + 'px'
+    const H = Math.ceil(word.offsetHeight + 2 * m.pad)
+    logo.style.height = H + 'px'
+    window.__size = { w: W, h: H }
+
+    if (!params.has('svg')) return
+    // ---- build the SVG from the measured layout ----
+    const origin = word.getBoundingClientRect()
+    const rel = (el) => ({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight })
+    const base = document.getElementById('w-base').offsetTop
+    const h = rel(document.getElementById('w-h'))
+    const b = rel(document.getElementById('w-b'))
+    const t = rel(document.getElementById('w-t'))
+    const cs = getComputedStyle(document.getElementById('w-b'))
+    const padL = parseFloat(cs.paddingLeft)
+    const radius = parseFloat(cs.borderTopLeftRadius)
+    const fontSize = parseFloat(getComputedStyle(word).fontSize)
+    const ink = getComputedStyle(word).color
+    const hex = (c) => '#' + c.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join('').toUpperCase()
+
+    // embed the Latin subset of the site's Bricolage Grotesque (the same file the page just used)
+    const faces = []
+    for (const sheet of document.styleSheets) {
+      let rules
+      try { rules = sheet.cssRules } catch { continue }
+      for (const r of rules) if (r instanceof CSSFontFaceRule) faces.push(r)
+    }
+    const face = faces.find((r) => /Bricolage/.test(r.style.getPropertyValue('font-family')) && /U\+0+-0*FF\b/i.test(r.style.getPropertyValue('unicode-range')))
+    if (!face) throw new Error('Latin Bricolage @font-face not found: ' + faces.map((r) => r.style.getPropertyValue('font-family') + ' ' + r.style.getPropertyValue('unicode-range').slice(0, 20)).join(' | '))
+    const url = face.style.getPropertyValue('src').match(/url\("?([^")]+)"?\)/)[1]
+    const buf = new Uint8Array(await (await fetch(url)).arrayBuffer())
+    let bin = ''
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000))
+    const b64 = btoa(bin)
+
+    const P = m.pad
+    const bg = v === 'night' ? '<rect width="100%" height="100%" fill="#3A0F52"/>' : v === 'paper' ? '<rect width="100%" height="100%" fill="#FFF0F7"/>' : ''
+    const cx = P + b.x + b.w / 2
+    const cy = P + b.y + b.h / 2
+    const r2 = (n) => Math.round(n * 100) / 100
+    const textStyle = `font-family:'HB Bricolage';font-weight:800;font-size:${r2(fontSize)}px;letter-spacing:-0.03em;font-stretch:85%;font-variation-settings:'wdth' 85`
+    window.__svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="houseBARty">
+<title>houseBARty</title>
+<style>@font-face{font-family:'HB Bricolage';src:url(data:font/woff2;base64,${b64}) format('woff2');font-weight:200 800;font-stretch:75% 100%}text{${textStyle}}</style>
+${bg}
+<text x="${r2(P + h.x)}" y="${r2(P + base)}" fill="${hex(ink)}">house</text>
+<g transform="rotate(-4 ${r2(cx)} ${r2(cy)})">
+  <rect x="${r2(P + b.x)}" y="${r2(P + b.y)}" width="${r2(b.w)}" height="${r2(b.h)}" rx="${r2(radius)}" fill="#FFB627"/>
+  <text x="${r2(P + b.x + padL)}" y="${r2(P + base)}" fill="#3A0F52">BAR</text>
+</g>
+<text x="${r2(P + t.x)}" y="${r2(P + base)}" fill="${hex(ink)}">ty</text>
+</svg>
+`
+    // a page that shows the SVG, so the renderer can check it against the HTML
+    if (params.has('show')) document.body.innerHTML = window.__svg
+  }
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

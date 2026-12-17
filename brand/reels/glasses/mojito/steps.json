@@ -1,0 +1,42 @@
+{
+  "id": "mojito",
+  "name": "Mojito",
+  "sticker": "classic",
+  "line": "The one that never fails. Lime, mint, rum, fizz.",
+  "glass": "highball",
+  "color": "#D8EEB8",
+  "color2": "#EEF8DC",
+  "frame": "step-N.svg/png: 400x440 viewBox, the glass after step N; finished.svg/png: the card crop of the finished drink",
+  "steps": [
+    {
+      "n": 0,
+      "file": "step-0",
+      "action": "muddle",
+      "caption": "Muddle the mint, lime and sugar syrup gently in the glass."
+    },
+    {
+      "n": 1,
+      "file": "step-1",
+      "action": "ice",
+      "caption": "Pack it with crushed ice. Bash ice cubes in a kitchen towel with a belan."
+    },
+    {
+      "n": 2,
+      "file": "step-2",
+      "action": "pour",
+      "caption": "Pour in the rum."
+    },
+    {
+      "n": 3,
+      "file": "step-3",
+      "action": "top",
+      "caption": "Top with soda and churn."
+    },
+    {
+      "n": 4,
+      "file": "step-4",
+      "action": "garnish",
+      "caption": "Finish with a big mint sprig and a lime wheel."
+    }
+  ]
+}

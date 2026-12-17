@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Carousel cover 1080x1350</title>
+<!--
+  Fields: accent (glow colour), meta (e.g. 1/6), sticker, title, line, footer,
+          glasses: [{ id: drink id from src/data/drinks.js, size: px }]  (1 to 3 glasses)
+-->
+<style>
+  .k-cover .k-copy { display: flex; flex-direction: column; }
+  .k-cover .sc-name { font-size: 150px; line-height: .9; margin-top: 30px; }
+  .k-cover .sc-line { font-size: 40px; max-width: 880px; margin-top: 22px; }
+  .k-cover .k-art { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; }
+  .k-cover .k-art hb-glass + hb-glass { margin-left: -64px; }
+  .k-cover .k-art hb-glass:nth-child(1):not(:only-child) { transform: rotate(-4deg) translateY(30px); }
+  .k-cover .k-art hb-glass:nth-child(2) { transform: translateY(-40px); z-index: 1; }
+  .k-cover .k-art hb-glass:nth-child(3) { transform: rotate(4deg) translateY(30px); }
+  .k-cover .k-art hb-glass:only-child { margin-left: 260px; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-post k-cover" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <header class="sc-top">
+      <span class="sc-word">house<b>BAR</b>ty</span>
+      <span class="sc-meta k-count">{{meta}}</span>
+    </header>
+    <div class="k-copy">
+      <span class="sc-sticker">{{sticker}}</span>
+      <h1 class="sc-name" data-fit="300">{{title}}</h1>
+      <p class="sc-line">{{line}}</p>
+    </div>
+    <div class="k-art">{{#glasses}}<hb-glass drink="{{id}}" size="{{size}}"></hb-glass>{{/glasses}}</div>
+    <footer class="sc-foot"><span class="sc-url">housebarty.com</span><span>{{footer}}</span></footer>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#6B1E7A",
+  "meta": "1/5",
+  "sticker": "जामुन",
+  "title": "Minty Jamun Limonata",
+  "line": "Purple, tangy and a little salty. The one everyone asks you to make again.",
+  "glasses": [{ "id": "minty-jamun-limonata", "size": 560 }],
+  "footer": "Swipe →"
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

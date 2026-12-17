@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Reel safe-zone guide overlay 1080x1920 (transparent)</title>
+<!-- A guide to lay over a frame while editing. Never export it into the reel itself. -->
+<style>
+  .k-guide { width: 1080px; height: 1920px; position: relative; font-family: var(--display); }
+  .k-guide i { position: absolute; background: color-mix(in srgb, #FF3D8B 38%, transparent); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 30px; color: #FFF0F7; }
+  .k-guide .top { left: 0; right: 0; top: 0; height: 250px; }
+  .k-guide .bottom { left: 0; right: 0; bottom: 0; height: 350px; }
+  .k-guide .right { right: 0; top: 250px; bottom: 350px; width: 150px; writing-mode: vertical-rl; }
+  .k-guide .safe { position: absolute; left: 0; right: 150px; top: 250px; bottom: 350px; outline: 4px dashed #FF3D8B; outline-offset: -4px; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="k-guide">
+    <i class="top">{{top}}</i>
+    <i class="right">{{right}}</i>
+    <i class="bottom">{{bottom}}</i>
+    <span class="safe"></span>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{ "top": "Top 250px: profile and audio", "right": "Right 150px: like, comment, share", "bottom": "Bottom 350px: caption and reply" }
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

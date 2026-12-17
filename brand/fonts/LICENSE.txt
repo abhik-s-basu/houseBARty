@@ -1,0 +1,3 @@
+Bricolage Grotesque (Mathieu Triay) and Yatra One (Catherine Leigh Schmidt) are licensed under the
+SIL Open Font License, Version 1.1. These files are copied from the @fontsource packages the site
+already uses. Full licence text: https://openfontlicense.org

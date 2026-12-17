@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Carousel CTA slide 1080x1350</title>
+<!--
+  Last slide of every carousel.
+  Fields: accent, meta, hi (Hindi greeting, Yatra One), title, glasses: ["drink-id", ...] (3), small (responsibility line)
+-->
+<style>
+  .k-cta { align-items: center; text-align: center; justify-content: space-between; }
+  .k-cta .sc-top { align-self: stretch; }
+  .k-cta .k-hi { font-family: var(--desi); font-size: 64px; color: #FF3D8B; line-height: 1.1; margin-top: 10px; }
+  .k-cta .sc-name { font-size: 104px; margin-top: 14px; max-width: 940px; }
+  .k-cta .k-art { display: flex; justify-content: center; align-items: center; }
+  .k-cta .k-art hb-glass + hb-glass { margin-left: -46px; }
+  .k-cta .k-art hb-glass:nth-child(1) { transform: rotate(-4deg) translateY(20px); }
+  .k-cta .k-art hb-glass:nth-child(2) { transform: translateY(-20px); z-index: 1; }
+  .k-cta .k-art hb-glass:nth-child(3) { transform: rotate(4deg) translateY(20px); }
+  .k-cta .k-url { font-size: 54px; font-weight: 800; letter-spacing: -0.02em; background: #FFB627; color: #2A0A3B; border: 5px solid #2A0A3B; border-radius: 999px; padding: 16px 46px; box-shadow: 8px 8px 0 #FF3D8B; }
+  .k-cta .k-small { font-size: 26px; font-weight: 600; color: color-mix(in srgb, #FFF0F7 80%, transparent); }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-post k-cta" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <header class="sc-top">
+      <span class="sc-word">house<b>BAR</b>ty</span>
+      <span class="sc-meta k-count">{{meta}}</span>
+    </header>
+    <div>
+      <p class="k-hi">{{hi}}</p>
+      <h1 class="sc-name" data-fit="320">{{title}}</h1>
+    </div>
+    <div class="k-art">{{#glasses}}<hb-glass drink="{{.}}" size="300"></hb-glass>{{/glasses}}</div>
+    <span class="k-url">housebarty.com</span>
+    <p class="k-small">{{small}}</p>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#FF3D8B",
+  "meta": "6/6",
+  "hi": "चलो, party!",
+  "title": "Full recipe and shopping list: link in bio",
+  "glasses": ["minty-jamun-limonata", "kala-khatta-slush", "aam-panna-mojito"],
+  "small": "Drink responsibly."
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

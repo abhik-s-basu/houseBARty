@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Story quiz 1080x1920</title>
+<!--
+  Drop Instagram's quiz sticker in the empty slot (render with ?guides=1 to see it).
+  Fields: accent, sticker, title, glass (drink id), slotHeight
+  Suggested quiz options for the sample: Laung (correct) / Angostura / Ketchup
+-->
+<style>
+  .k-quiz .k-slot { width: 900px; }
+  .k-quiz .sc-name { font-size: 92px; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-story k-ig k-quiz" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <div class="k-head">
+      <span class="sc-sticker">{{sticker}}</span>
+      <h1 class="sc-name" data-fit="300">{{title}}</h1>
+    </div>
+    <hb-glass drink="{{glass}}" size="400" style="align-self: center"></hb-glass>
+    <div class="k-slot" style="height: {{slotHeight}}px"></div>
+    <footer class="sc-foot"><span class="sc-url">housebarty.com</span></footer>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#A65A1E",
+  "sticker": "चाय",
+  "title": "What does the job of bitters in a Masala Chai Old Fashioned?",
+  "glass": "chai-old-fashioned",
+  "slotHeight": 440
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Carousel menu slide 1080x1350</title>
+<!--
+  The plan card's drink grid (.sc-menu), as a carousel slide.
+  Fields: accent, meta, title, line, layout ("grid" default, or "rows" to show each drink's line),
+          drinks: [{ id, name, meta, line }]   up to 6 for grid, up to 3 for rows
+-->
+<style>
+  .k-menu .k-head { display: flex; flex-direction: column; }
+  .k-menu .sc-name { font-size: 86px; margin-top: 8px; }
+  .k-menu .k-copy { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .k-menu .sc-line { font-size: 30px; max-width: 920px; }
+  .k-menu .sc-menu { flex: 1; min-height: 0; align-content: center; gap: 26px 22px; }
+  .k-menu .sc-menu li { padding: 18px 14px 22px; }
+  .k-menu .sc-mini { width: 170px; height: 184px; }
+  .k-menu .sc-mini .k-glass { width: 170px !important; height: 184px !important; }
+  .k-menu .sc-menu b { font-size: 29px; }
+  .k-menu .sc-menu small { font-size: 21px; }
+  .k-menu .sc-menu li:nth-child(3n+1) { transform: rotate(-1.2deg); }
+  .k-menu .sc-menu li:nth-child(3n+2) { transform: rotate(0.8deg); }
+  .k-menu .sc-menu li:nth-child(3n) { transform: rotate(-0.4deg); }
+  .k-menu .k-line { display: none; }
+
+  .k-menu.rows .sc-menu { grid-template-columns: 1fr; gap: 26px; }
+  .k-menu.rows .sc-menu li { flex-direction: row; align-items: center; text-align: left; gap: 26px; padding: 16px 30px 16px 18px; }
+  .k-menu.rows .sc-mini { width: 190px; height: 206px; flex: none; }
+  .k-menu.rows .sc-mini .k-glass { width: 190px !important; height: 206px !important; }
+  .k-menu.rows .k-copy { align-items: flex-start; }
+  .k-menu.rows .sc-menu b { font-size: 38px; }
+  .k-menu.rows .k-line { display: block; font-size: 26px; line-height: 1.32; font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-post k-menu {{layout}}" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <header class="sc-top">
+      <span class="sc-word">house<b>BAR</b>ty</span>
+      <span class="sc-meta k-count">{{meta}}</span>
+    </header>
+    <div class="k-head">
+      <h1 class="sc-name" data-fit="200">{{title}}</h1>
+      <p class="sc-line">{{line}}</p>
+    </div>
+    <ul class="sc-menu">
+      {{#drinks}}
+      <li class="k-drink" data-drink="{{id}}">
+        <span class="sc-mini"><hb-glass drink="{{id}}" size="190" plain></hb-glass></span>
+        <span class="k-copy"><b>{{name}}</b><small>{{meta}}</small><span class="k-line">{{line}}</span></span>
+      </li>
+      {{/drinks}}
+    </ul>
+    <footer class="sc-foot"><span class="sc-url">housebarty.com</span><span>Swipe →</span></footer>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#FF3D8B",
+  "meta": "2/6",
+  "layout": "grid",
+  "title": "Desi house-party hits",
+  "line": "Built from things you can buy at a kirana, a quick-commerce app and a liquor shop.",
+  "drinks": [
+    { "id": "minty-jamun-limonata", "name": "Minty Jamun Limonata", "meta": "Easy · 5 min" },
+    { "id": "kala-khatta-slush", "name": "Kala Khatta Vodka Slush", "meta": "Easy · 5 min" },
+    { "id": "aam-panna-mojito", "name": "Aam Panna Mojito", "meta": "Easy · 5 min" },
+    { "id": "kokum-gin-fizz", "name": "Kokum Gin Fizz", "meta": "Medium · 5 min" },
+    { "id": "amrood-mirchi-margarita", "name": "Amrood Mirchi Margarita", "meta": "Medium · 6 min" },
+    { "id": "tarbooz-chaat-cooler", "name": "Tarbooz Chaat Cooler", "meta": "Easy · 4 min" }
+  ]
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

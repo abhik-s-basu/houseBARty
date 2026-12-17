@@ -1,0 +1,253 @@
+{
+  "caption": "NYE for 10: the complete shopping list. Three drinks that batch, 2 rounds each, sorted by where you buy it. Save this for the 31st. Full recipes at housebarty.com (link in bio). Drink responsibly. Book the cab before the second round.",
+  "common": {
+    "slideCount": 8,
+    "footer": "Save this for the shop →"
+  },
+  "slides": [
+    {
+      "template": "cover",
+      "accent": "#FF3D8B",
+      "meta": "1/8",
+      "sticker": "पार्टी प्लान",
+      "title": "NYE for 10",
+      "line": "The complete shopping list.",
+      "glasses": [
+        {
+          "id": "minty-jamun-limonata",
+          "size": 330
+        },
+        {
+          "id": "kala-khatta-slush",
+          "size": 330
+        },
+        {
+          "id": "tarbooz-chaat-cooler",
+          "size": 330
+        }
+      ],
+      "footer": "Swipe →"
+    },
+    {
+      "template": "menu",
+      "accent": "#FF3D8B",
+      "meta": "2/8",
+      "layout": "rows",
+      "title": "The menu",
+      "line": "2 rounds for 10: 7 of each, 21 drinks. All three batch.",
+      "drinks": [
+        {
+          "id": "minty-jamun-limonata",
+          "name": "Minty Jamun Limonata",
+          "meta": "Easy · 5 min",
+          "line": "Purple, tangy and a little salty. The one everyone asks you to make again."
+        },
+        {
+          "id": "kala-khatta-slush",
+          "name": "Kala Khatta Vodka Slush",
+          "meta": "Easy · 5 min",
+          "line": "The gola from outside school, now with a licence."
+        },
+        {
+          "id": "tarbooz-chaat-cooler",
+          "name": "Tarbooz Chaat Cooler",
+          "meta": "Easy · 4 min",
+          "line": "Watermelon, vodka and chaat masala. Big-jug energy."
+        }
+      ]
+    },
+    {
+      "template": "list",
+      "accent": "#FF3D8B",
+      "meta": "3/8",
+      "title": "Liquor shop",
+      "line": "Spirits, wine and liqueurs from a licensed shop. Quick-commerce apps don’t sell alcohol in most cities.",
+      "groups": [
+        {
+          "where": "liquor",
+          "items": [
+            {
+              "name": "Gin",
+              "main": "1 bottle",
+              "hint": "315 ml"
+            },
+            {
+              "name": "Vodka",
+              "main": "1 bottle",
+              "hint": "630 ml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "template": "list",
+      "accent": "#FFB627",
+      "meta": "4/8",
+      "title": "Quick app",
+      "line": "Mixers, juice, mint, nimbu, ice. Delivered in 10–15 minutes.",
+      "groups": [
+        {
+          "where": "qc",
+          "items": [
+            {
+              "name": "Lime juice",
+              "main": "350 ml",
+              "hint": "≈ 18 nimbu"
+            },
+            {
+              "name": "Pudina leaves",
+              "main": "3 bunches",
+              "hint": "about 84 leaves"
+            },
+            {
+              "name": "Soda",
+              "main": "630 ml",
+              "hint": ""
+            },
+            {
+              "name": "Kala khatta syrup",
+              "main": "280 ml",
+              "hint": ""
+            },
+            {
+              "name": "Watermelon juice",
+              "main": "840 ml",
+              "hint": "≈ 1.7 kg watermelon, blended"
+            },
+            {
+              "name": "Ice",
+              "main": "6 kg",
+              "hint": "about 6 bags"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "template": "list",
+      "accent": "#3A5BFF",
+      "meta": "5/8",
+      "title": "Order ahead, and the kitchen",
+      "line": "Jamun and kokum syrups. Order a day or two before the party.",
+      "groups": [
+        {
+          "where": "online",
+          "items": [
+            {
+              "name": "Jamun syrup",
+              "main": "210 ml",
+              "hint": ""
+            }
+          ],
+          "note": "Can’t find it? Kala khatta syrup, or in June–July blend 6 seeded fresh jamuns with 1 tbsp sugar."
+        },
+        {
+          "where": "kitchen",
+          "items": [
+            {
+              "name": "Kala namak",
+              "main": "2 tsp",
+              "hint": ""
+            },
+            {
+              "name": "Roasted jeera powder",
+              "main": "1 tsp",
+              "hint": ""
+            },
+            {
+              "name": "Chilli salt",
+              "main": "2½ tbsp",
+              "hint": ""
+            },
+            {
+              "name": "Chaat masala",
+              "main": "2½ tbsp",
+              "hint": ""
+            }
+          ],
+          "note": "Kala namak, jeera, chaat masala and the syrups you make at home."
+        }
+      ]
+    },
+    {
+      "template": "list",
+      "accent": "#1FBF75",
+      "meta": "6/8",
+      "title": "Before guests arrive",
+      "line": "All of it fits in the hour before the doorbell.",
+      "groups": [
+        {
+          "items": [
+            {
+              "name": "Roasted jeera",
+              "time": "5 min",
+              "how": "Dry-roast 2 tbsp jeera on a tawa until it smells nutty, then crush it in a mortar."
+            },
+            {
+              "name": "Rim plate",
+              "time": "2 min",
+              "how": "Spread the salt or masala on a flat plate, and keep a lime wedge next to it to wet the rims."
+            },
+            {
+              "name": "Chilli salt",
+              "time": "2 min",
+              "how": "Mix 2 tbsp salt, 1 tsp red chilli powder and ½ tsp chaat masala on a flat plate."
+            },
+            {
+              "name": "Chill the glasses",
+              "time": "20 min",
+              "how": "Put the glasses in the freezer 20 minutes before you pour."
+            },
+            {
+              "name": "Watermelon juice",
+              "time": "10 min",
+              "how": "Blend watermelon cubes for 20 seconds and strain through a chai strainer. 1 kg of watermelon gives about 500 ml."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "template": "menu",
+      "accent": "#FFB627",
+      "meta": "7/8",
+      "layout": "rows",
+      "title": "Making a jug?",
+      "line": "How each one batches.",
+      "drinks": [
+        {
+          "id": "minty-jamun-limonata",
+          "name": "Minty Jamun Limonata",
+          "meta": "Easy · 5 min",
+          "line": "Mix gin, jamun syrup, lime and jeera in a jug ahead of time. Add soda only to each glass as you pour, or it goes flat."
+        },
+        {
+          "id": "kala-khatta-slush",
+          "name": "Kala Khatta Vodka Slush",
+          "meta": "Easy · 5 min",
+          "line": "A big mixer jar makes 4 at a time. Keep the blended slush in a steel dabba in the freezer and stir it every 20 minutes."
+        },
+        {
+          "id": "tarbooz-chaat-cooler",
+          "name": "Tarbooz Chaat Cooler",
+          "meta": "Easy · 4 min",
+          "line": "Built for a jug: 1 kg watermelon, 250 ml vodka, 4 nimbu and 1 tbsp chaat masala serves 5. Ice goes in the glasses, not the jug."
+        }
+      ]
+    },
+    {
+      "template": "cta",
+      "accent": "#FF3D8B",
+      "meta": "8/8",
+      "hi": "चलो, party!",
+      "title": "Full recipe and shopping list: link in bio",
+      "glasses": [
+        "minty-jamun-limonata",
+        "kala-khatta-slush",
+        "tarbooz-chaat-cooler"
+      ],
+      "small": "Drink responsibly. Book the cab before the second round."
+    }
+  ]
+}

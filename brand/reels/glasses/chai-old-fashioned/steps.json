@@ -1,0 +1,36 @@
+{
+  "id": "chai-old-fashioned",
+  "name": "Masala Chai Old Fashioned",
+  "sticker": "चाय",
+  "line": "Whisky that tastes like a 4pm cutting chai. No bitters needed.",
+  "glass": "rocks",
+  "color": "#A65A1E",
+  "color2": "#C9803B",
+  "frame": "step-N.svg/png: 400x440 viewBox, the glass after step N; finished.svg/png: the card crop of the finished drink",
+  "steps": [
+    {
+      "n": 0,
+      "file": "step-0",
+      "action": "pour",
+      "caption": "Pour the whisky and chai syrup into a glass."
+    },
+    {
+      "n": 1,
+      "file": "step-1",
+      "action": "ice",
+      "caption": "Add one big ice cube, or 3 normal ones."
+    },
+    {
+      "n": 2,
+      "file": "step-2",
+      "action": "stir",
+      "caption": "Stir for 20 seconds. That is how it gets cold and smooth."
+    },
+    {
+      "n": 3,
+      "file": "step-3",
+      "action": "garnish",
+      "caption": "Squeeze an orange peel over the top, drop it in, and add a cinnamon stick."
+    }
+  ]
+}

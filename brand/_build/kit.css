@@ -1,0 +1,66 @@
+/* Layout glue for brand templates. Every colour, outline, radius and shadow here
+   is a value the site already uses (src/styles.css, .sc share cards). */
+html, body { margin: 0; padding: 0; background: transparent; }
+body { overflow: hidden; }
+#canvas { position: relative; }
+.k-glass { display: grid; place-items: center; }
+.k-glass .stage, .sc-art .stage { display: block; }
+
+/* the share card at fixed Instagram sizes */
+.sc.k-post { width: 1080px; height: 1350px; }
+.sc.k-story { width: 1080px; height: 1920px; padding: 80px 64px 72px; }
+.sc.k-square { width: 1080px; height: 1080px; }
+.sc.k-paper { background: #FFF0F7; color: #2A0A3B; }
+.sc.k-paper .sc-name, .sc.k-paper .sc-word { color: #2A0A3B; }
+.sc.k-paper .sc-line { color: color-mix(in srgb, #2A0A3B 85%, transparent); }
+
+/* counters and small pills reuse .sc-meta */
+.k-count { font-variant-numeric: tabular-nums; }
+
+/* a paper card with the site's welcome-card look (gate-card), scaled to 1080 */
+.k-gate {
+  background: #FFF0F7; color: #2A0A3B; border: 5px solid #2A0A3B; border-radius: 48px;
+  padding: 44px 46px; box-shadow: 14px 14px 0 #FFB627; display: grid; gap: 14px;
+}
+.k-gate .gate-hi { font-family: var(--desi); font-size: 52px; color: #FF3D8B; line-height: 1.1; }
+.k-gate h2 { font-size: 64px; letter-spacing: -0.03em; font-variation-settings: 'wdth' 82; line-height: 1.02; color: #2A0A3B; }
+.k-gate p { font-size: 28px; line-height: 1.35; }
+.k-gate .gate-legal { font-size: 21px; opacity: .7; margin-top: 4px; }
+
+/* the site's buttons at 1080 scale */
+.k-btn {
+  display: inline-flex; align-items: center; gap: 14px; align-self: flex-start;
+  background: #FFB627; color: #2A0A3B; font-weight: 800; font-size: 34px; letter-spacing: -0.01em;
+  border: 4px solid #2A0A3B; border-radius: 999px; padding: 18px 34px 18px 26px; box-shadow: 7px 7px 0 #FF3D8B;
+}
+.k-btn .plan-dot { width: 20px; height: 20px; border-width: 3px; animation: none; }
+.k-btn.rani { background: #FF3D8B; box-shadow: 7px 7px 0 #2A0A3B; }
+
+/* prep-time badge (nimbu) at 1080 scale */
+.k-time { font-size: 22px; font-weight: 800; background: #C7E23C; border: 3px solid #2A0A3B; border-radius: 999px; padding: 3px 14px; color: #2A0A3B; white-space: nowrap; }
+
+/* guides: show where Instagram's own stickers go (add &guides=1) */
+.k-slot { border-radius: 40px; }
+body.guides .k-slot { outline: 4px dashed color-mix(in srgb, #FFF0F7 60%, transparent); outline-offset: -4px; }
+body.guides .k-safe { outline: 4px dashed #FF3D8B; outline-offset: -4px; }
+
+hb-glass { display: inline-grid; place-items: center; position: relative; }
+.k-glass .stage { width: 100%; height: 100%; }
+
+/* stories: keep everything clear of Instagram's top bar and reply box */
+.sc.k-story.k-ig { padding: 250px 64px 280px; justify-content: space-between; gap: 28px; }
+.k-ig .k-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.k-ig .sc-sticker { align-self: center; }
+.k-ig .sc-name { font-size: 112px; margin-top: 22px; }
+.k-ig .sc-line { font-size: 34px; max-width: 900px; }
+.k-ig .sc-foot { justify-content: center; }
+.k-ig .sc-url { font-size: 30px; padding: 12px 30px; }
+.k-slot { align-self: center; flex: none; }
+.k-pair { display: flex; justify-content: center; gap: 40px; }
+.k-pair figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.k-pair figcaption { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; text-align: center; max-width: 380px; line-height: 1.1; }
+
+/* reels: 1080x1920 frames. Instagram's own UI covers the top 250px, the bottom 350px and the right 150px */
+.k-reelframe { width: 1080px; height: 1920px; position: relative; overflow: hidden; }
+.k-reelframe .k-zone { position: absolute; left: 64px; right: 150px; top: 250px; bottom: 350px; display: flex; flex-direction: column; }
+.k-reelframe.sc { padding: 0; display: block; }

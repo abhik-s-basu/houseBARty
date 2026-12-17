@@ -1,0 +1,196 @@
+{
+  "caption": "No Angostura? None of these recipes need it. The chai syrup’s laung and elaichi, a pinch of kala namak, or an orange peel do the same job. Full recipes and shopping lists at housebarty.com (link in bio). Drink responsibly.",
+  "common": {
+    "slideCount": 6,
+    "footer": "Save this for the shop →"
+  },
+  "slides": [
+    {
+      "template": "cover",
+      "accent": "#A65A1E",
+      "meta": "1/6",
+      "sticker": "चाय",
+      "title": "No Angostura?",
+      "line": "Your kitchen already has it.",
+      "glasses": [
+        {
+          "id": "chai-old-fashioned",
+          "size": 560
+        }
+      ],
+      "footer": "Swipe →"
+    },
+    {
+      "template": "menu",
+      "accent": "#FF3D8B",
+      "meta": "2/6",
+      "title": "None of these recipes need it.",
+      "line": "House-party cocktails you can make from a quick-commerce order and one trip to the liquor shop. No fancy bitters needed.",
+      "drinks": [
+        {
+          "id": "chai-old-fashioned",
+          "name": "Masala Chai Old Fashioned",
+          "meta": "Hard · 4 min",
+          "line": "Whisky that tastes like a 4pm cutting chai. No bitters needed."
+        },
+        {
+          "id": "imli-whisky-sour",
+          "name": "Imli Gur Whisky Sour",
+          "meta": "Medium · 5 min",
+          "line": "Tamarind chutney energy. Sweet, sour and smoky."
+        },
+        {
+          "id": "gulab-gin-sour",
+          "name": "Gulab Gin Sour",
+          "meta": "Hard · 6 min",
+          "line": "Rose sherbet, gin and a pillowy foam. The show-off drink."
+        },
+        {
+          "id": "negroni",
+          "name": "Negroni",
+          "meta": "Easy · 3 min",
+          "line": "Three equal parts, bitter and bold. For the friend who says they \"like strong drinks\"."
+        },
+        {
+          "id": "minty-jamun-limonata",
+          "name": "Minty Jamun Limonata",
+          "meta": "Easy · 5 min",
+          "line": "Purple, tangy and a little salty. The one everyone asks you to make again."
+        },
+        {
+          "id": "shikanji-gnt",
+          "name": "Shikanji G&T",
+          "meta": "Easy · 2 min",
+          "line": "Your nani’s nimbu paani met a gin and tonic."
+        }
+      ]
+    },
+    {
+      "template": "recipe",
+      "accent": "#A65A1E",
+      "meta": "3/6",
+      "sticker": "चाय",
+      "title": "The chai syrup’s laung and elaichi",
+      "line": "The cloves do the job of bitters.",
+      "glass": "chai-old-fashioned",
+      "leftHeading": "You need",
+      "leftSmall": "about 1 cup",
+      "leftWhere": "kitchen",
+      "left": [
+        {
+          "name": "Water",
+          "amt": "1 cup"
+        },
+        {
+          "name": "Chai patti",
+          "amt": "2 tsp"
+        },
+        {
+          "name": "Elaichi",
+          "amt": "4"
+        },
+        {
+          "name": "Laung",
+          "amt": "3"
+        },
+        {
+          "name": "Ginger",
+          "amt": "1 inch"
+        },
+        {
+          "name": "Sugar",
+          "amt": "½ cup"
+        }
+      ],
+      "rightHeading": "Before guests arrive",
+      "rightTime": "10 min",
+      "steps": [
+        "Simmer 1 cup water with 2 tsp chai patti, 4 elaichi, 3 laung and an inch of ginger for 5 minutes.",
+        "Stir in ½ cup sugar, strain and cool.",
+        "Pour the whisky and chai syrup into a glass."
+      ]
+    },
+    {
+      "template": "recipe",
+      "accent": "#6B1E7A",
+      "meta": "4/6",
+      "sticker": "जामुन",
+      "title": "A pinch of kala namak",
+      "line": "Already in the kitchen. It goes in all of these.",
+      "glass": "minty-jamun-limonata",
+      "leftHeading": "Goes in",
+      "leftWhere": "kitchen",
+      "left": [
+        {
+          "name": "Minty Jamun Limonata",
+          "amt": ""
+        },
+        {
+          "name": "Kala Khatta Vodka Slush",
+          "amt": ""
+        },
+        {
+          "name": "Aam Panna Mojito",
+          "amt": ""
+        },
+        {
+          "name": "Shikanji G&T",
+          "amt": ""
+        },
+        {
+          "name": "Jaljeera Gin Fizz",
+          "amt": ""
+        }
+      ],
+      "rightHeading": "Make it",
+      "steps": [
+        "Wet the rim with lime and dip it in kala namak.",
+        "Add the lime with a pinch each of jeera and kala namak.",
+        "Add the aam panna and a pinch of kala namak."
+      ]
+    },
+    {
+      "template": "recipe",
+      "accent": "#B3122E",
+      "meta": "5/6",
+      "sticker": "classic",
+      "title": "Or an orange peel",
+      "line": "One squeeze over the top does the job.",
+      "glass": "negroni",
+      "leftHeading": "Goes in",
+      "leftWhere": "qc",
+      "left": [
+        {
+          "name": "Masala Chai Old Fashioned",
+          "amt": ""
+        },
+        {
+          "name": "Negroni",
+          "amt": ""
+        },
+        {
+          "name": "Cosmopolitan",
+          "amt": ""
+        }
+      ],
+      "rightHeading": "Make it",
+      "steps": [
+        "Squeeze an orange peel over the top and drop it in.",
+        "Squeeze an orange peel over the top, drop it in, and add a cinnamon stick."
+      ]
+    },
+    {
+      "template": "cta",
+      "accent": "#FF3D8B",
+      "meta": "6/6",
+      "hi": "चलो, party!",
+      "title": "Full recipe and shopping list: link in bio",
+      "glasses": [
+        "minty-jamun-limonata",
+        "chai-old-fashioned",
+        "negroni"
+      ],
+      "small": "Drink responsibly."
+    }
+  ]
+}

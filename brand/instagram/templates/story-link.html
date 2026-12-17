@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Story link sticker 1080x1920</title>
+<!--
+  The site's welcome card, with an empty slot for Instagram's link sticker (render with ?guides=1 to see it).
+  Fields: accent, glass (drink id), hi, title, body, legal, slotHeight
+-->
+<style>
+  .k-link .k-gate { align-self: stretch; transform: rotate(-1.2deg); }
+  .k-link .k-slot { width: 620px; margin-top: 10px; }
+  body.guides .k-link .k-slot { outline-color: color-mix(in srgb, #2A0A3B 50%, transparent); }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-story k-ig k-link" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <div class="k-head"><span class="sc-word">house<b>BAR</b>ty</span></div>
+    <hb-glass drink="{{glass}}" size="420" style="align-self: center"></hb-glass>
+    <div class="k-gate">
+      <p class="gate-hi">{{hi}}</p>
+      <h2>{{title}}</h2>
+      <p>{{body}}</p>
+      <div class="k-slot" style="height: {{slotHeight}}px"></div>
+      <p class="gate-legal">{{legal}}</p>
+    </div>
+    <footer class="sc-foot"><span class="sc-url">housebarty.com</span></footer>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#FF3D8B",
+  "glass": "minty-jamun-limonata",
+  "hi": "चलो, party!",
+  "title": "Need help planning a party?",
+  "body": "Tell us what’s in the bar, or what you’re in the mood for. We’ll pick the drinks and write the shopping list.",
+  "legal": "For people of legal drinking age where they live. Please drink responsibly.",
+  "slotHeight": 130
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

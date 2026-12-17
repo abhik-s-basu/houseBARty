@@ -1,0 +1,48 @@
+{
+  "id": "amrood-mirchi-margarita",
+  "name": "Amrood Mirchi Margarita",
+  "sticker": "अमरूद",
+  "line": "Guava, green chilli and a chilli-salt rim. Like the cart outside the station.",
+  "glass": "rocks",
+  "color": "#F28A8A",
+  "color2": "#F7B3A8",
+  "frame": "step-N.svg/png: 400x440 viewBox, the glass after step N; finished.svg/png: the card crop of the finished drink",
+  "steps": [
+    {
+      "n": 0,
+      "file": "step-0",
+      "action": "rim",
+      "caption": "Wet half the rim with lime and dip it in chilli salt."
+    },
+    {
+      "n": 1,
+      "file": "step-1",
+      "action": "muddle",
+      "caption": "Press 2 slices of green chilli in the bottom of the glass. Gently, or it gets angry."
+    },
+    {
+      "n": 2,
+      "file": "step-2",
+      "action": "shake",
+      "caption": "Shake the tequila, guava, lime and sugar syrup hard with ice for 12 seconds."
+    },
+    {
+      "n": 3,
+      "file": "step-3",
+      "action": "ice",
+      "caption": "Fill the glass with fresh ice, on top of the chilli."
+    },
+    {
+      "n": 4,
+      "file": "step-4",
+      "action": "strain",
+      "caption": "Strain into the glass."
+    },
+    {
+      "n": 5,
+      "file": "step-5",
+      "action": "garnish",
+      "caption": "Garnish with a guava slice and a slit chilli."
+    }
+  ]
+}

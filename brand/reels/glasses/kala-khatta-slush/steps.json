@@ -1,0 +1,36 @@
+{
+  "id": "kala-khatta-slush",
+  "name": "Kala Khatta Vodka Slush",
+  "sticker": "काला खट्टा",
+  "line": "The gola from outside school, now with a licence.",
+  "glass": "jar",
+  "color": "#3D0F4C",
+  "color2": "#7A2C8F",
+  "frame": "step-N.svg/png: 400x440 viewBox, the glass after step N; finished.svg/png: the card crop of the finished drink",
+  "steps": [
+    {
+      "n": 0,
+      "file": "step-0",
+      "action": "rim",
+      "caption": "Rim a cold jar with chilli salt."
+    },
+    {
+      "n": 1,
+      "file": "step-1",
+      "action": "blend",
+      "caption": "Blend the ice, kala khatta, lime, kala namak and vodka for 15 seconds, until slushy."
+    },
+    {
+      "n": 2,
+      "file": "step-2",
+      "action": "strain",
+      "caption": "Spoon the slush into the jar."
+    },
+    {
+      "n": 3,
+      "file": "step-3",
+      "action": "garnish",
+      "caption": "Add a lime wedge and a slit green chilli for the brave."
+    }
+  ]
+}

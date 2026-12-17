@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>One site element, cut out</title>
+<!--
+  ?kind=sticker&text=जामुन          share card sticker (Yatra One on paper, rani shadow)
+  ?kind=sticker&text=classic        Latin sticker on nimbu; text=quick is on mango, as on the site
+  ?kind=greeting&text=चलो, party!   the welcome card's greeting (Yatra One, rani)
+  ?kind=chip&text=Meetha&color=%23FF7AB6&on=1   flavour filter chip
+  ?kind=tag&where=qc                where-to-buy tag
+  ?kind=pill&text=...               site pill (.facts li)
+  ?kind=button&text=...&style=rani|mango|plan
+  ?kind=blob                        the hero's mango circle
+  &svg=1 also builds window.__svg. The page sizes itself to the element plus its shadow and tilt.
+-->
+<style>
+  body { margin: 0; }
+  #canvas { position: absolute; left: 0; top: 0; }
+  .k-el { position: absolute; left: 80px; top: 80px; display: inline-block; white-space: nowrap; }
+  .k-el * { animation: none !important; transition: none !important; }
+  .k-el .facts { margin: 0; }
+  .k-el .sc-sticker.quick { background: #FFB627; }
+  .k-el .gate-hi { margin: 0; line-height: 1.2; }
+  .k-el .hero-blob { position: relative; inset: auto; display: block; width: 300px; height: 300px; }
+  .k-el .big-btn, .k-el .plan-btn { width: auto; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl"><div class="k-el" style="font-size: 17px">{{{markup}}}</div></template>
+<script type="application/json" id="sample">{}</script>
+<script>
+  const p = new URLSearchParams(location.search)
+  const kind = p.get('kind')
+  const text = (p.get('text') || '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))
+  const WHERE = { qc: ['Quick app', '#FFB627'], liquor: ['Liquor shop', '#FF3D8B'], online: ['Order ahead', '#3A5BFF'], kitchen: ['Kitchen', '#1FBF75'] }
+  // nominal scale: how much bigger than its site size the element is meant to sit in a 1080-wide frame
+  let markup = '', nominal = 2
+  if (kind === 'sticker') {
+    const latin = /^[a-z]/i.test(text)
+    markup = `<span class="sc-sticker k-root ${latin ? `latin ${text}` : ''}">${text}</span>`
+    nominal = 1
+  } else if (kind === 'greeting') {
+    markup = `<p class="gate-hi k-root" style="font-size: 64px">${text}</p>`
+    nominal = 1
+  } else if (kind === 'chip') {
+    markup = `<button class="fchip k-root ${p.get('on') === '1' ? 'on' : ''}" style="--c: ${p.get('color')}"><span class="f-dot"></span>${text}</button>`
+  } else if (kind === 'tag') {
+    const [label, color] = WHERE[p.get('where')]
+    markup = `<span class="where k-root" style="background: ${color}">${label}</span>`
+  } else if (kind === 'pill') {
+    markup = `<ul class="facts"><li class="k-root">${text}</li></ul>`
+  } else if (kind === 'button') {
+    const style = p.get('style')
+    if (style === 'plan') markup = `<button class="plan-btn k-root"><span class="plan-dot"></span>${text}</button>`
+    else if (style === 'mango') markup = `<div class="hero-cta" style="margin: 0"><button class="big-btn k-root">${text}</button></div>`
+    else markup = `<button class="big-btn k-root">${text}</button>`
+  } else if (kind === 'blob') {
+    markup = `<span class="hero-blob k-root"></span>`
+  }
+  document.getElementById('sample').textContent = JSON.stringify({ markup, nominal })
+
+  window.__afterFill = async ({ nominal }) => {
+    const { toSVG } = await import('/brand/_build/svgify.js')
+    const root = document.querySelector('.k-root')
+    const { svg, size, crop } = await toSVG(root, { scale: Number(nominal), title: root.textContent.trim() || kind })
+    window.__svg = svg
+    // move the element so its canvas starts at the page's top-left corner, for the PNG
+    const wrap = document.querySelector('.k-el')
+    wrap.style.left = `${80 - crop.x}px`
+    wrap.style.top = `${80 - crop.y}px`
+    window.__size = { w: Math.ceil(crop.w), h: Math.ceil(crop.h) }
+    window.__nominal = Number(nominal)
+  }
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>housebarty.com watermark</title>
+<!-- ?v=light (paper text, for dark footage) | dark (ink text, for light footage) | pill (the share card's mango URL pill) -->
+<style>
+  body { margin: 0; }
+  #canvas { display: inline-block; }
+  .k-wm { display: inline-block; padding: 12px; }
+  .k-wm span { display: inline-block; font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+  .v-light span { color: #FFF0F7; }
+  .v-dark span { color: #2A0A3B; }
+  .v-pill span { font-size: 28px; background: #FFB627; color: #2A0A3B; padding: 10px 24px; border-radius: 999px; border: 4px solid #2A0A3B; box-shadow: 4px 4px 0 #2A0A3B; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl"><div class="k-wm v-{{v}}"><span>housebarty.com</span></div></template>
+<script type="application/json" id="sample">{ "v": "light" }</script>
+<script>
+  window.__afterFill = () => {
+    const el = document.querySelector('.k-wm')
+    window.__size = { w: Math.ceil(el.offsetWidth), h: Math.ceil(el.offsetHeight) }
+  }
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

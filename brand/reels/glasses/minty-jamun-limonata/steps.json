@@ -1,0 +1,54 @@
+{
+  "id": "minty-jamun-limonata",
+  "name": "Minty Jamun Limonata",
+  "sticker": "जामुन",
+  "line": "Purple, tangy and a little salty. The one everyone asks you to make again.",
+  "glass": "highball",
+  "color": "#6B1E7A",
+  "color2": "#B04BA6",
+  "frame": "step-N.svg/png: 400x440 viewBox, the glass after step N; finished.svg/png: the card crop of the finished drink",
+  "steps": [
+    {
+      "n": 0,
+      "file": "step-0",
+      "action": "rim",
+      "caption": "Wet the rim with lime and dip it in kala namak."
+    },
+    {
+      "n": 1,
+      "file": "step-1",
+      "action": "muddle",
+      "caption": "Press the mint and lime juice gently in the glass. Bruise the leaves, do not shred them."
+    },
+    {
+      "n": 2,
+      "file": "step-2",
+      "action": "ice",
+      "caption": "Fill the glass to the top with ice."
+    },
+    {
+      "n": 3,
+      "file": "step-3",
+      "action": "pour",
+      "caption": "Pour in the gin."
+    },
+    {
+      "n": 4,
+      "file": "step-4",
+      "action": "pour",
+      "caption": "Add the jamun syrup with a pinch of roasted jeera."
+    },
+    {
+      "n": 5,
+      "file": "step-5",
+      "action": "top",
+      "caption": "Top with chilled soda and give it one slow stir."
+    },
+    {
+      "n": 6,
+      "file": "step-6",
+      "action": "garnish",
+      "caption": "Slap a mint sprig between your palms and tuck it in next to a lime wheel."
+    }
+  ]
+}

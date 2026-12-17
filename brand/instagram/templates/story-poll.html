@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Story poll 1080x1920</title>
+<!--
+  Drop Instagram's poll sticker in the empty slot under the glasses (render with ?guides=1 to see it).
+  Fields: accent, sticker, title, line, a: { id, name }, b: { id, name }, slotHeight
+-->
+<style>.k-poll .k-slot { width: 900px; }</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-story k-ig k-poll" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <div class="k-head">
+      <span class="sc-word">house<b>BAR</b>ty</span>
+      <h1 class="sc-name" data-fit="260">{{title}}</h1>
+      <p class="sc-line">{{line}}</p>
+    </div>
+    <div class="k-pair">
+      <figure><hb-glass drink="{{a.id}}" size="380"></hb-glass><figcaption>{{a.name}}</figcaption></figure>
+      <figure><hb-glass drink="{{b.id}}" size="380"></hb-glass><figcaption>{{b.name}}</figcaption></figure>
+    </div>
+    <div class="k-slot" style="height: {{slotHeight}}px"></div>
+    <footer class="sc-foot"><span class="sc-url">housebarty.com</span></footer>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#FF3D8B",
+  "title": "What are we pouring tonight?",
+  "line": "Vote. The winner gets the full recipe tomorrow.",
+  "a": { "id": "kala-khatta-slush", "name": "Kala Khatta Vodka Slush" },
+  "b": { "id": "aam-panna-mojito", "name": "Aam Panna Mojito" },
+  "slotHeight": 220
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Reel frame: end card 1080x1920</title>
+<!--
+  The last two seconds of every reel. Fields: accent, glasses: ["drink-id", ...] (3), title, small
+-->
+<style>
+  .k-end .k-zone { align-items: center; text-align: center; justify-content: space-between; left: 64px; right: 150px; }
+  .k-end .sc-word { font-size: 96px; }
+  .k-end .k-art { display: flex; justify-content: center; }
+  .k-end .k-art hb-glass + hb-glass { margin-left: -40px; }
+  .k-end .k-art hb-glass:nth-child(1) { transform: rotate(-4deg) translateY(16px); }
+  .k-end .k-art hb-glass:nth-child(2) { transform: translateY(-16px); z-index: 1; }
+  .k-end .k-art hb-glass:nth-child(3) { transform: rotate(4deg) translateY(16px); }
+  .k-end .sc-name { font-size: 92px; margin: 0; }
+  .k-end .k-url { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; background: #FFB627; color: #2A0A3B; border: 5px solid #2A0A3B; border-radius: 999px; padding: 14px 40px; box-shadow: 8px 8px 0 #FF3D8B; }
+  .k-end .k-small { font-size: 28px; font-weight: 600; color: color-mix(in srgb, #FFF0F7 80%, transparent); }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-reelframe k-end" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <div class="k-zone">
+      <span class="sc-word">house<b>BAR</b>ty</span>
+      <div class="k-art">{{#glasses}}<hb-glass drink="{{.}}" size="270"></hb-glass>{{/glasses}}</div>
+      <h1 class="sc-name" data-fit="300">{{title}}</h1>
+      <span class="k-url">housebarty.com</span>
+      <p class="k-small">{{small}}</p>
+    </div>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#FF3D8B",
+  "glasses": ["minty-jamun-limonata", "kala-khatta-slush", "chai-old-fashioned"],
+  "title": "Full recipe and shopping list: link in bio",
+  "small": "Drink responsibly. Book the cab before the second round."
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

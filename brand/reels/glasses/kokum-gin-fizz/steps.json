@@ -1,0 +1,42 @@
+{
+  "id": "kokum-gin-fizz",
+  "name": "Kokum Gin Fizz",
+  "sticker": "कोकम",
+  "line": "Konkan coast pink, sharp and very refreshing.",
+  "glass": "highball",
+  "color": "#A3124F",
+  "color2": "#E0477F",
+  "frame": "step-N.svg/png: 400x440 viewBox, the glass after step N; finished.svg/png: the card crop of the finished drink",
+  "steps": [
+    {
+      "n": 0,
+      "file": "step-0",
+      "action": "shake",
+      "caption": "Shake the gin, kokum, lime, sugar syrup and a pinch of salt with ice for 10 seconds."
+    },
+    {
+      "n": 1,
+      "file": "step-1",
+      "action": "ice",
+      "caption": "Fill a tall glass with fresh ice."
+    },
+    {
+      "n": 2,
+      "file": "step-2",
+      "action": "strain",
+      "caption": "Strain the shaker into the glass."
+    },
+    {
+      "n": 3,
+      "file": "step-3",
+      "action": "top",
+      "caption": "Top with soda."
+    },
+    {
+      "n": 4,
+      "file": "step-4",
+      "action": "garnish",
+      "caption": "Finish with a lime wheel."
+    }
+  ]
+}

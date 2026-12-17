@@ -1,0 +1,42 @@
+{
+  "id": "masala-rum-cola",
+  "name": "Masala Rum Cola",
+  "sticker": "मसाला",
+  "line": "Rum and cola, but it went to a chaat stall first.",
+  "glass": "highball",
+  "color": "#4A2410",
+  "color2": "#7A3E1B",
+  "frame": "step-N.svg/png: 400x440 viewBox, the glass after step N; finished.svg/png: the card crop of the finished drink",
+  "steps": [
+    {
+      "n": 0,
+      "file": "step-0",
+      "action": "ice",
+      "caption": "Fill a tall glass with ice."
+    },
+    {
+      "n": 1,
+      "file": "step-1",
+      "action": "pour",
+      "caption": "Pour in the dark rum."
+    },
+    {
+      "n": 2,
+      "file": "step-2",
+      "action": "pour",
+      "caption": "Squeeze in the lime and sprinkle the chaat masala and jeera."
+    },
+    {
+      "n": 3,
+      "file": "step-3",
+      "action": "top",
+      "caption": "Top up slowly with cola, down the side of the glass so it keeps its fizz."
+    },
+    {
+      "n": 4,
+      "file": "step-4",
+      "action": "garnish",
+      "caption": "Finish with a lime wedge on the rim."
+    }
+  ]
+}

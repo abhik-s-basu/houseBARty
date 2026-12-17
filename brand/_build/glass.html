@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>One PourStage glass, cut out</title>
+<!--
+  ?drink=minty-jamun-limonata&step=2   the glass after step 2, in the pour animation's full 400x440 frame
+  ?drink=minty-jamun-limonata          the finished glass, cropped as on the drink cards
+  The renderer turns on reduced motion, so PourStage draws each state without the pouring tools.
+  &svg=1 also builds window.__svg (the component's own SVG, serialised).
+-->
+<style>
+  body { margin: 0; }
+  .k-one { display: block; }
+  .k-one .stage { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl"><div class="k-one" id="one"><hb-glass drink="{{drink}}" size="{{w}}" h="{{h}}" plain step="{{step}}"></hb-glass></div></template>
+<script type="application/json" id="sample">{ "drink": "minty-jamun-limonata", "step": "" }</script>
+<script>
+  // size the frame from the static or animation viewBox before the kit fills the template
+  const p = new URLSearchParams(location.search)
+  const stepped = p.get('step') !== null && p.get('step') !== ''
+  const s = JSON.parse(document.getElementById('sample').textContent)
+  Object.assign(s, stepped ? { w: 400, h: 440 } : { w: 280, h: 0 })
+  document.getElementById('sample').textContent = JSON.stringify(s)
+
+  window.__afterFill = async () => {
+    const svg = document.querySelector('#one svg')
+    const [, , vw, vh] = svg.getAttribute('viewBox').split(/\s+/).map(Number)
+    const host = document.querySelector('#one .k-glass')
+    host.style.width = vw + 'px'
+    host.style.height = vh + 'px'
+    window.__size = { w: vw, h: vh }
+    const clone = svg.cloneNode(true)
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    clone.setAttribute('width', vw)
+    clone.setAttribute('height', vh)
+    clone.removeAttribute('class')
+    window.__svg = new XMLSerializer().serializeToString(clone) + '\n'
+  }
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

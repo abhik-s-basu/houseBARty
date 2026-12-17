@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Carousel shopping-list slide 1080x1350</title>
+<!--
+  Fields: accent, meta, title, line,
+          groups: [{ where (qc|liquor|online|kitchen, optional), note (optional),
+                     items: [{ name, main, hint }]  or  [{ name, time, how }] for prep }]
+-->
+<style>
+  .k-list .k-head { display: flex; flex-direction: column; }
+  .k-list .sc-name { font-size: 104px; margin-top: 8px; }
+  .k-list .sc-line { font-size: 30px; max-width: 900px; }
+  .k-list .sc-panel { grid-template-columns: 1fr; gap: 26px; align-content: start; }
+  .k-list .k-group + .k-group { padding-top: 22px; border-top: 3px dashed color-mix(in srgb, #2A0A3B 25%, transparent); }
+  .k-list .k-group h2 { margin-bottom: 16px; }
+  .k-list .sc-where { font-size: 26px; padding: 6px 20px; }
+  .k-list .sc-ings { font-size: 34px; gap: 12px; }
+  .k-list .sc-ings li { align-items: baseline; padding-bottom: 12px; }
+  .k-list .sc-ings li > span { font-weight: 700; }
+  .k-list .k-amt { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+  .k-list .k-amt b { font-weight: 800; }
+  .k-list .k-amt small { font-size: 23px; font-weight: 600; opacity: .7; white-space: nowrap; }
+  .k-list .k-note { font-size: 24px; line-height: 1.35; margin-top: 14px; opacity: .8; }
+  .k-list .k-prep { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+  .k-list .k-prep b { font-size: 32px; letter-spacing: -0.01em; }
+  .k-list .k-prep .k-time { margin-left: 10px; vertical-align: 4px; }
+  .k-list .k-prep p { font-size: 25px; line-height: 1.32; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-post k-list" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <header class="sc-top">
+      <span class="sc-word">house<b>BAR</b>ty</span>
+      <span class="sc-meta k-count">{{meta}}</span>
+    </header>
+    <div class="k-head">
+      <h1 class="sc-name" data-fit="210">{{title}}</h1>
+      <p class="sc-line">{{line}}</p>
+    </div>
+    <div class="sc-panel">
+      {{#groups}}
+      <div class="k-group">
+        {{#where}}<h2><hb-where tag="{{where}}"></hb-where></h2>{{/where}}
+        <ul class="sc-ings">{{#items}}{{#main}}<li><span>{{name}}</span><span class="k-amt"><b>{{main}}</b>{{#hint}}<small>{{hint}}</small>{{/hint}}</span></li>{{/main}}{{/items}}</ul>
+        <ul class="k-prep">{{#items}}{{#how}}<li><b>{{name}}</b><span class="k-time">{{time}}</span><p>{{how}}</p></li>{{/how}}{{/items}}</ul>
+        {{#note}}<p class="k-note">{{note}}</p>{{/note}}
+      </div>
+      {{/groups}}
+    </div>
+    <footer class="sc-foot"><span class="sc-url">housebarty.com</span><span>{{footer}}</span></footer>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#FFB627",
+  "footer": "Save this for the shop →",
+  "meta": "3/6",
+  "title": "Quick app",
+  "line": "Mixers, juice, mint, nimbu, ice. Delivered in 10–15 minutes.",
+  "groups": [
+    {
+      "where": "qc",
+      "items": [
+        { "name": "Lime juice", "main": "80 ml", "hint": "≈ 4 nimbu" },
+        { "name": "Pudina leaves", "main": "1 bunch", "hint": "about 32 leaves" },
+        { "name": "Soda", "main": "360 ml", "hint": "" },
+        { "name": "Ice", "main": "1.5 kg", "hint": "about 2 bags" }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

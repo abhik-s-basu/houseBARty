@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Reel frame: ingredient list card 1080x1920 (transparent)</title>
+<!--
+  The share card's paper panel with the "You need" list and where-to-buy tags, on a transparent frame.
+  Fields: accent (panel shadow), title, small, items: [{ name, amt, where (qc|liquor|online|kitchen) }]
+-->
+<style>
+  .k-ings .k-zone { justify-content: center; }
+  .k-ings .sc-panel { flex: none; display: block; padding: 40px 40px 34px; box-shadow: 14px 14px 0 var(--accent); }
+  .k-ings .sc-panel h2 { font-size: 52px; margin-bottom: 22px; }
+  .k-ings .sc-panel h2 small { font-size: 28px; }
+  .k-ings .sc-ings { font-size: 36px; gap: 14px; }
+  .k-ings .sc-ings li { align-items: center; padding-bottom: 14px; }
+  .k-ings .k-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .k-ings .sc-where { font-size: 20px; padding: 3px 12px; flex: none; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="k-reelframe k-ings" style="--accent: {{accent}}">
+    <div class="k-zone">
+      <div class="sc-panel">
+        <h2>{{title}} <small>{{small}}</small></h2>
+        <ul class="sc-ings">{{#items}}<li><span class="k-left"><span>{{name}}</span><hb-where tag="{{where}}"></hb-where></span><b>{{amt}}</b></li>{{/items}}</ul>
+      </div>
+    </div>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#6B1E7A",
+  "title": "You need",
+  "small": "1 drink",
+  "items": [
+    { "name": "Gin", "amt": "45 ml", "where": "liquor" },
+    { "name": "Jamun syrup", "amt": "30 ml", "where": "online" },
+    { "name": "Lime juice", "amt": "20 ml", "where": "qc" },
+    { "name": "Pudina leaves", "amt": "8 leaves", "where": "qc" },
+    { "name": "Kala namak", "amt": "a pinch", "where": "kitchen" },
+    { "name": "Roasted jeera", "amt": "a pinch", "where": "kitchen" },
+    { "name": "Soda", "amt": "90 ml", "where": "qc" },
+    { "name": "Ice", "amt": "lots", "where": "qc" }
+  ]
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>

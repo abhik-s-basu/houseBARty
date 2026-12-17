@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Carousel recipe slide 1080x1350</title>
+<!--
+  The share card's post layout, as a carousel slide.
+  Fields: accent, meta, sticker, title, line, glass (drink id),
+          leftHeading, leftSmall, leftWhere (qc|liquor|online|kitchen, optional), left: [{ name, amt }],
+          rightHeading, rightTime (optional nimbu badge), steps: ["...", "..."]
+-->
+<style>
+  .k-recipe { justify-content: space-between; }
+  .k-recipe .sc-hero { align-items: center; }
+  .k-recipe .sc-name { font-size: 84px; margin-top: 22px; }
+  .k-recipe .sc-line { font-size: 30px; }
+  .k-recipe .sc-panel { flex: 0 1 auto; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); padding: 40px 40px 44px; }
+  .k-recipe .sc-panel h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; font-size: 32px; }
+  .k-recipe .sc-panel h2 small { margin-left: 0; }
+  .k-recipe .sc-ings { font-size: 30px; gap: 12px; }
+  .k-recipe .sc-ings li { padding-bottom: 12px; }
+  .k-recipe .sc-steps { font-size: 30px; gap: 20px; }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<template id="tpl">
+  <div class="sc k-post k-recipe" style="--accent: {{accent}}">
+    <span class="sc-glow" aria-hidden="true"></span>
+    <header class="sc-top">
+      <span class="sc-word">house<b>BAR</b>ty</span>
+      <span class="sc-meta k-count">{{meta}}</span>
+    </header>
+    <div class="sc-hero">
+      <div class="sc-hero-copy">
+        <span class="sc-sticker">{{sticker}}</span>
+        <h1 class="sc-name" data-fit="270">{{title}}</h1>
+        <p class="sc-line">{{line}}</p>
+      </div>
+      <hb-glass drink="{{glass}}" size="330"></hb-glass>
+    </div>
+    <div class="sc-panel">
+      <div>
+        <h2>{{leftHeading}} {{#leftSmall}}<small>{{leftSmall}}</small>{{/leftSmall}} {{#leftWhere}}<hb-where tag="{{leftWhere}}"></hb-where>{{/leftWhere}}</h2>
+        <ul class="sc-ings">{{#left}}<li><span>{{name}}</span><b>{{amt}}</b></li>{{/left}}</ul>
+      </div>
+      <div>
+        <h2>{{rightHeading}} {{#rightTime}}<span class="k-time">{{rightTime}}</span>{{/rightTime}}</h2>
+        <ol class="sc-steps">{{#steps}}<li><span class="sc-num">{{__i}}</span><span>{{.}}</span></li>{{/steps}}</ol>
+      </div>
+    </div>
+    <footer class="sc-foot"><span class="sc-url">housebarty.com</span><span>Watch the pour →</span></footer>
+  </div>
+</template>
+<script type="application/json" id="sample">
+{
+  "accent": "#6B1E7A",
+  "meta": "2/5",
+  "sticker": "जामुन",
+  "title": "Minty Jamun Limonata",
+  "line": "Purple, tangy and a little salty.",
+  "glass": "minty-jamun-limonata",
+  "leftHeading": "You need",
+  "leftSmall": "1 drink",
+  "left": [
+    { "name": "Gin", "amt": "45 ml" },
+    { "name": "Jamun syrup", "amt": "30 ml" },
+    { "name": "Lime juice", "amt": "20 ml" },
+    { "name": "Pudina leaves", "amt": "8 leaves" },
+    { "name": "Kala namak", "amt": "a pinch" },
+    { "name": "Roasted jeera powder", "amt": "a pinch" },
+    { "name": "Soda", "amt": "90 ml" },
+    { "name": "Ice", "amt": "lots" }
+  ],
+  "rightHeading": "Make it",
+  "steps": [
+    "Wet the rim with lime and dip it in kala namak.",
+    "Press the mint and lime juice gently in the glass.",
+    "Fill the glass to the top with ice.",
+    "Pour in the gin.",
+    "Add the jamun syrup with a pinch of roasted jeera.",
+    "Top with chilled soda and give it one slow stir."
+  ]
+}
+</script>
+<script type="module" src="/brand/_build/kit.jsx"></script>
+</body>
+</html>
