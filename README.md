@@ -30,16 +30,24 @@ Netlify builds `main` and serves it at https://housebarty.com (also https://hous
 
 ## Sharing and link previews
 
-Shared drink links go to `d/<drink-id>/`, a tiny page written by `npm run build` (see `scripts/share-pages.mjs`). It carries the drink's preview image for WhatsApp and forwards to the drink in the app. The site address comes from `VITE_SITE_URL` in `.env` (https://housebarty.com/).
+Every drink has its own page at `d/<drink-id>/`, written by `npm run build` (see `scripts/prerender.mjs`). It's the full app, which opens that drink straight away, plus the recipe as plain HTML, Recipe structured data and the drink's preview image for WhatsApp. Shared links and search results both point there. The site address comes from `VITE_SITE_URL`, set in `netlify.toml` (https://housebarty.com/); a local build uses the same default.
+
+## Search engines
+
+The build also writes `sitemap.xml`, `llms.txt` (a plain-text map for AI assistants) and a noindex `404.html`; `robots.txt` is in `public/`. After a deploy, `npm run indexnow` tells Bing, Yandex and the other IndexNow engines what changed. Google reads the sitemap submitted in Search Console.
+
+## Security
+
+`netlify.toml` sets the security headers, including a Content-Security-Policy that allows only this site's own scripts. If you add analytics or any outside script, add its domain there or it will be blocked. Never commit `.env`: anything in a `VITE_` variable ends up in the public JavaScript, so keep real secrets out of the front end entirely.
 
 The preview images in `public/og/` are drawn by `npm run og` (needs Playwright with Chromium). Run it again after adding a drink or changing how one looks.
 
 ## Higgsfield videos
 
-`npm run prompts` writes `HIGGSFIELD_PROMPTS.md` and `higgsfield-prompts.json`, with one video prompt per step (84 in all). Every step in the app also has a **Copy video prompt** button.
+`npm run prompts` writes `HIGGSFIELD_PROMPTS.md` and `higgsfield-prompts.json`, with one video prompt per step.
 
 Generate the clips in Higgsfield, save them to `public/videos/<drink-id>/<step>.mp4`, and list them in `src/data/videos.js`. A step that has a clip plays the video, and a step without one falls back to the drawn animation.
 
 ## Deploy
 
-Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml`. In the repository, go to **Settings → Pages** and make sure **Source** is set to **GitHub Actions**.
+Netlify deploys every push to `main` (see Hosting). `.github/workflows/deploy.yml` also still publishes a copy to GitHub Pages; its pages carry canonical tags pointing at housebarty.com, but it's a duplicate, so switch it off in **Settings → Pages** and delete the workflow when convenient.

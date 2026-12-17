@@ -9,6 +9,11 @@ import App from './App.jsx'
 
 // ?card=<drink-id|home>&format=og draws one share card on its own (used by scripts/og.mjs)
 const params = new URLSearchParams(location.search)
+
+// /d/<drink-id>/ is the drink's own page (built by scripts/prerender.mjs for search engines and
+// link previews). Inside the app it is the same as #<drink-id>, so switch to that before rendering.
+const drinkPath = location.pathname.match(/^\/d\/([a-z0-9-]+)\/?$/)
+if (drinkPath) history.replaceState(null, '', `/${location.search}#${drinkPath[1]}`)
 const CardOnly = lazy(() => import('./components/CardOnly.jsx'))
 
 createRoot(document.getElementById('root')).render(

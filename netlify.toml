@@ -1,14 +1,57 @@
 # Netlify builds the site from this repo and serves it at housebarty.com.
-# The build also writes the d/<drink-id>/ share pages, so keep `npm run build`.
+# The build also writes the d/<drink-id>/ pages, sitemap.xml and llms.txt
+# (scripts/prerender.mjs), so keep `npm run build`.
 [build]
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
+  # The public address used in share links, link previews, canonical tags and the sitemap.
+  # Not a secret. Local builds fall back to https://housebarty.com/ (vite.config.js).
+  VITE_SITE_URL = "https://housebarty.com/"
+
+# One address for search engines: send the netlify.app copy to housebarty.com
+# (deploy previews use other hostnames, so they keep working)
+[[redirects]]
+  from = "https://housebarty.netlify.app/*"
+  to = "https://housebarty.com/:splat"
+  status = 301
+  force = true
+
+# Security headers for every page.
+# The CSP allows only this site's own scripts. Styles need 'unsafe-inline' for React style
+# attributes and the share-card renderer; data:/blob: cover the share images, the confetti
+# worker and inlined fonts. If you add analytics or any outside script, add its domain here.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
 # Link-preview images rarely change; let WhatsApp and browsers cache them for a day
 [[headers]]
   for = "/og/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Hashed build files never change, so browsers can keep them for a year
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"

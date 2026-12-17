@@ -1,0 +1,6 @@
+# houseBARty: every page is public. Search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+Disallow: /*?card=
+
+Sitemap: https://housebarty.com/sitemap.xml

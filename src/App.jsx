@@ -304,7 +304,17 @@ function Shelf({ title, sub, drinks, onOpen }) {
 function DrinkCard({ drink, tilt, onOpen }) {
   const orderAhead = drink.ingredients.some(([id]) => INGREDIENTS[id].where === 'online')
   return (
-    <button className="card" style={{ '--drink': drink.color, '--drink2': drink.color2, '--tilt': `${tilt}deg` }} onClick={() => onOpen(drink.id)}>
+    // A real link (so search engines can follow it to /d/<id>/), opened in place on a plain click
+    <a
+      className="card"
+      href={`/d/${drink.id}/`}
+      style={{ '--drink': drink.color, '--drink2': drink.color2, '--tilt': `${tilt}deg` }}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+        e.preventDefault()
+        onOpen(drink.id)
+      }}
+    >
       <span className="card-art">
         <PourStage drink={drink} mode="static" />
         <span className={`sticker ${latin(drink.sticker) ? `latin ${drink.sticker}` : ''}`}>{drink.sticker}</span>
@@ -326,7 +336,7 @@ function DrinkCard({ drink, tilt, onOpen }) {
           {orderAhead && <span className="warn">Order ahead</span>}
         </span>
       </span>
-    </button>
+    </a>
   )
 }
 
