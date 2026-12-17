@@ -3,8 +3,8 @@ import { motion } from 'motion/react'
 import ShareCard, { FORMATS } from './ShareCard.jsx'
 import { cardBlob, canShareFiles, canCopyImage, shareImage, download, copyImage, copyText, sendWhatsApp, isPhone } from '../lib/share.js'
 
-export default function ShareSheet({ kind, drink, plan, title, text, url, fileName, onClose }) {
-  const [format, setFormat] = useState('post')
+export default function ShareSheet({ kind, drink, plan, party, startFormat, note, title, text, url, fileName, onClose }) {
+  const [format, setFormat] = useState(startFormat || 'post')
   const [scale, setScale] = useState(0.3)
   const [blob, setBlob] = useState(null)
   const [toast, setToast] = useState('')
@@ -101,7 +101,7 @@ export default function ShareSheet({ kind, drink, plan, title, text, url, fileNa
           <div className="ss-fit" ref={box}>
             <div className="ss-scaled" style={{ width: w * scale, height: h * scale }}>
               <div style={{ transform: `scale(${scale})`, transformOrigin: '0 0', width: w, height: h }}>
-                <ShareCard ref={card} kind={kind} drink={drink} plan={plan} format={format} />
+                <ShareCard ref={card} kind={kind} drink={drink} plan={plan} party={party} format={format} />
               </div>
             </div>
           </div>
@@ -124,6 +124,7 @@ export default function ShareSheet({ kind, drink, plan, title, text, url, fileNa
               onClick={() => {
                 const how = sendWhatsApp({ blob, name, text })
                 if (how === 'copied-too') flash('Message copied too. If only the picture arrives, paste it as the caption.')
+                if (how === 'opened-copied') flash('Message copied too. If WhatsApp doesn’t open, paste it in any chat.')
               }}
             >
               <WaIcon /> Send on WhatsApp
@@ -135,6 +136,7 @@ export default function ShareSheet({ kind, drink, plan, title, text, url, fileNa
                 <small>WhatsApp, Instagram and more</small>
               </button>
             )}
+            <button className="ss-btn" onClick={async () => flash((await copyText(text)) ? 'Message copied. Paste it in any chat.' : 'Could not copy the message.')}>Copy message</button>
             <button className="ss-btn" onClick={onCopyLink}>Copy link</button>
             {!files && canCopyImage() && (
               <button className="ss-btn" onClick={onCopyImage} disabled={!blob}>{blob ? 'Copy image' : 'Making the image…'}</button>
@@ -145,7 +147,7 @@ export default function ShareSheet({ kind, drink, plan, title, text, url, fileNa
           </div>
 
           <p className="ss-note">
-            {files
+            {note ? note : files
               ? <>WhatsApp gets the card with the recipe and link as its caption. For Instagram, pick <b>Insta story</b>, tap <b>Share the image</b> and choose Instagram.</>
               : <>The WhatsApp message carries the recipe and a link that shows this card as its preview. For Instagram, pick <b>Insta story</b>, download it and post it from your phone.</>}
           </p>

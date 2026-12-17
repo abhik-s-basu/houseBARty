@@ -16,12 +16,18 @@ const drinkPath = location.pathname.match(/^\/d\/([a-z0-9-]+)\/?$/)
 if (drinkPath) history.replaceState(null, '', `/${location.search}#${drinkPath[1]}`)
 const CardOnly = lazy(() => import('./components/CardOnly.jsx'))
 
+// /p/<party-id> is a party room: the invite for guests, the dashboard for its host
+const partyPath = location.pathname.match(/^\/p\/([a-z0-9-]+)\/?$/)
+const PartyRoom = lazy(() => import('./components/PartyRoom.jsx'))
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
       {params.has('card')
         ? <Suspense fallback={null}><CardOnly id={params.get('card')} format={params.get('format') || 'og'} /></Suspense>
-        : <App />}
+        : partyPath
+          ? <Suspense fallback={null}><PartyRoom id={partyPath[1]} /></Suspense>
+          : <App />}
     </MotionConfig>
   </StrictMode>,
 )

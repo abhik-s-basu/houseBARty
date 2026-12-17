@@ -1,6 +1,6 @@
 import { DRINKS, CREW } from '../data/drinks.js'
 import { INGREDIENTS, SPIRITS } from '../data/ingredients.js'
-import { scaled } from './amounts.js'
+import { scaled, iceGrams, iceToBuy } from './amounts.js'
 
 export const LEVELS = ['Easy', 'Medium', 'Hard']
 export const ROUNDS = 2
@@ -97,9 +97,12 @@ export function shoppingFor(drinks, serves, { skip = [], rounds = ROUNDS } = {})
   const total = serves * rounds
   const each = Math.ceil(total / drinks.length)
   const sums = {}
+  let ice = 0
   for (const d of drinks) {
     for (const [id, amount, unit] of d.ingredients) {
-      if (id === 'ice' || skip.includes(id)) continue
+      // Ice is counted from each recipe (a hot toddy needs none, a slush needs a cupful)
+      if (id === 'ice') { ice += iceGrams([id, amount, unit]) * each; continue }
+      if (skip.includes(id)) continue
       const key = `${id}|${unit}`
       sums[key] = sums[key] || { id, unit, amount: 0 }
       sums[key].amount += amount * each
@@ -113,20 +116,27 @@ export function shoppingFor(drinks, serves, { skip = [], rounds = ROUNDS } = {})
       const bottles = Math.ceil(amount / BOTTLE)
       amt = { main: `${bottles} bottle${bottles > 1 ? 's' : ''}`, hint: `${amount} ml` }
     }
-    groups[ing.where].push({ id, name: ing.name, ...amt })
+    // The same thing measured two ways (4 laung in one drink, a pinch in another) stays on one line
+    const same = groups[ing.where].find((x) => x.id === id)
+    if (same) { same.main += ` + ${amt.main}`; same.hint = null } else groups[ing.where].push({ id, name: ing.name, ...amt })
   }
-  if (!skip.includes('ice')) {
-    const kg = Math.max(1, Math.ceil(total * 0.3 * 2) / 2)
-    groups.qc.push({ id: 'ice', name: 'Ice', main: `${kg} kg`, hint: `about ${Math.ceil(kg)} bag${kg > 1 ? 's' : ''}` })
-  }
+  if (ice > 0 && !skip.includes('ice')) groups.qc.push({ id: 'ice', name: 'Ice', ...iceToBuy(ice) })
   return { groups, total, each }
 }
 
 const PLAN_SIZE = { duo: 3, squad: 4, gang: 4, party: 5 }
+const ROOM_MENU = 4
 
-export const roundsOf = (a) => ([1, 2, 3].includes(a?.r) ? a.r : ROUNDS)
+export const MAX_ROUNDS = 5
+export const roundsOf = (a) => (Number.isInteger(a?.r) && a.r >= 1 && a.r <= MAX_ROUNDS ? a.r : ROUNDS)
 
 export const crewById = (id) => CREW.find((c) => c.id === id) || CREW[1]
+
+// "Gin", "Rum + Whisky": the base spirits of a drink, for its tile
+export const spiritLabel = (drink) =>
+  drink.category === 'zero'
+    ? 'Zero-proof'
+    : spiritsOf(drink).map((k) => SPIRITS.find((s) => s.key === k)?.label).filter(Boolean).join(' + ')
 
 export function tipsFor(drinks) {
   const fams = [...new Set(drinks.flatMap(spiritsOf))]
@@ -154,8 +164,12 @@ export function decodePlan(code) {
 }
 
 // Everything the result screen and share card need, from the saved answers
+// answers.n (a party room's live headcount) takes the place of the fixed crew sizes
 export function buildPlan(answers) {
-  const crew = crewById(answers.c)
+  const n = Number.isInteger(answers.n) && answers.n > 0 ? answers.n : 0
+  const crew = n ? { id: 'room', label: String(n), serves: n } : crewById(answers.c)
+  // A party room's menu is always four cocktails, so it doesn't change size as people RSVP
+  const size = n ? ROOM_MENU : PLAN_SIZE[crew.id] || 4
   if (answers.m === 'have') {
     const owned = [...(answers.s || []), ...(answers.x || [])]
     const inv = fromInventory(owned)
@@ -167,6 +181,6 @@ export function buildPlan(answers) {
   }
   const drinks = answers.d?.length
     ? answers.d.map((id) => DRINKS.find((x) => x.id === id)).filter(Boolean)
-    : recommend({ vibes: answers.v, spirits: answers.sp, effort: answers.e, style: answers.st, count: PLAN_SIZE[crew.id] || 4 })
+    : recommend({ vibes: answers.v, spirits: answers.sp, effort: answers.e, style: answers.st, count: size })
   return { ...answers, r: roundsOf(answers), crew, drinks, shop: shoppingFor(drinks, crew.serves, { rounds: roundsOf(answers) }), tips: tipsFor(drinks) }
 }

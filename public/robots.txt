@@ -1,6 +1,9 @@
-# houseBARty: every page is public. Search engines and AI assistants are welcome.
+# houseBARty: the drinks and recipes are public. Search engines and AI assistants are welcome.
 User-agent: *
 Allow: /
 Disallow: /*?card=
+# Party invites and their data are for the people who hold the link
+Disallow: /p/
+Disallow: /api/
 
 Sitemap: https://housebarty.com/sitemap.xml

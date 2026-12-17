@@ -141,7 +141,9 @@ const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.p
 // Call straight from a click. On a phone with the card image ready, this opens the share
 // sheet with the image and the message as its caption (pick WhatsApp). Otherwise it opens
 // WhatsApp with the message, whose link shows the card as its preview.
-// Returns 'shared' | 'copied-too' | 'text' so the caller can show a note.
+// On a computer it opens WhatsApp with the message and also copies the message, because WhatsApp
+// may not be set up there.
+// Returns 'shared' | 'copied-too' | 'opened-copied' | 'text' so the caller can show a note.
 export function sendWhatsApp({ blob, name, text }) {
   if (blob && isPhone() && canShareFiles()) {
     // iPhone WhatsApp keeps only the image from the share sheet, so put the message on the clipboard too
@@ -152,7 +154,11 @@ export function sendWhatsApp({ blob, name, text }) {
       .catch((e) => { if (e?.name !== 'AbortError') location.href = waLink(text) })
     return ios ? 'copied-too' : 'shared'
   }
-  if (isPhone()) location.href = waLink(text)
-  else window.open(waLink(text), '_blank', 'noopener')
-  return 'text'
+  if (isPhone()) {
+    location.href = waLink(text)
+    return 'text'
+  }
+  navigator.clipboard?.writeText(text).catch(() => {})
+  window.open(waLink(text), '_blank', 'noopener')
+  return 'opened-copied'
 }
