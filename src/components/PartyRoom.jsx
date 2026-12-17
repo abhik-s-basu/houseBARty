@@ -409,7 +409,9 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
   const bringing = others.filter((g) => g.status !== 'out' && g.bring?.some((x) => x !== 'unsure'))
 
   const flash = (msg) => { setToast(msg); setTimeout(() => setToast(''), 2400) }
-  const copy = async (text, done) => flash((await copyText(text)) ? done : 'Could not copy. Long-press the link to copy it.')
+  const copy = async (text, done) => flash((await copyText(text)) ? done : 'Could not copy here. Use Send on WhatsApp instead.')
+  // On a computer the message is copied as well, in case WhatsApp isn't set up there
+  const whatsapp = (text) => { if (sendWhatsApp({ text }) === 'opened-copied') flash('Message copied too. If WhatsApp doesn’t open, paste it in any chat.') }
 
   async function run(fn, done) {
     setBusy(true)
@@ -442,8 +444,9 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
         {fresh && facts(p).length > 0 && <p className="pr-share-facts">{facts(p).join(' · ')}</p>}
         {room && <p className="pr-share-room">Room · {room.latin} · <i>{room.hindi}</i></p>}
         <div className="pr-btns">
-          <button className="ss-btn wa" onClick={() => sendWhatsApp({ text: inviteText(p) })}><WaIcon /> Send on WhatsApp</button>
+          <button className="ss-btn wa" onClick={() => whatsapp(inviteText(p))}><WaIcon /> Send on WhatsApp</button>
           <button className="ss-btn img" onClick={() => onShare({ kind: 'invite', format: 'post' })}>Share the invite card<small>WhatsApp, Insta story and more</small></button>
+          <button className="ss-btn" onClick={() => copy(inviteText(p), 'Invite message copied. Paste it in any chat.')}>Copy invite message</button>
           <button className="ss-btn" onClick={() => copy(partyUrl(p.id), 'Invite link copied')}>Copy invite link</button>
         </div>
       </section>
@@ -452,7 +455,7 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
         <h3>Save your host link</h3>
         <p>No login needed, so this link is your only way back to manage the party. Don’t send it to guests.</p>
         <div className="pr-btns">
-          <button className="ss-btn" onClick={() => sendWhatsApp({ text: hostLinkText(p, hostKey) })}>Send it to my WhatsApp</button>
+          <button className="ss-btn" onClick={() => whatsapp(hostLinkText(p, hostKey))}>Send it to my WhatsApp</button>
           <button className="ss-btn" onClick={() => copy(hostUrl(p.id, hostKey), 'Host link copied. Keep it safe.')}>Copy host link</button>
         </div>
       </section>
@@ -508,7 +511,7 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
           </div>
         )}
         <p className="pr-row">
-          <button className="ss-btn" onClick={() => sendWhatsApp({ text: reminderText(p) })}>Send a reminder<small>Opens WhatsApp. Pick the group.</small></button>
+          <button className="ss-btn" onClick={() => whatsapp(reminderText(p))}>Send a reminder<small>Opens WhatsApp. Pick the group.</small></button>
         </p>
       </section>
 

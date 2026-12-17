@@ -124,6 +124,7 @@ export default function ShareSheet({ kind, drink, plan, party, startFormat, note
               onClick={() => {
                 const how = sendWhatsApp({ blob, name, text })
                 if (how === 'copied-too') flash('Message copied too. If only the picture arrives, paste it as the caption.')
+                if (how === 'opened-copied') flash('Message copied too. If WhatsApp doesn’t open, paste it in any chat.')
               }}
             >
               <WaIcon /> Send on WhatsApp
@@ -135,6 +136,7 @@ export default function ShareSheet({ kind, drink, plan, party, startFormat, note
                 <small>WhatsApp, Instagram and more</small>
               </button>
             )}
+            <button className="ss-btn" onClick={async () => flash((await copyText(text)) ? 'Message copied. Paste it in any chat.' : 'Could not copy the message.')}>Copy message</button>
             <button className="ss-btn" onClick={onCopyLink}>Copy link</button>
             {!files && canCopyImage() && (
               <button className="ss-btn" onClick={onCopyImage} disabled={!blob}>{blob ? 'Copy image' : 'Making the image…'}</button>
