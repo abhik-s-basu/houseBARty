@@ -115,6 +115,8 @@ function details(b, base, { fresh, now }) {
     if (m === null) throw new Halt(400, 'map')
     out.map = m
   }
+  // The spirits guests may pick from; empty means all of them
+  if ('offer' in b) out.offer = pick(b.offer, GUEST_SPIRITS.map((x) => x[0]), GUEST_SPIRITS.length)
   if ('ask' in b) out.ask = { drinks: !!b.ask?.drinks, arrive: !!b.ask?.arrive, plus: !!b.ask?.plus }
   if ('open' in b) out.open = !!b.open
   if ('list' in b) out.list = cleanList(b.list)
@@ -160,7 +162,9 @@ function cleanGuest(b, party, { host = false, fixedName = '' } = {}) {
   if (coming && (party.ask.drinks || host)) {
     g.nd = !!b.nd
     g.any = !g.nd && !!b.any
-    g.sp = g.nd ? [] : pick(b.sp, GUEST_SPIRITS.map((x) => x[0]), 7)
+    // Guests choose only from what the host offers; the host can say anything
+    const allowed = host || !party.offer?.length ? GUEST_SPIRITS.map((x) => x[0]) : party.offer
+    g.sp = g.nd ? [] : pick(b.sp, allowed, GUEST_SPIRITS.length)
     g.v = g.nd ? [] : pick(b.v, FLAVOURS, 6)
   }
   if (coming && party.booze === 'byob' && !host) g.bring = pick(b.bring, BRING.map((x) => x[0]), 9)
@@ -214,7 +218,7 @@ function view(p, { me = null, host = false } = {}) {
   const others = p.guests.filter((g) => !g.host && g.status === 'in')
   const out = {
     id: p.id, name: p.name, occasion: p.occasion, title: p.title, date: p.date, time: p.time, where: p.where,
-    hasMap: !!p.map, theme: p.theme || 'house', booze: p.booze, plan: p.plan, ask: p.ask, open: p.open, closed: p.closed, showNames: p.showNames, menuOut: !!p.menuOut,
+    hasMap: !!p.map, theme: p.theme || 'house', offer: p.offer || [], booze: p.booze, plan: p.plan, ask: p.ask, open: p.open, closed: p.closed, showNames: p.showNames, menuOut: !!p.menuOut,
     agg: totals(p),
   }
   if (!p.open) {

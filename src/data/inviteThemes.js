@@ -36,6 +36,21 @@ export const INVITE_THEMES = {
     picks: ['aam-panna-mojito', 'mimosa-margarita', 'goa-mule'],
     confetti: ['#FF7A3D', '#FFB627', '#FF3D8B', '#7A2E8E'],
   },
+  cocktail: {
+    label: 'Cocktail hour', note: 'Black and gold, a bit fancy', group: 'any', sticker: 'Cheers!',
+    picks: ['filter-kaapi-espresso-martini', 'negroni', 'chai-old-fashioned'],
+    confetti: ['#E8C46A', '#FFF6DA', '#B08A3E', '#FFFFFF'], stars: true,
+  },
+  filmy: {
+    label: 'Filmy night', note: 'Retro poster, marquee lights', group: 'any', sticker: 'Filmy night!',
+    picks: ['kala-khatta-slush', 'jaadu-gnt', 'gulab-gin-sour'],
+    confetti: ['#FFE14D', '#FF3D8B', '#FFFFFF', '#C7192F'],
+  },
+  tropical: {
+    label: 'Tropical', note: 'Palm leaves, pineapple vibes', group: 'any', sticker: 'Tropical night!',
+    picks: ['pina-colada', 'pineapple-ginger-rum-punch', 'aam-panna-mojito'],
+    confetti: ['#FF7AA8', '#FFD23F', '#3DDC97', '#FFFFFF'],
+  },
 }
 
 export const themeOf = (p) => (THEMES.includes(p?.theme) ? p.theme : 'house')

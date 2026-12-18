@@ -8,8 +8,8 @@ import { stripPlan } from '../lib/share.js'
 import { createParty, rememberHost, errorText } from '../lib/party.js'
 import ThemePicker from './ThemePicker.jsx'
 import { suggestTheme } from '../data/inviteThemes.js'
-import { cleanText, cleanMap, hasLetter, partyTitle, parseDmy, typeDmy, LIMITS } from '../lib/partyRules.js'
-import { Field, Label, Switch, Chip, NamesBox } from './PartyBits.jsx'
+import { cleanText, cleanMap, hasLetter, partyTitle, LIMITS, DEFAULT_OFFER } from '../lib/partyRules.js'
+import { Field, Label, Switch, Chip, NamesBox, DatePick, SpiritOffer } from './PartyBits.jsx'
 
 const MIXER_GROUPS = [
   ['Fizz', ['soda', 'tonic', 'grapefruitTonic', 'cola', 'lemonSoda', 'gingerAle', 'gingerBeer']],
@@ -72,7 +72,7 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
   const [intent, setIntent] = useState(initial ? 'drinks' : null)
   const [bz, setBz] = useState(initial?.m || null)
   const [fromPlan, setFromPlan] = useState(false)
-  const [inv, setInvState] = useState({ name: '', occasion: '', title: '', own: false, theme: null, date: '', time: '', other: false, where: 'My home', map: '', ask: { drinks: true, arrive: true, plus: true }, open: true, list: [], showNames: true })
+  const [inv, setInvState] = useState({ name: '', occasion: '', title: '', own: false, theme: null, date: '', time: '', other: false, where: 'My home', map: '', ask: { drinks: true, arrive: true, plus: true }, offer: DEFAULT_OFFER, open: true, list: [], showNames: true })
   const [touched, setTouched] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -123,18 +123,17 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
 
   const name = cleanText(inv.name, LIMITS.name)
   const nameOk = hasLetter(name)
-  // The date is typed as dd/mm/yyyy; dateYmd is null until it is a full, real date
-  const dateYmd = parseDmy(inv.date)
+  // The date is picked from the strip or the calendar, as yyyy-mm-dd ('' for no date yet)
+  const dateYmd = inv.date
   const datePast = !!dateYmd && dateYmd < localToday()
-  const dateBad = dateYmd === null && inv.date.length === 10
   const mapBad = cleanMap(inv.map) === null
   // The invite design: a guess from the date and occasion until the host picks one
   const theme = inv.theme || suggestTheme({ date: dateYmd || '', occasion: inv.occasion })
   const title = partyTitle({ name: name || 'Your name', occasion: cleanText(inv.occasion, LIMITS.occasion), title: inv.own ? cleanText(inv.title, LIMITS.title) : '' })
   const canNext =
     screen === 'who' ? nameOk
-    : screen === 'when' ? dateYmd !== null && !datePast && !mapBad
-    : screen === 'ask' ? inv.open || inv.list.length > 0
+    : screen === 'when' ? !datePast && !mapBad
+    : screen === 'ask' ? (inv.open || inv.list.length > 0) && (!inv.ask.drinks || inv.offer.length > 0)
     : screen === 'spirits' ? bz === 'byob' || a.s.length > 0
     : true
   const isLast = intent === 'invite' && screen !== 'booze' && i === steps.length - 1 && (fromPlan || !!bz)
@@ -145,7 +144,7 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
     try {
       const { id, hostKey } = await createParty({
         name, occasion: inv.occasion, title: inv.own ? inv.title : '', theme, date: dateYmd || '', time: inv.time, where: inv.where, map: inv.map,
-        ask: inv.ask, open: inv.open, list: inv.open ? [] : inv.list, showNames: inv.showNames,
+        ask: inv.ask, offer: inv.offer, open: inv.open, list: inv.open ? [] : inv.list, showNames: inv.showNames,
         booze: bz,
         plan: a.m === 'buy' ? { m: 'buy', v: a.v, sp: a.sp, e: a.e, st: a.st, r: a.r, gp: !!a.gp } : { m: 'have', s: a.s, x: a.x, r: a.r },
       })
@@ -215,11 +214,7 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
             {screen === 'when' && (
               <Q title="When and where?" sub="Skip anything you haven’t decided. You can change it later.">
                 <div className="pr-form">
-                  <Field
-                    label="Date" optional inputMode="numeric" value={inv.date} placeholder="dd/mm/yyyy" max={10}
-                    onChange={(v) => setInv({ date: typeDmy(v) })}
-                    error={datePast ? 'That date’s gone. Pick today or later.' : dateBad ? 'That’s not a real date. Type it as dd/mm/yyyy.' : ''}
-                  />
+                  <DatePick value={inv.date} onChange={(date) => setInv({ date })} error={datePast ? 'That date’s gone. Pick today or later.' : ''} />
                   <div className="pr-block">
                     <Label optional>Time</Label>
                     <div className="pl-chipset">
@@ -255,6 +250,7 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
               <Q title="What should guests tell you?" sub="We always ask their name. Everything else is your call, and guests can skip it too.">
                 <div className="pr-switches">
                   <Switch label="What they’re drinking" note="So the menu fits the crowd." on={inv.ask.drinks} onChange={(v) => setInv({ ask: { ...inv.ask, drinks: v } })} />
+                  {inv.ask.drinks && <SpiritOffer value={inv.offer} onChange={(offer) => setInv({ offer })} />}
                   <Switch label="When they’re coming" note="So you know when to start the first round." on={inv.ask.arrive} onChange={(v) => setInv({ ask: { ...inv.ask, arrive: v } })} />
                   <Switch label="If they’re bringing anyone" note="Up to 3 plus-ones each." on={inv.ask.plus} onChange={(v) => setInv({ ask: { ...inv.ask, plus: v } })} />
                 </div>

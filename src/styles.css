@@ -927,11 +927,32 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
 .sc-inv-glasses { display: flex; justify-content: center; }
 .sc-inv-glasses .sc-art + .sc-art { margin-left: -36px; }
 .sc-inv-glasses .sc-art:nth-child(2) { transform: translateY(26px); }
-.sc-room { font-family: var(--desi); }
+.sc-foot-end { margin-left: auto; }
 .sc-story .sc-inv-head { align-items: center; text-align: center; }
 .sc-story .sc-inv-head .sc-sticker { align-self: center; }
 .sc-story .sc-facts { justify-content: center; }
 .sc-story .sc-facts li { font-size: 38px; }
+
+/* ---------- the date strip (DatePick in src/components/PartyBits.jsx) ---------- */
+.dp-strip {
+  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  margin: 0 calc(-1 * clamp(16px, 4vw, 40px)); padding: 4px clamp(16px, 4vw, 40px) 10px;
+}
+.dp-strip::-webkit-scrollbar { display: none; }
+.dp-day {
+  flex: 0 0 62px; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 8px 4px 7px; scroll-snap-align: start;
+  color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; line-height: 1.1;
+  transition: transform .12s, background .12s;
+}
+.dp-day small { font-size: .72rem; font-weight: 700; opacity: .7; }
+.dp-day b { font-size: 1.45rem; letter-spacing: -0.03em; }
+.dp-day.wk { background: #FFE3EF; }
+.dp-day.on { background: var(--mango); box-shadow: 3px 3px 0 var(--rani); transform: translate(-1px, -2px); }
+.dp-day.on small { opacity: 1; }
+.dp-more { margin-top: 4px; }
+.dp-input { margin-top: 10px; }
+.pr-offer { margin-top: 4px; padding: 14px 16px; border-radius: 18px; border: 2.5px dashed color-mix(in srgb, var(--paper) 40%, transparent); }
+.pr-offer .pr-helper { margin: 0 0 10px; }
 
 /* ---------- invite design picker (src/components/ThemePicker.jsx) ---------- */
 .tp { display: grid; gap: 22px; }
@@ -1033,6 +1054,19 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
   --t-chip: #FFF4E6; --t-chip1: #FFD36B; --t-shadow: #2B1150; --t-shadow1: #2B1150; --t-glass: radial-gradient(circle at 35% 30%, #FFF2CF, #FFB86B 65%);
 }
 
+.th-cocktail {
+  --t-bg: radial-gradient(circle at 50% 0%, #2A2420 0, transparent 60%), #0F0D0C; --t-fg: #FFF6E2; --t-hi: #E8C46A;
+  --t-chip: #FFF6E2; --t-chip1: #E8C46A; --t-shadow: #E8C46A; --t-shadow1: #8C6B2A; --t-glass: radial-gradient(circle at 35% 30%, #FFF4D2, #E8C46A 65%);
+}
+.th-filmy {
+  --t-bg: radial-gradient(circle, rgba(255, 255, 255, .12) 1.6px, transparent 2px) 0 0 / 14px 14px, linear-gradient(170deg, #B3122B 0%, #E2361F 60%, #F5761A 100%);
+  --t-fg: #FFF6DA; --t-hi: #FFE14D; --t-chip: #FFF6DA; --t-chip1: #FFE14D; --t-shadow: #3A0F52; --t-shadow1: #3A0F52; --t-glass: radial-gradient(circle at 35% 30%, #FFFBE6, #FFD36B 65%);
+}
+.th-tropical {
+  --t-bg: radial-gradient(circle at 80% 15%, #13968A 0, transparent 55%), linear-gradient(180deg, #08534F, #0C6E62); --t-fg: #FFF8EC; --t-hi: #FFD23F;
+  --t-chip: #FFF8EC; --t-chip1: #FF8FB5; --t-shadow: #FF7AA8; --t-shadow1: #FFD23F; --t-glass: radial-gradient(circle at 35% 30%, #FFF9DD, #FFD23F 65%);
+}
+
 /* The share card in a design */
 .sc[class*=' th-'] { background: var(--t-bg); color: var(--t-fg); container-type: inline-size; }
 .sc[class*=' th-']:not(.th-house) .sc-glow { display: none; }
@@ -1113,6 +1147,28 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
 .dc-d1 { top: 15%; right: 10%; width: 6cqw; }
 .dc-d2 { top: 20%; right: 20%; width: 4cqw; }
 .dc-d3 { top: 10%; right: 25%; width: 3.4cqw; }
+.dc-frame { position: absolute; inset: 2.2cqw; border: .35cqw solid #E8C46A; border-radius: 1.4cqw; box-shadow: inset 0 0 0 .7cqw #0F0D0C, inset 0 0 0 .9cqw rgba(232, 196, 106, .6); }
+.dc-fan { width: 24cqw; fill: none; stroke: #E8C46A; stroke-width: 1.1; opacity: .85; }
+.dc-f1 { top: 2.2cqw; right: 2.2cqw; }
+.dc-f2 { bottom: 2.2cqw; left: 2.2cqw; transform: rotate(180deg); }
+.th-cocktail .dc-star { fill: #E8C46A; }
+.dc-rays {
+  position: absolute; inset: -20%;
+  background: repeating-conic-gradient(from 0deg at 50% 0%, rgba(255, 225, 77, .16) 0 6deg, transparent 6deg 14deg);
+}
+.dc-bulbs {
+  position: absolute; left: 0; right: 0; height: 4.4cqw;
+  background: radial-gradient(circle, #FFFBD0 0 22%, #FFD23F 30%, rgba(255, 210, 63, .45) 42%, transparent 62%) 1.1cqw 0 / 4.4cqw 4.4cqw repeat-x;
+}
+.dc-bulbs-top { top: .6cqw; }
+.dc-bulbs-bottom { bottom: .6cqw; }
+.dc-frond { width: 46cqw; fill: #2FBF71; stroke: #063B37; stroke-width: 1.4; }
+.dc-frond .dc-stem { fill: none; stroke: #063B37; stroke-width: 2.6; }
+.dc-frond ellipse:nth-child(odd) { fill: #24A862; }
+.dc-p1 { top: -10cqw; right: -12cqw; transform: rotate(90deg); }
+.dc-p2 { top: 10cqw; right: -14cqw; width: 34cqw; transform: rotate(120deg); opacity: .9; }
+.dc-p3 { bottom: -8cqw; left: -10cqw; transform: rotate(-90deg) scaleX(-1); width: 40cqw; }
+.sc-og .dc-p3, .sc-og .dc-f2 { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .pr-invite .dc-snow, .tk .dc-snow { animation: dc-drift 7s ease-in-out infinite alternate; }
   .pr-invite .dc-s2, .pr-invite .dc-s4, .tk .dc-s2 { animation-duration: 9s; animation-delay: -3s; }

@@ -70,7 +70,64 @@ const Bird = ({ className }) => (
   <svg className={`dc ${className}`} viewBox="0 0 30 12" aria-hidden="true"><path d="M1 3 Q8 1, 15 9 Q22 1, 29 3" /></svg>
 )
 
+// An art-deco fan from the top-right corner
+const Fan = ({ className }) => (
+  <svg className={`dc ${className}`} viewBox="0 0 100 100" aria-hidden="true">
+    {[30, 60, 92].map((r) => <path key={r} d={`M${100 - r} 0 A${r} ${r} 0 0 0 100 ${r}`} />)}
+    {Array.from({ length: 10 }, (_, i) => {
+      const a = (i * 10 * Math.PI) / 180
+      return <path key={i} d={`M100 0 L${(100 - 92 * Math.cos(a)).toFixed(1)} ${(92 * Math.sin(a)).toFixed(1)}`} />
+    })}
+  </svg>
+)
+
+// A palm frond: a curved stem with leaflets either side
+const Frond = ({ className }) => {
+  const at = (t) => [100 * t * t, 100 - 100 * (2 * t - t * t)]
+  const leaves = []
+  for (let i = 2; i <= 13; i++) {
+    const t = i / 14
+    const [x, y] = at(t)
+    const [x2, y2] = at(t + 0.01)
+    const ang = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI
+    const len = 26 - Math.abs(i - 7) * 2
+    for (const side of [-1, 1]) {
+      leaves.push(<ellipse key={`${i}${side}`} cx={x} cy={y} rx={len} ry="4.5" transform={`rotate(${ang + side * 55} ${x} ${y}) translate(${len * 0.9} 0)`} />)
+    }
+  }
+  return (
+    <svg className={`dc ${className}`} viewBox="-30 -30 160 160" aria-hidden="true">
+      {leaves}
+      <path className="dc-stem" d="M0 100 Q0 0 100 0" />
+    </svg>
+  )
+}
+
 export default function ThemeDeco({ theme, year }) {
+  if (theme === 'cocktail') {
+    return (
+      <span className="dc-wrap" aria-hidden="true">
+        <span className="dc-frame" />
+        <Fan className="dc-fan dc-f1" /><Fan className="dc-fan dc-f2" />
+        {[1, 2, 3].map((n) => <Star key={n} className={`dc-star dc-t${n}`} />)}
+      </span>
+    )
+  }
+  if (theme === 'filmy') {
+    return (
+      <span className="dc-wrap" aria-hidden="true">
+        <span className="dc-rays" />
+        <span className="dc-bulbs dc-bulbs-top" /><span className="dc-bulbs dc-bulbs-bottom" />
+      </span>
+    )
+  }
+  if (theme === 'tropical') {
+    return (
+      <span className="dc-wrap" aria-hidden="true">
+        <Frond className="dc-frond dc-p1" /><Frond className="dc-frond dc-p2" /><Frond className="dc-frond dc-p3" />
+      </span>
+    )
+  }
   if (theme === 'christmas') {
     return (
       <span className="dc-wrap" aria-hidden="true">

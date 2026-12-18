@@ -2,7 +2,7 @@
 // the text field, the "Optional" tag, the on/off switch, and the "what do you drink" chips.
 import { useId, useState } from 'react'
 import { FLAVOR_AXES } from '../data/drinks.js'
-import { GUEST_SPIRITS, LIMITS, cleanText, hasLetter } from '../lib/partyRules.js'
+import { GUEST_SPIRITS, LIMITS, cleanText, hasLetter, fmtDate } from '../lib/partyRules.js'
 
 export const flip = (list = [], v) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
 
@@ -59,9 +59,77 @@ export function Chip({ on, onClick, children, className = '' }) {
   )
 }
 
+// Dates as yyyy-mm-dd in the host's own time zone
+const ymdOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+export const todayYmd = () => ymdOf(new Date())
+const STRIP_DAYS = 21
+
+// The party date, tapped rather than typed: the next three weeks as a strip of day tiles
+// (weekends stand out), "Pick another date" for a calendar, and "No date yet".
+export function DatePick({ value, onChange, label = 'Date', optional = true, error }) {
+  const id = useId()
+  const days = Array.from({ length: STRIP_DAYS }, (_, i) => {
+    const d = new Date()
+    d.setHours(12, 0, 0, 0)
+    d.setDate(d.getDate() + i)
+    return d
+  })
+  const inStrip = days.some((d) => ymdOf(d) === value)
+  const [other, setOther] = useState(!!value && !inStrip)
+  return (
+    <div className="pr-block">
+      <Label optional={optional} id={id}>{label}</Label>
+      <div className="dp-strip" role="radiogroup" aria-labelledby={id}>
+        {days.map((d, i) => {
+          const ymd = ymdOf(d)
+          const on = value === ymd
+          const weekend = d.getDay() === 0 || d.getDay() === 5 || d.getDay() === 6
+          return (
+            <button
+              key={ymd} type="button" role="radio" aria-checked={on}
+              aria-label={i === 0 ? `Today, ${fmtDate(ymd)}` : i === 1 ? `Tomorrow, ${fmtDate(ymd)}` : fmtDate(ymd)}
+              className={`dp-day${on ? ' on' : ''}${weekend ? ' wk' : ''}`}
+              onClick={() => { setOther(false); onChange(on ? '' : ymd) }}
+            >
+              <small>{i === 0 ? 'Today' : i === 1 ? 'Tmrw' : d.toLocaleDateString('en-IN', { weekday: 'short' })}</small>
+              <b>{d.getDate()}</b>
+              <small>{d.toLocaleDateString('en-IN', { month: 'short' })}</small>
+            </button>
+          )
+        })}
+      </div>
+      <div className="pl-chipset dp-more">
+        <Chip on={other} onClick={() => setOther(!other)}>{other && value && !inStrip ? fmtDate(value) : 'Pick another date'}</Chip>
+        {optional && <Chip on={!value && !other} onClick={() => { setOther(false); onChange('') }}>No date yet</Chip>}
+      </div>
+      {other && (
+        <input
+          type="date" className="pr-input pr-time dp-input" aria-label="Party date" min={todayYmd()}
+          value={value} onChange={(e) => onChange(e.target.value)}
+        />
+      )}
+      {error && <p className="pr-error">{error}</p>}
+    </div>
+  )
+}
+
+// The host's pick of spirits guests can choose from on the RSVP
+export function SpiritOffer({ value, onChange }) {
+  return (
+    <div className="pr-block pr-offer">
+      <Label>Spirits guests can pick from</Label>
+      <p className="pr-helper">Only these show up when guests say what they’re drinking. Leave out what you won’t have.</p>
+      <div className="pl-chipset">
+        {GUEST_SPIRITS.map(([id, text]) => <Chip key={id} on={value.includes(id)} onClick={() => onChange(flip(value, id))}>{text}</Chip>)}
+      </div>
+      {value.length === 0 && <p className="pr-error">Pick at least one, or switch off “What they’re drinking”.</p>}
+    </div>
+  )
+}
+
 // "What are you drinking?" for the host and for guests.
 // value = { sp: [], nd: false, any: false, v: [] }
-export function DrinkPrefs({ value, onChange, title = 'What are you drinking?', flavourTitle = 'Any flavours you love?' }) {
+export function DrinkPrefs({ value, onChange, spirits = GUEST_SPIRITS, title = 'What are you drinking?', flavourTitle = 'Any flavours you love?' }) {
   const { sp = [], nd = false, any = false, v = [] } = value
   const set = (patch) => onChange({ sp, nd, any, v, ...patch })
   return (
@@ -69,7 +137,7 @@ export function DrinkPrefs({ value, onChange, title = 'What are you drinking?', 
       <div className="pr-block">
         <Label optional>{title}</Label>
         <div className="pl-chipset">
-          {GUEST_SPIRITS.map(([id, text]) => (
+          {spirits.map(([id, text]) => (
             <Chip key={id} on={sp.includes(id)} onClick={() => set({ sp: flip(sp, id), nd: false, any: false })}>{text}</Chip>
           ))}
           <Chip on={any} onClick={() => set({ any: !any, sp: [], nd: false })}>Anything goes</Chip>

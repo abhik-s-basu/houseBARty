@@ -7,7 +7,6 @@ import { SITE_URL } from '../lib/share.js'
 import { INVITE_THEMES, themeOf, inviteSticker } from '../data/inviteThemes.js'
 import ThemeDeco, { nyYear } from './ThemeDeco.jsx'
 import { partyTitle, partyAt, fmtDate, fmtTime, boozeLabel } from '../lib/partyRules.js'
-import { roomName } from '../data/roomWords.js'
 
 export const FORMATS = {
   post: { w: 1080, h: 1350, label: 'Post 4:5' },
@@ -236,7 +235,6 @@ function InviteCard({ party, plan, format, going }) {
   }
   const story = format === 'story'
   const title = partyTitle(party)
-  const room = roomName(party.id)
   const facts = [fmtDate(party.date), fmtTime(party.time), partyAt(party), boozeLabel(party)].filter(Boolean)
   const host = typeof location === 'undefined' ? 'housebarty.com' : location.host
   const me = going && party.me?.name ? party.me.name.split(' ')[0] : ''
@@ -245,7 +243,6 @@ function InviteCard({ party, plan, format, going }) {
       {deco}
       <header className="sc-top">
         <Wordmark />
-        {room && <span className="sc-meta sc-room">{room.hindi}</span>}
       </header>
       <div className="sc-inv-head">
         <Sticker text={inviteSticker(party)} />
@@ -258,8 +255,9 @@ function InviteCard({ party, plan, format, going }) {
         {going && <span className="sc-stamp"><b>पक्का!</b><small>I’m in</small></span>}
       </div>
       <footer className="sc-foot">
-        <span className="sc-url">{going || !party.id ? host : `${host}/p/${party.id}`}</span>
-        <span>{going ? 'Plan yours →' : 'Tap the link to RSVP →'}</span>
+        {/* The RSVP link travels in the message itself, so the invite card carries no room name or link */}
+        {going && <span className="sc-url">{host}</span>}
+        <span className="sc-foot-end">{going ? 'Plan yours →' : 'Tap the link to RSVP →'}</span>
       </footer>
     </>
   )

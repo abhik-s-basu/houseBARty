@@ -11,6 +11,10 @@ export const GUEST_SPIRITS = [
   ['gin', 'Gin'], ['vodka', 'Vodka'], ['rum', 'Rum'], ['whisky', 'Whisky'],
   ['tequila', 'Tequila'], ['feni', 'Feni'], ['wine', 'Wine'], ['beer', 'Beer'],
 ]
+// The host picks which of those guests can choose from. New invites start with the everyday ones.
+export const DEFAULT_OFFER = ['gin', 'vodka', 'rum', 'whisky', 'wine', 'beer']
+// An empty list (parties made before the host could choose) means everything is on offer
+export const offerOf = (p) => (p?.offer?.length ? GUEST_SPIRITS.filter(([id]) => p.offer.includes(id)) : GUEST_SPIRITS)
 
 // Bottles a guest can bring to a BYOB party. The ids are ingredient ids, except beer and unsure.
 export const BRING = [
@@ -22,7 +26,7 @@ export const ARRIVE = [['ontime', 'On time'], ['late', 'Bit late'], ['vlate', 'F
 
 export const FLAVOURS = ['sweet', 'sour', 'spicy', 'fruity', 'fizzy', 'strong']
 // Invite card designs (src/data/inviteThemes.js has the looks). 'house' is the default.
-export const THEMES = ['house', 'christmas', 'newyear', 'birthday', 'disco', 'sundowner']
+export const THEMES = ['house', 'christmas', 'newyear', 'birthday', 'disco', 'sundowner', 'cocktail', 'filmy', 'tropical']
 
 // Plain text only: no control characters, no angle brackets, single spaces, cut to length
 export const cleanText = (v, max) =>

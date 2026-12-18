@@ -36,9 +36,12 @@ Every drink has its own page at `d/<drink-id>/`, written by `npm run build` (see
 
 ### Party invites
 
-A party room (`/p/<party-id>`) comes with an invite card in one of six designs, picked while making the invite and changeable under **Edit details**: houseBARty, Christmas, New Year's Eve, Birthday, Disco night and Sundowner (their stickers are in English). The festive two come first from mid-November to early January. The designs live in `src/data/inviteThemes.js` (colours in `styles.css` under `.th-<id>`, drawings in `src/components/ThemeDeco.jsx`); the server only keeps the id (`THEMES` in `src/lib/partyRules.js`).
+A party room (`/p/<party-id>`) comes with an invite card in one of nine designs, picked while making the invite and changeable under **Edit details**: houseBARty, Christmas, New Year's Eve, Birthday, Disco night, Sundowner, Cocktail hour, Filmy night and Tropical (their stickers are in English). The festive two come first from mid-November to early January. The designs live in `src/data/inviteThemes.js` (colours in `styles.css` under `.th-<id>`, drawings in `src/components/ThemeDeco.jsx`); the server only keeps the id (`THEMES` in `src/lib/partyRules.js`).
 
 - On a phone, the host's **Send on WhatsApp** shares the card picture with the invite message as its caption. On a computer it sends the message, and the link's preview shows the design (`public/og/invite-<theme>.jpg`, made by `npm run og -- invite`, swapped in by `netlify/edge-functions/party-preview.js`).
+- The card carries no room name or link: the RSVP link goes in the message.
+- The host taps the date from a three-week strip of days (or **Pick another date** for a calendar); dates are stored as `yyyy-mm-dd`.
+- The host picks which spirits guests can choose from (`offer`, default gin, vodka, rum, whisky, wine and beer). Guests see only those, and the server drops anything else a guest sends (`cleanGuest` in `netlify/lib/party-core.mjs`). Older parties with no `offer` show every spirit.
 - Guests who RSVP get confetti in the design's colours and a ticket (`src/components/Ticket.jsx`) with their name, the details and a stamp.
 
 ## Search engines

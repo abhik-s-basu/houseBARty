@@ -11,7 +11,7 @@ import ThemePicker from './ThemePicker.jsx'
 import Ticket from './Ticket.jsx'
 import { FeedbackButton } from './Feedback.jsx'
 import { Tile, Tips, names } from './Planner.jsx'
-import { Field, Label, Switch, Chip, DrinkPrefs, NamesBox, flip } from './PartyBits.jsx'
+import { Field, Label, Switch, Chip, DrinkPrefs, NamesBox, DatePick, SpiritOffer, flip } from './PartyBits.jsx'
 import { DRINKS, CREW } from '../data/drinks.js'
 import { INGREDIENTS, WHERE } from '../data/ingredients.js'
 import { roomName } from '../data/roomWords.js'
@@ -25,8 +25,8 @@ import {
   inviteText, reminderText, hostLinkText, goingText, sorryText, googleCalendarUrl, downloadIcs,
 } from '../lib/party.js'
 import {
-  LIMITS, GUEST_SPIRITS, BRING, ARRIVE, cleanText, cleanMap, hasLetter, validTime,
-  partyTitle, whereText, partyAt, fmtDate, fmtTime, boozeLabel, firstName, parseDmy, toDmy, typeDmy,
+  LIMITS, GUEST_SPIRITS, BRING, offerOf, ARRIVE, cleanText, cleanMap, hasLetter, validTime,
+  partyTitle, whereText, partyAt, fmtDate, fmtTime, boozeLabel, firstName,
 } from '../lib/partyRules.js'
 
 
@@ -287,7 +287,7 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
         <h2 className="pl-q">A few quick ones</h2>
         <p className="pl-qsub">All optional. Skip any.</p>
         <div className="pr-form">
-          {p.ask.drinks && <DrinkPrefs value={f} onChange={(v) => set(v)} />}
+          {p.ask.drinks && <DrinkPrefs value={f} spirits={offerOf(p)} onChange={(v) => set(v)} />}
           {p.booze === 'byob' && (
             <div className="pr-block">
               <Label optional>What are you bringing?</Label>
@@ -703,12 +703,12 @@ function Menu({ p, plan, onOpenDrink }) {
 
 // Every field from the invite screens, on one page
 function EditDetails({ p, plan, design, busy, onSave, onClose }) {
-  const [d, setD] = useState({ theme: themeOf(p), name: p.name, occasion: p.occasion, title: p.title, date: toDmy(p.date), time: p.time, where: p.where, map: p.map || '', ask: { ...p.ask }, open: p.open, list: (p.list || []).map((x) => x.n), showNames: p.showNames })
+  const [d, setD] = useState({ theme: themeOf(p), name: p.name, occasion: p.occasion, title: p.title, date: p.date || '', time: p.time, where: p.where, map: p.map || '', ask: { ...p.ask }, offer: p.offer?.length ? [...p.offer] : GUEST_SPIRITS.map(([id]) => id), open: p.open, list: (p.list || []).map((x) => x.n), showNames: p.showNames })
   const set = (patch) => setD((x) => ({ ...x, ...patch }))
   const nameOk = hasLetter(cleanText(d.name, LIMITS.name))
   const mapBad = cleanMap(d.map) === null
-  const dateYmd = parseDmy(d.date)
-  const ok = nameOk && !mapBad && dateYmd !== null && (d.open || d.list.length > 0)
+  const dateYmd = d.date
+  const ok = nameOk && !mapBad && (d.open || d.list.length > 0) && (!d.ask.drinks || d.offer.length > 0)
   return (
     <motion.div className="planner pr-edit" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label="Edit party details">
       <div className="pl-bar">
@@ -721,7 +721,7 @@ function EditDetails({ p, plan, design, busy, onSave, onClose }) {
           <Field label="Your name" value={d.name} max={LIMITS.name} onChange={(v) => set({ name: v })} error={nameOk ? '' : 'Add a name so friends know whose party it is.'} />
           <Field label="What’s the occasion?" optional value={d.occasion} placeholder="e.g. birthday, NYE" max={LIMITS.occasion} onChange={(v) => set({ occasion: v })} />
           <Field label="Party title" optional value={d.title} placeholder={partyTitle({ ...d, title: '' })} max={LIMITS.title} helper="Leave empty to use the title above." onChange={(v) => set({ title: v })} />
-          <Field label="Date" optional inputMode="numeric" value={d.date} placeholder="dd/mm/yyyy" max={10} onChange={(v) => set({ date: typeDmy(v) })} error={dateYmd === null && d.date.length === 10 ? 'That’s not a real date. Type it as dd/mm/yyyy.' : ''} />
+          <DatePick value={d.date} onChange={(date) => set({ date })} />
           <Field label="Time" optional type="time" value={d.time} onChange={(v) => set({ time: v })} />
           <Field label="Where?" optional value={d.where} placeholder={`e.g. ${d.name}’s place, Bandra`} max={LIMITS.where} helper="Anyone with the invite sees this." onChange={(v) => set({ where: v })} />
           <Field label="Google Maps link" optional type="url" inputMode="url" value={d.map} placeholder="Paste a Google Maps link" max={LIMITS.map} helper="Only guests who RSVP see the map." error={mapBad ? 'That’s not a Google Maps link. Paste one from Google Maps, or leave it empty.' : ''} onChange={(v) => set({ map: v })} />
@@ -729,6 +729,7 @@ function EditDetails({ p, plan, design, busy, onSave, onClose }) {
         <h3 className="pl-sub">What guests are asked</h3>
         <div className="pr-switches">
           <Switch label="What they’re drinking" on={d.ask.drinks} onChange={(v) => set({ ask: { ...d.ask, drinks: v } })} />
+          {d.ask.drinks && <SpiritOffer value={d.offer} onChange={(offer) => set({ offer })} />}
           <Switch label="When they’re coming" on={d.ask.arrive} onChange={(v) => set({ ask: { ...d.ask, arrive: v } })} />
           <Switch label="If they’re bringing anyone" on={d.ask.plus} onChange={(v) => set({ ask: { ...d.ask, plus: v } })} />
         </div>
