@@ -482,7 +482,7 @@ p { margin: 0; }
 .sp-bow { width: 58px; height: 40px; flex: none; overflow: visible; }
 .sp-bow path, .sp-bow rect { fill: var(--gold); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
 .sp-sub { position: relative; margin: -8px auto 18px; max-width: 70ch; text-wrap: balance; text-align: center; font-weight: 600; opacity: .92; }
-.sp-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.sp-row { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
 .sp-card {
   display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 0 14px 14px; overflow: hidden;
   color: var(--ink); text-decoration: none; background: #fff; border: var(--line); border-radius: 22px; box-shadow: 4px 4px 0 var(--ink);
@@ -874,6 +874,16 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
   background: var(--paper); color: var(--ink); border: var(--line); border-radius: 26px; padding: 22px;
   box-shadow: 6px 6px 0 var(--rani); display: grid; gap: 12px; justify-items: start;
 }
+.pr-share { grid-template-columns: 210px minmax(0, 1fr); align-items: start; gap: 20px; }
+.pr-share-side { display: grid; gap: 12px; justify-items: start; min-width: 0; }
+.pr-cardprev {
+  position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: var(--line); border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink); background: #3A0F52; transform: rotate(-2deg); transition: transform .2s;
+}
+.pr-cardprev > span { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-origin: 0 0; pointer-events: none; }
+.pr-cardprev:hover { transform: rotate(0deg) scale(1.02); }
+.pr-share .pr-design { color: #8A1A4F; font-weight: 700; }
+.pr-design-h { margin-top: 0; }
 .pr-share-facts { font-weight: 700; }
 .pr-share-room { font-size: .9rem; font-weight: 700; opacity: .8; }
 .pr-share-room i { font-family: var(--desi); font-style: normal; }
@@ -922,6 +932,217 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
 .sc-story .sc-inv-head .sc-sticker { align-self: center; }
 .sc-story .sc-facts { justify-content: center; }
 .sc-story .sc-facts li { font-size: 38px; }
+
+/* ---------- invite design picker (src/components/ThemePicker.jsx) ---------- */
+.tp { display: grid; gap: 22px; }
+.tp-label { display: block; margin-bottom: 10px; font-weight: 800; font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: var(--mango); }
+.tp-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.tp-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 8px 12px; text-align: left;
+  color: var(--ink); background: var(--paper); border: var(--line); border-radius: 22px; box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .15s, box-shadow .15s;
+}
+.tp-tile > b { font-size: 1rem; margin-top: 8px; padding: 0 4px; }
+.tp-tile > small { font-size: .8rem; opacity: .7; padding: 0 4px; line-height: 1.25; }
+.tp-thumb { position: relative; display: block; width: 100%; aspect-ratio: 1080 / 1350; overflow: hidden; border-radius: 15px; border: 2.5px solid var(--ink); background: #3A0F52; }
+.tp-thumb > span { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-origin: 0 0; }
+.tp-tile.on { background: var(--mango); transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 7px 7px 0 var(--rani); }
+.tp-tile.on > b::after { content: ' ✓'; }
+@media (hover: hover) { .tp-tile:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); } }
+.pr-edit .tp { margin-bottom: 8px; }
+
+/* ---------- the guest's ticket (src/components/Ticket.jsx) ---------- */
+.tk-wrap { max-width: 720px; filter: drop-shadow(7px 7px 0 var(--ink)); perspective: 1000px; }
+.tk {
+  --cut: calc(100% - 190px); --rx: 0deg; --ry: 0deg;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 190px; min-height: 330px;
+  color: var(--t-fg); border-radius: 26px; overflow: hidden;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out;
+  /* the round bites out of the top and bottom edge where the stub tears off */
+  -webkit-mask: radial-gradient(circle 17px at var(--cut) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 17px at var(--cut) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 17px at var(--cut) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 17px at var(--cut) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+}
+.tk.th-house { --t-bg: linear-gradient(130deg, #FF3D8B 0%, #FF6F61 55%, #FFB627 100%); --t-fg: #2A0A3B; --t-hi: #2A0A3B; --t-chip: #FFF0F7; }
+.tk-main { position: relative; isolation: isolate; container-type: inline-size; padding: 22px 26px 24px; background: var(--t-bg); display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.tk-main > :not(.dc-wrap):not(.tk-foil):not(.tk-stamp) { position: relative; }
+.tk-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; margin-bottom: 12px; }
+.tk:not(.th-house) .tk-top { justify-content: flex-start; }
+.tk-word { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+.tk-word b { display: inline-block; color: var(--ink); background: var(--mango); padding: 0 4px; margin: 0 2px; border-radius: 6px; transform: rotate(-4deg); }
+.tk-admit { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; padding: 4px 10px; border: 2px solid currentColor; border-radius: 999px; }
+.tk-sticker { margin: 2px 0 10px; }
+.tk-pre { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--t-hi); }
+.th-house .tk-pre { opacity: .75; }
+.tk-name { font-weight: 800; font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: .95; letter-spacing: -0.04em; font-variation-settings: 'wdth' 78; overflow-wrap: anywhere; max-width: 100%; }
+.tk-party { font-weight: 700; font-size: 1.05rem; margin-top: 4px; opacity: .9; max-width: 80%; }
+.tk-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin: 16px 0 0; width: min(100%, 420px); }
+.tk-facts dt { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; opacity: .7; }
+.tk-facts dd { margin: 0; font-weight: 800; font-size: 1rem; line-height: 1.2; overflow-wrap: anywhere; }
+.tk-stamp {
+  position: absolute; right: 18px; bottom: 18px; z-index: 2; display: grid; place-items: center; width: 116px; height: 116px; border-radius: 50%;
+  border: 5px double var(--tk-stamp, var(--t-hi)); color: var(--tk-stamp, var(--t-hi)); text-align: center; line-height: 1;
+  background: color-mix(in srgb, var(--t-fg) 8%, transparent); backdrop-filter: blur(1px);
+}
+.th-house .tk-stamp { --tk-stamp: #3A0F52; }
+.tk-stamp b { font-family: var(--desi); font-weight: 400; font-size: 1.75rem; }
+.tk-stamp small { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; margin-top: -24px; }
+.tk-maybe .tk-stamp { border-style: dashed; }
+/* a holographic sheen that sweeps across now and then */
+.tk-foil {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 120, 220, .75) 42%, rgba(120, 230, 255, .75) 50%, rgba(255, 240, 120, .75) 58%, transparent 70%) 150% 0 / 250% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tk-foil { animation: tk-shine 4.5s ease-in-out 1.2s infinite; }
+}
+@keyframes tk-shine { 0% { background-position: 150% 0; } 45%, 100% { background-position: -60% 0; } }
+.tk-stub {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 24px 18px; background: var(--t-chip); color: var(--ink); border-left: 3px dashed color-mix(in srgb, var(--ink) 45%, transparent); text-align: center;
+}
+.tk-no { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; font-variation-settings: 'wdth' 80; }
+.tk-no small { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; opacity: .6; }
+.tk-code { width: 100%; height: 64px; fill: var(--ink); }
+.tk-room { font-size: .8rem; font-weight: 700; }
+.tk-room i { font-family: var(--desi); font-style: normal; font-size: 1rem; }
+.pr-tk-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; max-width: 720px; }
+.pr-tk-actions .ghost-btn { padding: 9px 16px; font-size: .95rem; }
+.pl-result .pr-tk-going { margin-top: 14px; color: var(--mango); }
+
+/* ---------- invite designs (src/data/inviteThemes.js) ---------- */
+/* Each design is a set of colours; the share card, the guest's invite and the ticket all read them */
+.th-house { --t-bg: #3A0F52; --t-fg: #FFF0F7; --t-hi: #FFB627; --t-chip: #FFF0F7; --t-chip1: #FFB627; --t-shadow: #FFB627; --t-shadow1: #FF3D8B; --t-glass: radial-gradient(circle at 35% 30%, #FFD36B, #FFB627 60%); }
+.th-christmas {
+  --t-bg: radial-gradient(circle at 15% 0%, #1F7D52 0, transparent 55%), #0E4D32; --t-fg: #FFF8EC; --t-hi: #FFC94A;
+  --t-chip: #FFF8EC; --t-chip1: #FFC94A; --t-shadow: #D7263D; --t-shadow1: #D7263D; --t-glass: radial-gradient(circle at 35% 30%, #FFF6DD, #F1DCAA 60%);
+}
+.th-newyear {
+  --t-bg: radial-gradient(circle at 85% 0%, #2C42A3 0, transparent 60%), radial-gradient(circle at 0% 100%, #3B1E6E 0, transparent 50%), #0A1136; --t-fg: #FFFFFF; --t-hi: #F5C542;
+  --t-chip: #FFFFFF; --t-chip1: #F5C542; --t-shadow: #F5C542; --t-shadow1: #8EA6FF; --t-glass: radial-gradient(circle at 35% 30%, #FFF6D0, #F5C542 65%);
+}
+.th-birthday {
+  --t-bg: radial-gradient(circle at 12px 12px, #FFE14D 3px, transparent 3.6px) 0 0 / 64px 64px, radial-gradient(circle at 44px 38px, #3A5BFF 3px, transparent 3.6px) 0 0 / 64px 64px, radial-gradient(circle at 26px 54px, #FFFFFF 2.6px, transparent 3.2px) 0 0 / 64px 64px, linear-gradient(160deg, #FF3D8B, #FF6F5E 70%, #FF8F3D);
+  --t-fg: #FFFFFF; --t-hi: #FFE14D; --t-chip: #FFFFFF; --t-chip1: #FFE14D; --t-shadow: #3A5BFF; --t-shadow1: #3A5BFF; --t-glass: radial-gradient(circle at 35% 30%, #FFFFFF, #FFE3EF 65%);
+}
+.th-disco {
+  --t-bg: radial-gradient(circle at 86% 6%, rgba(255, 43, 214, .5), transparent 45%), radial-gradient(circle at 0% 100%, rgba(0, 229, 255, .38), transparent 50%), #150521; --t-fg: #FFFFFF; --t-hi: #00E5FF;
+  --t-chip: #FFFFFF; --t-chip1: #B8FF3C; --t-shadow: #FF2BD6; --t-shadow1: #00E5FF; --t-glass: radial-gradient(circle at 35% 30%, #FBE3FF, #FF7BE5 70%);
+}
+.th-sundowner {
+  --t-bg: linear-gradient(180deg, #2B1150 0%, #86296F 52%, #EF6A3E 100%); --t-fg: #FFF4E6; --t-hi: #FFD36B;
+  --t-chip: #FFF4E6; --t-chip1: #FFD36B; --t-shadow: #2B1150; --t-shadow1: #2B1150; --t-glass: radial-gradient(circle at 35% 30%, #FFF2CF, #FFB86B 65%);
+}
+
+/* The share card in a design */
+.sc[class*=' th-'] { background: var(--t-bg); color: var(--t-fg); container-type: inline-size; }
+.sc[class*=' th-']:not(.th-house) .sc-glow { display: none; }
+.sc[class*=' th-'] .sc-word, .sc[class*=' th-'] .sc-name { color: var(--t-fg); }
+.sc[class*=' th-'] .sc-pre { color: var(--t-hi); }
+.sc[class*=' th-'] .sc-sticker { box-shadow: 5px 5px 0 var(--t-shadow1); }
+.sc[class*=' th-'] .sc-line { color: color-mix(in srgb, var(--t-fg) 85%, transparent); }
+.sc[class*=' th-'] .sc-facts li { background: var(--t-chip); box-shadow: 5px 5px 0 var(--t-shadow); }
+.sc[class*=' th-'] .sc-facts li:first-child { background: var(--t-chip1); box-shadow: 5px 5px 0 var(--t-shadow1); }
+.sc[class*=' th-'] .sc-art { background: var(--t-glass); box-shadow: 10px 10px 0 var(--t-shadow1); }
+.sc[class*=' th-'] .sc-url { background: var(--t-chip1); }
+.sc-inv-glasses { position: relative; }
+.sc-stamp {
+  position: absolute; right: 2%; top: -8%; display: grid; place-items: center; width: 210px; height: 210px; border-radius: 50%;
+  border: 8px double currentColor; color: var(--t-hi, #FFB627); transform: rotate(-14deg); text-align: center; line-height: 1;
+  background: rgba(20, 5, 30, .6);
+}
+.sc-story .sc-stamp { top: -270px; right: 30px; }
+.sc-post .sc-stamp { top: 10px; right: 0; }
+.sc-stamp b { font-family: var(--desi); font-weight: 400; font-size: 58px; }
+.sc-stamp small { display: block; font-size: 30px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-top: -40px; }
+
+/* The drawings (src/components/ThemeDeco.jsx). Sized in container units, so they scale with the card */
+.dc-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.sc > .dc-wrap { position: absolute; }
+.dc { position: absolute; display: block; overflow: visible; }
+.th-christmas .dc-ribbon-v {
+  position: absolute; top: 0; bottom: 0; right: 9cqw; width: 6cqw;
+  background: linear-gradient(90deg, #A8142A, #E0344A 45%, #A8142A);
+  border-left: .5cqw solid #FFC94A; border-right: .5cqw solid #FFC94A; box-shadow: 0 0 0 .3cqw #2A0A3B;
+}
+.dc-bow { top: 1.5cqw; right: 6cqw; width: 12cqw; }
+.dc-bow path, .dc-bow rect { fill: #FFC94A; stroke: #2A0A3B; stroke-width: 2.6; stroke-linejoin: round; }
+.dc-snow { width: 4cqw; fill: none; stroke: #FFFFFF; stroke-width: 1.7; stroke-linecap: round; opacity: .5; }
+.dc-s1 { top: 5%; left: 50%; }
+.dc-s2 { top: 24%; left: 70%; width: 5.5cqw; }
+.dc-s3 { top: 52%; right: 3%; width: 3cqw; }
+.dc-s4 { top: 72%; left: 4%; width: 5cqw; }
+.dc-s5 { top: 88%; left: 46%; width: 3.5cqw; }
+.dc-s6 { top: 38%; left: 2%; width: 3cqw; }
+.dc-year {
+  position: absolute; right: -1cqw; bottom: 14%; font-weight: 800; font-size: 33cqw; line-height: .8; letter-spacing: -0.06em;
+  font-variation-settings: 'wdth' 75; color: transparent; -webkit-text-stroke: .32cqw rgba(245, 197, 66, .42);
+}
+.dc-burst { stroke-width: 2.4; stroke-linecap: round; }
+.dc-b1 { top: 2%; right: 3%; width: 26cqw; stroke: #F5C542; fill: #F5C542; }
+.dc-b2 { top: 46%; left: -7cqw; width: 18cqw; stroke: #8EA6FF; fill: #8EA6FF; }
+.dc-b3 { top: 15%; right: 33%; width: 11cqw; stroke: #FFFFFF; fill: #FFFFFF; opacity: .7; }
+/* the wide link-preview picture keeps its drawings off the headline */
+.sc-og .dc-b2 { top: auto; bottom: -8%; left: -5cqw; }
+.sc-og .dc-sun { left: 78%; width: 58cqw; }
+.dc-star { width: 3cqw; fill: #FFFFFF; }
+.dc-t1 { top: 8%; left: 44%; }
+.dc-t2 { top: 33%; right: 6%; width: 4cqw; fill: var(--t-hi); }
+.dc-t3 { top: 63%; left: 5%; width: 2.4cqw; }
+.dc-t4 { top: 84%; right: 9%; width: 3.6cqw; fill: var(--t-chip1); }
+.dc-t5 { top: 21%; left: 62%; width: 2cqw; }
+.dc-balloon { width: 9cqw; stroke: #2A0A3B; stroke-width: 2.2; }
+.dc-balloon .dc-string { fill: none; stroke-width: 1.4; }
+.dc-balloon .dc-shine { fill: #fff; stroke: none; opacity: .65; }
+.dc-l1 { top: 13%; right: 3cqw; fill: #3A5BFF; transform: rotate(8deg); }
+.dc-l2 { top: 9%; right: 11cqw; fill: #FFE14D; transform: rotate(-6deg); }
+.dc-l3 { top: 17%; right: 19cqw; width: 7cqw; fill: #1FBF75; transform: rotate(-14deg); }
+.dc-beams {
+  position: absolute; inset: 0;
+  background: conic-gradient(from 200deg at 84% 14%, transparent 0 10deg, rgba(255, 43, 214, .2) 10deg 17deg, transparent 17deg 38deg, rgba(0, 229, 255, .18) 38deg 45deg, transparent 45deg 66deg, rgba(184, 255, 60, .16) 66deg 72deg, transparent 72deg);
+}
+.dc-ball { top: 0; right: 6cqw; width: 19cqw; }
+.dc-ball circle { fill: #CDD2DE; stroke: #2A0A3B; stroke-width: 3; }
+.dc-ball .dc-tiles path { fill: none; stroke: rgba(42, 10, 59, .4); stroke-width: 1.2; }
+.dc-ball .dc-shine { fill: #fff; stroke: none; opacity: .9; }
+.dc-ball .dc-rim { fill: none; }
+.dc-ball .dc-string { stroke: #fff; stroke-width: 2; }
+.th-disco .dc-t1 { fill: #B8FF3C; }
+.th-disco .dc-t3 { fill: #00E5FF; }
+.dc-sun { bottom: 0; left: 50%; width: 92cqw; transform: translateX(-50%); opacity: .92; }
+.dc-bird { fill: none; stroke: #2B1150; stroke-width: 2.4; stroke-linecap: round; }
+.dc-d1 { top: 15%; right: 10%; width: 6cqw; }
+.dc-d2 { top: 20%; right: 20%; width: 4cqw; }
+.dc-d3 { top: 10%; right: 25%; width: 3.4cqw; }
+@media (prefers-reduced-motion: no-preference) {
+  .pr-invite .dc-snow, .tk .dc-snow { animation: dc-drift 7s ease-in-out infinite alternate; }
+  .pr-invite .dc-s2, .pr-invite .dc-s4, .tk .dc-s2 { animation-duration: 9s; animation-delay: -3s; }
+  .pr-invite .dc-star, .tk .dc-star { animation: dc-twinkle 2.4s ease-in-out infinite; }
+  .pr-invite .dc-t2, .pr-invite .dc-t4 { animation-delay: -1.2s; }
+  .pr-invite .dc-balloon { animation: dc-bob 3.4s ease-in-out infinite alternate; }
+  .pr-invite .dc-l2 { animation-delay: -1.4s; }
+  .pr-invite .dc-ball { animation: dc-swing 4s ease-in-out infinite alternate; transform-origin: 50% 0; }
+}
+@keyframes dc-drift { from { transform: translate(0, -6px) rotate(0deg); } to { transform: translate(8px, 10px) rotate(40deg); } }
+@keyframes dc-twinkle { 50% { transform: scale(.55); opacity: .5; } }
+@keyframes dc-bob { to { translate: 0 -8px; } }
+@keyframes dc-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+/* The guest's invite page in a design (the house design keeps the paper card) */
+.pr-invite { position: relative; overflow: hidden; container-type: inline-size; isolation: isolate; }
+.pr-invite > :not(.dc-wrap) { position: relative; }
+.pr-invite[class*=' th-']:not(.th-house) { background: var(--t-bg); color: var(--t-fg); box-shadow: 8px 8px 0 var(--t-shadow); }
+.pr-invite[class*=' th-']:not(.th-house) .pr-pre { color: var(--t-hi); }
+.pr-invite[class*=' th-']:not(.th-house) .pr-facts li { color: var(--ink); background: var(--t-chip); box-shadow: 3px 3px 0 var(--t-shadow); }
+.pr-invite[class*=' th-']:not(.th-house) .pr-facts li:first-child { background: var(--t-chip1); }
+.pr-invite[class*=' th-']:not(.th-house) .pr-going { color: var(--t-hi); }
+.pr-invite[class*=' th-']:not(.th-house) .ghost-btn { color: var(--t-fg); border-color: color-mix(in srgb, var(--t-fg) 70%, transparent); background: color-mix(in srgb, var(--ink) 25%, transparent); }
+.pr-invite[class*=' th-']:not(.th-house) .big-btn { background: var(--t-chip1); }
+.pr-invite[class*=' th-']:not(.th-house) .pr-glasses span { background: var(--t-glass); box-shadow: 4px 4px 0 var(--t-shadow1); }
+.pr-invite[class*=' th-']:not(.th-house) .gate-legal { opacity: .8; }
+.pr-invite[class*=' th-']:not(.th-house) .pr-closed { border-color: currentColor; }
+.pr-invite.th-christmas .dc-ribbon-v { right: 6cqw; width: 4.5cqw; }
+.pr-invite.th-christmas .dc-bow { right: 3.5cqw; width: 9.5cqw; }
+.pr-invite.th-christmas > :not(.dc-wrap):not(.pr-rsvp), .pr-invite.th-disco > :not(.dc-wrap):not(.pr-rsvp) { max-width: 80%; }
 
 /* ---------- small screens ---------- */
 /* tablets and phones */
@@ -977,6 +1198,24 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
 
 /* phones */
 @media (max-width: 560px) {
+  .pr-share { grid-template-columns: 1fr; justify-items: center; }
+  .pr-cardprev { width: min(62%, 240px); }
+  .pr-share-side { justify-items: stretch; width: 100%; }
+  .tk {
+    --cut: calc(100% - 118px); grid-template-columns: 1fr; min-height: 0;
+    -webkit-mask: radial-gradient(circle 15px at 0 var(--cut), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% var(--cut), #0000 97%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle 15px at 0 var(--cut), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% var(--cut), #0000 97%, #000) right / 51% 100% no-repeat;
+  }
+  .tk-main { padding: 18px 18px 22px; }
+  .tk-party { max-width: 100%; padding-right: 0; }
+  .tk-facts { padding-right: 96px; }
+  .tk-stamp { width: 92px; height: 92px; right: 12px; bottom: 14px; }
+  .tk-stamp b { font-size: 1.4rem; }
+  .tk-stamp small { font-size: .62rem; margin-top: -18px; }
+  .tk-stub { height: 118px; flex-direction: row; padding: 14px 18px; border-left: 0; border-top: 3px dashed color-mix(in srgb, var(--ink) 45%, transparent); text-align: left; }
+  .tk-code { width: 42%; height: 56px; }
+  .tk-room { max-width: 25%; }
+  .tk-wrap { filter: drop-shadow(5px 5px 0 var(--ink)); }
   .pk-head h2 { font-size: 1.9rem; }
   .special { margin-left: -14px; margin-right: -14px; padding: 0 14px 18px; border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; }
   .sp-ribbon-wrap { margin: 0 -14px; top: -18px; filter: drop-shadow(0 4px 0 var(--ink)); }

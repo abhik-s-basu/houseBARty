@@ -34,6 +34,13 @@ Netlify builds `main` and serves it at https://housebarty.com (also https://hous
 
 Every drink has its own page at `d/<drink-id>/`, written by `npm run build` (see `scripts/prerender.mjs`). It's the full app, which opens that drink straight away, plus the recipe as plain HTML, Recipe structured data and the drink's preview image for WhatsApp. Shared links and search results both point there. The site address comes from `VITE_SITE_URL`, set in `netlify.toml` (https://housebarty.com/); a local build uses the same default.
 
+### Party invites
+
+A party room (`/p/<party-id>`) comes with an invite card in one of six designs, picked while making the invite and changeable under **Edit details**: houseBARty, Christmas, New Year's Eve, Birthday, Disco night and Sundowner. The festive two come first from mid-November to early January. The designs live in `src/data/inviteThemes.js` (colours in `styles.css` under `.th-<id>`, drawings in `src/components/ThemeDeco.jsx`); the server only keeps the id (`THEMES` in `src/lib/partyRules.js`).
+
+- On a phone, the host's **Send on WhatsApp** shares the card picture with the invite message as its caption. On a computer it sends the message, and the link's preview shows the design (`public/og/invite-<theme>.jpg`, made by `npm run og -- invite`, swapped in by `netlify/edge-functions/party-preview.js`).
+- Guests who RSVP get confetti in the design's colours and a ticket (`src/components/Ticket.jsx`) with their name, the details and a stamp.
+
 ## Search engines
 
 The build also writes `sitemap.xml`, `llms.txt` (a plain-text map for AI assistants) and a noindex `404.html`; `robots.txt` is in `public/`. After a deploy, `npm run indexnow` tells Bing, Yandex and the other IndexNow engines what changed. Google reads the sitemap submitted in Search Console.

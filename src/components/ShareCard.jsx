@@ -4,7 +4,8 @@ import { FLAVOR_AXES, DRINKS } from '../data/drinks.js'
 import { INGREDIENTS, WHERE } from '../data/ingredients.js'
 import { scaled } from '../lib/amounts.js'
 import { SITE_URL } from '../lib/share.js'
-import { occasionSticker } from '../lib/party.js'
+import { INVITE_THEMES, themeOf, inviteSticker } from '../data/inviteThemes.js'
+import ThemeDeco, { nyYear } from './ThemeDeco.jsx'
 import { partyTitle, whereText, fmtDate, fmtTime, boozeLabel } from '../lib/partyRules.js'
 import { roomName } from '../data/roomWords.js'
 
@@ -208,19 +209,22 @@ function PlanCard({ plan, format }) {
 
 // ---------- a party invite, and a guest's "I'm going" ----------
 
-const INVITE_PICKS = ['minty-jamun-limonata', 'kala-khatta-slush', 'aam-panna-mojito']
+const pickDrinks = (ids) => ids.map((id) => DRINKS.find((d) => d.id === id)).filter(Boolean)
 
 function InviteCard({ party, plan, format, going }) {
-  // Real drinks only once the host has shared the menu; till then, three house favourites as decoration
+  const theme = themeOf(party)
+  // Real drinks only once the host has shared the menu; till then, the design's own three as decoration
   const menu = party?.menuOut ? plan?.menu || plan?.drinks || [] : []
-  const picks = menu.length >= 3 ? menu.slice(0, 3) : INVITE_PICKS.map((id) => DRINKS.find((d) => d.id === id))
+  const picks = menu.length >= 3 ? menu.slice(0, 3) : pickDrinks(INVITE_THEMES[theme].picks)
+  const deco = <ThemeDeco theme={theme} year={theme === 'newyear' ? nyYear(party?.date) : null} />
   // The link preview for every party page: no names, the page's own title carries those
-  if (format === 'og' || !party) {
+  if (format === 'og' || !party?.name) {
     return (
       <>
+        {deco}
         <div className="sc-og-copy">
           <Wordmark />
-          <Sticker text="चलो, party!" />
+          <Sticker text={theme === 'house' ? 'चलो, party!' : inviteSticker(party)} />
           <h1 className="sc-name">You’re invited to a houseBARty</h1>
           <p className="sc-line">Tap for the date, the place and the menu. RSVP in a few taps.</p>
         </div>
@@ -235,23 +239,26 @@ function InviteCard({ party, plan, format, going }) {
   const room = roomName(party.id)
   const facts = [fmtDate(party.date), fmtTime(party.time), whereText(party), boozeLabel(party)].filter(Boolean)
   const host = typeof location === 'undefined' ? 'housebarty.com' : location.host
+  const me = going && party.me?.name ? party.me.name.split(' ')[0] : ''
   return (
     <>
+      {deco}
       <header className="sc-top">
         <Wordmark />
         {room && <span className="sc-meta sc-room">{room.hindi}</span>}
       </header>
       <div className="sc-inv-head">
-        <Sticker text={occasionSticker(party)} />
-        <p className="sc-pre">{going ? 'I’m going to' : 'You’re invited to'}</p>
+        <Sticker text={inviteSticker(party)} />
+        <p className="sc-pre">{going ? (me ? `${me} is going to` : 'I’m going to') : 'You’re invited to'}</p>
         <h1 className="sc-name" style={{ fontSize: title.length > 34 ? (story ? 92 : 80) : title.length > 24 ? (story ? 108 : 94) : story ? 124 : 108 }}>{title}</h1>
       </div>
       <ul className="sc-facts">{facts.map((x) => <li key={x}>{x}</li>)}</ul>
       <div className="sc-inv-glasses">
         {picks.map((d) => <Art key={d.id} drink={d} size={story ? 300 : 250} />)}
+        {going && <span className="sc-stamp"><b>पक्का!</b><small>I’m in</small></span>}
       </div>
       <footer className="sc-foot">
-        <span className="sc-url">{going ? host : `${host}/p/${party.id}`}</span>
+        <span className="sc-url">{going || !party.id ? host : `${host}/p/${party.id}`}</span>
         <span>{going ? 'Plan yours →' : 'Tap the link to RSVP →'}</span>
       </footer>
     </>
@@ -280,7 +287,7 @@ const ShareCard = forwardRef(function ShareCard({ kind, drink, plan, party, form
   const { w, h } = FORMATS[format]
   const accent = kind === 'drink' ? drink.color : '#FF3D8B'
   return (
-    <div ref={ref} className={`sc sc-${format} sc-${kind}`} style={{ width: w, height: h, '--accent': accent }}>
+    <div ref={ref} className={`sc sc-${format} sc-${kind}${kind === 'invite' || kind === 'going' ? ` th-${themeOf(party)}` : ''}`} style={{ width: w, height: h, '--accent': accent }}>
       <span className="sc-glow" aria-hidden="true" />
       {kind === 'drink' && <DrinkCard drink={drink} format={format} />}
       {kind === 'plan' && <PlanCard plan={plan} format={format} />}

@@ -21,6 +21,8 @@ export const BRING = [
 export const ARRIVE = [['ontime', 'On time'], ['late', 'Bit late'], ['vlate', 'Fashionably late']]
 
 export const FLAVOURS = ['sweet', 'sour', 'spicy', 'fruity', 'fizzy', 'strong']
+// Invite card designs (src/data/inviteThemes.js has the looks). 'house' is the default.
+export const THEMES = ['house', 'christmas', 'newyear', 'birthday', 'disco', 'sundowner']
 
 // Plain text only: no control characters, no angle brackets, single spaces, cut to length
 export const cleanText = (v, max) =>

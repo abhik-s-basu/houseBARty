@@ -5,6 +5,7 @@ import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { createServer } from 'vite'
 import { DRINKS } from '../src/data/drinks.js'
+import { THEMES } from '../src/lib/partyRules.js'
 
 let chromium
 try {
@@ -23,7 +24,10 @@ await server.listen()
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1300, height: 700 }, deviceScaleFactor: 1 })
 
-for (const id of ['home', 'invite', ...DRINKS.map((d) => d.id)]) {
+// invite-<theme>: the link preview for parties made with that invite design
+const ids = ['home', 'invite', ...THEMES.filter((t) => t !== 'house').map((t) => `invite-${t}`), ...DRINKS.map((d) => d.id)]
+const only = process.argv[2] ? new RegExp(process.argv[2]) : null
+for (const id of ids.filter((x) => !only || only.test(x))) {
   await page.goto(`http://127.0.0.1:5199/?card=${id}&format=og`)
   const card = page.locator('.sc')
   await card.waitFor()
@@ -32,6 +36,6 @@ for (const id of ['home', 'invite', ...DRINKS.map((d) => d.id)]) {
   await card.screenshot({ path: `public/og/${id}.jpg`, type: 'jpeg', quality: 82 })
   process.stdout.write('.')
 }
-console.log(`\nWrote ${DRINKS.length + 1} images to public/og/`)
+console.log(`\nWrote the images to public/og/ (pass a pattern, e.g. npm run og -- invite, to redo only some)`)
 await browser.close()
 await server.close()

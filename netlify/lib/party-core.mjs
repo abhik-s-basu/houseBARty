@@ -15,7 +15,7 @@ import { createHash, randomInt, timingSafeEqual } from 'node:crypto'
 import { ROOM_ING, ROOM_VIBE, ROOM_TAIL, ROOM_TAIL_LEN } from '../../src/data/roomWords.js'
 import { BAR_SPIRITS, BAR_MIXERS, SPIRITS } from '../../src/data/ingredients.js'
 import {
-  LIMITS, ID_RE, GUEST_SPIRITS, BRING, ARRIVE, FLAVOURS,
+  LIMITS, ID_RE, GUEST_SPIRITS, BRING, ARRIVE, FLAVOURS, THEMES,
   cleanText, cleanMap, hasLetter, validDate, validTime, addDays, deleteDay,
   partyTitle, factsLine, firstName,
 } from '../../src/lib/partyRules.js'
@@ -97,6 +97,8 @@ function details(b, base, { fresh, now }) {
   }
   if ('occasion' in b) out.occasion = cleanText(b.occasion, LIMITS.occasion)
   if ('title' in b) out.title = cleanText(b.title, LIMITS.title)
+  // The invite card's design; anything unknown falls back to the house look
+  if ('theme' in b) out.theme = THEMES.includes(b.theme) ? b.theme : 'house'
   if ('date' in b) {
     out.date = b.date ? String(b.date) : ''
     if (out.date && !validDate(out.date)) throw new Halt(400, 'date')
@@ -212,7 +214,7 @@ function view(p, { me = null, host = false } = {}) {
   const others = p.guests.filter((g) => !g.host && g.status === 'in')
   const out = {
     id: p.id, name: p.name, occasion: p.occasion, title: p.title, date: p.date, time: p.time, where: p.where,
-    hasMap: !!p.map, booze: p.booze, plan: p.plan, ask: p.ask, open: p.open, closed: p.closed, showNames: p.showNames, menuOut: !!p.menuOut,
+    hasMap: !!p.map, theme: p.theme || 'house', booze: p.booze, plan: p.plan, ask: p.ask, open: p.open, closed: p.closed, showNames: p.showNames, menuOut: !!p.menuOut,
     agg: totals(p),
   }
   if (!p.open) {
@@ -284,7 +286,7 @@ function guestFrom(req, p) {
 async function create(req, { store, ip, now }) {
   const b = await readBody(req)
   await bump(store, now, ip, 'create', PER_DAY.create)
-  const base = { occasion: '', title: '', date: '', time: '', where: '', map: '', ask: { drinks: true, arrive: true, plus: true }, open: true, list: [], showNames: true, closed: false, menuOut: false }
+  const base = { theme: 'house', occasion: '', title: '', date: '', time: '', where: '', map: '', ask: { drinks: true, arrive: true, plus: true }, open: true, list: [], showNames: true, closed: false, menuOut: false }
   const d = details(b, base, { fresh: true, now })
   const { booze, plan } = cleanPlan(b)
   const hostKey = rand(32, KEY_ABC)
@@ -309,7 +311,7 @@ async function read(req, id, { store, ip, now }) {
   const p = rec.data
   // ?og=1 is asked for by the link-preview function: just the two lines a preview shows
   if (new URL(req.url).searchParams.has('og')) {
-    return json(200, { title: `You’re invited to ${partyTitle(p)}`, description: `${factsLine(p)}. Tap to RSVP.` })
+    return json(200, { title: `You’re invited to ${partyTitle(p)}`, description: `${factsLine(p)}. Tap to RSVP.`, theme: p.theme || 'house' })
   }
   if (req.headers.get('x-host-key')) {
     if (!isHost(req, p)) throw new Halt(403, 'not_host')

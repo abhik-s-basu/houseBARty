@@ -6,6 +6,8 @@ import { INGREDIENTS, SPIRITS, WHERE, BAR_SPIRITS } from '../data/ingredients.js
 import { buildPlan, spiritLabel } from '../lib/match.js'
 import { stripPlan } from '../lib/share.js'
 import { createParty, rememberHost, errorText } from '../lib/party.js'
+import ThemePicker from './ThemePicker.jsx'
+import { suggestTheme } from '../data/inviteThemes.js'
 import { cleanText, cleanMap, hasLetter, partyTitle, parseDmy, typeDmy, LIMITS } from '../lib/partyRules.js'
 import { Field, Label, Switch, Chip, NamesBox } from './PartyBits.jsx'
 
@@ -48,7 +50,7 @@ const FLOWS = {
 
 // "Plan + invite the gang": the invite first, then the booze question, then these. No crew size
 // (the RSVPs give the headcount) and no result screen (the party page shows the menu).
-const INVITE = ['who', 'when', 'ask']
+const INVITE = ['who', 'when', 'look', 'ask']
 const ROOM_FLOWS = {
   have: ['spirits', 'mixers', 'rounds'],
   buy: ['style', 'spirit', 'effort', 'rounds'],
@@ -70,7 +72,7 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
   const [intent, setIntent] = useState(initial ? 'drinks' : null)
   const [bz, setBz] = useState(initial?.m || null)
   const [fromPlan, setFromPlan] = useState(false)
-  const [inv, setInvState] = useState({ name: '', occasion: '', title: '', own: false, date: '', time: '', other: false, where: 'My home', map: '', ask: { drinks: true, arrive: true, plus: true }, open: true, list: [], showNames: true })
+  const [inv, setInvState] = useState({ name: '', occasion: '', title: '', own: false, theme: null, date: '', time: '', other: false, where: 'My home', map: '', ask: { drinks: true, arrive: true, plus: true }, open: true, list: [], showNames: true })
   const [touched, setTouched] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -126,6 +128,8 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
   const datePast = !!dateYmd && dateYmd < localToday()
   const dateBad = dateYmd === null && inv.date.length === 10
   const mapBad = cleanMap(inv.map) === null
+  // The invite design: a guess from the date and occasion until the host picks one
+  const theme = inv.theme || suggestTheme({ date: dateYmd || '', occasion: inv.occasion })
   const title = partyTitle({ name: name || 'Your name', occasion: cleanText(inv.occasion, LIMITS.occasion), title: inv.own ? cleanText(inv.title, LIMITS.title) : '' })
   const canNext =
     screen === 'who' ? nameOk
@@ -140,7 +144,7 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
     setErr('')
     try {
       const { id, hostKey } = await createParty({
-        name, occasion: inv.occasion, title: inv.own ? inv.title : '', date: dateYmd || '', time: inv.time, where: inv.where, map: inv.map,
+        name, occasion: inv.occasion, title: inv.own ? inv.title : '', theme, date: dateYmd || '', time: inv.time, where: inv.where, map: inv.map,
         ask: inv.ask, open: inv.open, list: inv.open ? [] : inv.list, showNames: inv.showNames,
         booze: bz,
         plan: a.m === 'buy' ? { m: 'buy', v: a.v, sp: a.sp, e: a.e, st: a.st, r: a.r, gp: !!a.gp } : { m: 'have', s: a.s, x: a.x, r: a.r },
@@ -234,6 +238,16 @@ export default function Planner({ initial, crewId, onClose, onOpenDrink, onShare
                     onChange={(v) => setInv({ map: v })}
                   />
                 </div>
+              </Q>
+            )}
+
+            {screen === 'look' && (
+              <Q title="Pick your invite card" sub="This is the picture that goes out on WhatsApp with the link. You can change it later.">
+                <ThemePicker
+                  party={{ name: name || 'Your name', occasion: cleanText(inv.occasion, LIMITS.occasion), title: inv.own ? cleanText(inv.title, LIMITS.title) : '', date: dateYmd || '', time: inv.time, where: inv.where, booze: bz }}
+                  value={theme}
+                  onChange={(t) => setInv({ theme: t })}
+                />
               </Q>
             )}
 

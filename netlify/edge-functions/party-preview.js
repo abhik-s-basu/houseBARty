@@ -17,7 +17,7 @@ export default async (request, context) => {
     if (!ID.test(id)) return res
     const api = await fetch(`${url.origin}/api/party/${id}?og=1`, { signal: AbortSignal.timeout(2500) })
     if (!api.ok) return res
-    const { title, description } = await api.json()
+    const { title, description, theme } = await api.json()
     if (!title) return res
     const set = (html, attr, key, value) =>
       html.replace(new RegExp(`<meta ${attr}="${key}" content="[^"]*"\\s*/?>`), `<meta ${attr}="${key}" content="${esc(value)}" />`)
@@ -27,6 +27,8 @@ export default async (request, context) => {
     html = set(html, 'property', 'og:title', `${title} 🎉`)
     html = set(html, 'property', 'og:description', description)
     html = set(html, 'property', 'og:url', `${url.origin}/p/${id}`)
+    // The preview picture matches the invite's design (public/og/invite-<theme>.jpg, made by npm run og)
+    if (/^[a-z]+$/.test(theme || '') && theme !== 'house') html = set(html, 'property', 'og:image', `${url.origin}/og/invite-${theme}.jpg`)
     const headers = new Headers(res.headers)
     headers.delete('content-length')
     headers.set('cache-control', 'public, max-age=300')

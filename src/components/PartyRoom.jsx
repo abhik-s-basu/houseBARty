@@ -1,22 +1,27 @@
 // /p/<party-id>: one party. Guests see the invite and RSVP; the host (whoever holds the host
 // key, on this phone or in their host link) sees who is coming, the menu and the shopping list.
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import confetti from 'canvas-confetti'
 import PourStage from './PourStage.jsx'
 import DrinkSheet from './DrinkSheet.jsx'
 import ShareSheet, { WaIcon } from './ShareSheet.jsx'
+import ShareCard from './ShareCard.jsx'
+import ThemeDeco, { nyYear } from './ThemeDeco.jsx'
+import ThemePicker from './ThemePicker.jsx'
+import Ticket from './Ticket.jsx'
 import { FeedbackButton } from './Feedback.jsx'
 import { Tile, Tips, names } from './Planner.jsx'
 import { Field, Label, Switch, Chip, DrinkPrefs, NamesBox, flip } from './PartyBits.jsx'
 import { DRINKS, CREW } from '../data/drinks.js'
 import { INGREDIENTS, WHERE } from '../data/ingredients.js'
 import { roomName } from '../data/roomWords.js'
-import { copyText, sendWhatsApp, waLink } from '../lib/share.js'
+import { copyText, sendWhatsApp, waLink, cardBlob, isPhone, canShareFiles } from '../lib/share.js'
+import { celebrate } from '../lib/celebrate.js'
+import { themeOf, inviteSticker } from '../data/inviteThemes.js'
 import {
   loadParty, saveParty, deleteParty, sendRsvp, changeRsvp, removeGuest, errorText,
   hostKeyFor, rememberHost, guestFor, rememberGuest, forgetParty,
-  partyUrl, hostUrl, roomPlan, occasionSticker, goingLine, arriveText,
+  partyUrl, hostUrl, roomPlan, goingLine, arriveText,
   inviteText, reminderText, hostLinkText, goingText, sorryText, googleCalendarUrl, downloadIcs,
 } from '../lib/party.js'
 import {
@@ -24,10 +29,6 @@ import {
   partyTitle, whereText, fmtDate, fmtTime, boozeLabel, firstName, parseDmy, toDmy, typeDmy,
 } from '../lib/partyRules.js'
 
-const cheers = () => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  confetti({ particleCount: 120, spread: 80, origin: { x: 0.5, y: 0.35 }, colors: ['#FFB627', '#FF3D8B', '#1FBF75', '#3A5BFF', '#C7E23C'], zIndex: 1000 })
-}
 
 const label = (pairs, id) => pairs.find((x) => x[0] === id)?.[1] || id
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
@@ -82,7 +83,7 @@ export default function PartyRoom({ id }) {
   }, [state, hostKey])
 
   useEffect(() => { if (party) document.title = `${partyTitle(party)} · houseBARty` }, [party])
-  useEffect(() => { if (fresh && state === 'ok') cheers() }, [fresh, state])
+  useEffect(() => { if (fresh && state === 'ok') celebrate(themeOf(party)) }, [fresh, state])
 
   const room = roomName(id)
   const plan = useMemo(() => (party ? roomPlan(party) : null), [party])
@@ -194,7 +195,7 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
       }
       setF(body)
       setStep('done')
-      if (body.status === 'in') cheers()
+      if (body.status !== 'out') celebrate(themeOf(p), { big: body.status === 'in' })
     } catch (e) {
       setErr(errorText(e))
     }
@@ -204,8 +205,9 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
   if (step === 'invite') {
     return (
       <>
-        <motion.div className="pr-invite" initial={{ scale: 0.92, rotate: -2 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 16 }}>
-          <span className="sticker">{occasionSticker(p)}</span>
+        <motion.div className={`pr-invite th-${themeOf(p)}`} initial={{ scale: 0.92, rotate: -2 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 16 }}>
+          <ThemeDeco theme={themeOf(p)} year={themeOf(p) === 'newyear' ? nyYear(p.date) : null} />
+          <span className="sticker">{inviteSticker(p)}</span>
           <p className="pr-pre">You’re invited to</p>
           <h1>{partyTitle(p)}</h1>
           <ul className="pr-facts">{facts(p).map((x) => <li key={x}>{x}</li>)}</ul>
@@ -343,29 +345,13 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
       <h2 className="pl-q">{st === 'in' ? `See you there, ${first}.` : `Hope you make it, ${first}.`}</h2>
       <p className="pl-qsub">{partyTitle(p)}</p>
 
-      <section className="pr-card">
-        {(p.date || p.time) && (
-          <div className="pr-card-row">
-            <div><small>When</small><b>{[fmtDate(p.date), fmtTime(p.time)].filter(Boolean).join(' · ')}</b></div>
-            {p.date && (
-              <span className="pr-card-btns">
-                <a className="ghost-btn" href={googleCalendarUrl(p)} target="_blank" rel="noopener noreferrer">Google Calendar</a>
-                <button className="ghost-btn" onClick={() => downloadIcs(p)}>Apple / Outlook</button>
-              </span>
-            )}
-          </div>
-        )}
-        {(whereText(p) || p.map) && (
-          <div className="pr-card-row">
-            <div><small>Where</small><b>{whereText(p) || `${p.name} shared the location`}</b></div>
-            {p.map && <span className="pr-card-btns"><a className="ghost-btn" href={p.map} target="_blank" rel="noopener noreferrer">Open in Google Maps</a></span>}
-          </div>
-        )}
-        <div className="pr-card-row">
-          <div><small>Drinks</small><b>{boozeLabel(p)}</b></div>
-        </div>
-        {p.going?.n > 0 && <p className="pr-going">{goingLine(p.going)}</p>}
-      </section>
+      <Ticket p={p} me={me || f} status={st} />
+      {p.going?.n > 0 && <p className="pr-going pr-tk-going">{goingLine(p.going)}</p>}
+      <div className="pr-tk-actions">
+        {p.date && <a className="ghost-btn pr-light" href={googleCalendarUrl(p)} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>}
+        {p.date && <button className="ghost-btn pr-light" onClick={() => downloadIcs(p)}>Apple / Outlook calendar</button>}
+        {p.map && <a className="ghost-btn pr-light" href={p.map} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>}
+      </div>
 
       <section>
         <h3>What’s on the menu</h3>
@@ -407,6 +393,8 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
   const [confirm, setConfirm] = useState(null)
   const [toast, setToast] = useState('')
   const [busy, setBusy] = useState(false)
+  // The invite card as a picture, made in the background so "Send on WhatsApp" can attach it
+  const [cardImg, setCardImg] = useState(null)
   const c = p.agg.count
   const others = p.guests.filter((g) => !g.host)
   const waiting = p.open ? [] : p.list.filter((x) => !x.taken).map((x) => x.n)
@@ -415,7 +403,11 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
   const flash = (msg) => { setToast(msg); setTimeout(() => setToast(''), 2400) }
   const copy = async (text, done) => flash((await copyText(text)) ? done : 'Could not copy here. Use Send on WhatsApp instead.')
   // On a computer the message is copied as well, in case WhatsApp isn't set up there
-  const whatsapp = (text) => { if (sendWhatsApp({ text }) === 'opened-copied') flash('Message copied too. If WhatsApp doesn’t open, paste it in any chat.') }
+  const whatsapp = (text, blob) => {
+    const how = sendWhatsApp({ text, blob, name: 'housebarty-invite.png' })
+    if (how === 'opened-copied') flash('Message copied too. If WhatsApp doesn’t open, paste it in any chat.')
+    if (how === 'copied-too') flash('Message copied too. If only the card arrives, paste it as the caption.')
+  }
 
   async function run(fn, done) {
     setBusy(true)
@@ -439,19 +431,26 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
 
   return (
     <div className="pl-result">
-      <p className="pl-hi">{fresh ? 'हो गया!' : occasionSticker(p)}</p>
+      <p className="pl-hi">{fresh ? 'हो गया!' : inviteSticker(p)}</p>
       <h2 className="pl-q">{fresh ? 'Your invite is ready.' : partyTitle(p)}</h2>
       <p className="pl-qsub">{fresh ? 'Send it to the group. The menu updates as people RSVP.' : facts(p).join(' · ')}</p>
 
       <section className="pr-share">
+        <CardPreview p={p} plan={plan} onImage={setCardImg} onOpen={() => onShare({ kind: 'invite', format: 'post' })} />
+        <div className="pr-share-side">
         {fresh && <span className="pr-title-card">{partyTitle(p)}</span>}
         {fresh && facts(p).length > 0 && <p className="pr-share-facts">{facts(p).join(' · ')}</p>}
         {room && <p className="pr-share-room">Room · {room.latin} · <i>{room.hindi}</i></p>}
+        <button type="button" className="pr-link pr-design" onClick={() => setEditing('design')}>Change the card design</button>
         <div className="pr-btns">
-          <button className="ss-btn wa" onClick={() => whatsapp(inviteText(p))}><WaIcon /> Send on WhatsApp</button>
+          <button className="ss-btn wa" onClick={() => whatsapp(inviteText(p), cardImg)}>
+            <WaIcon /> Send on WhatsApp
+            <small>{isPhone() && canShareFiles() ? (cardImg ? 'The card and the message together. Pick WhatsApp.' : 'Making the card…') : 'The link shows the card as its preview'}</small>
+          </button>
           <button className="ss-btn img" onClick={() => onShare({ kind: 'invite', format: 'post' })}>Share the invite card<small>WhatsApp, Insta story and more</small></button>
           <button className="ss-btn" onClick={() => copy(inviteText(p), 'Invite message copied. Paste it in any chat.')}>Copy invite message</button>
           <button className="ss-btn" onClick={() => copy(partyUrl(p.id), 'Invite link copied')}>Copy invite link</button>
+        </div>
         </div>
       </section>
 
@@ -555,7 +554,7 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
       </section>
 
       <AnimatePresence>
-        {editing && <EditDetails key="edit" p={p} onClose={() => setEditing(false)} onSave={async (body) => { if (await run(() => saveParty(p.id, hostKey, body), 'Saved. Guests see the update now.')) setEditing(false) }} busy={busy} />}
+        {editing && <EditDetails key="edit" p={p} plan={plan} design={editing === 'design'} onClose={() => setEditing(false)} onSave={async (body) => { if (await run(() => saveParty(p.id, hostKey, body), 'Saved. Guests see the update now.')) setEditing(false) }} busy={busy} />}
       </AnimatePresence>
 
       <AnimatePresence>
@@ -579,6 +578,42 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
 
       {toast && <motion.div className="toast pr-toast" role="status" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{toast}</motion.div>}
     </div>
+  )
+}
+
+// The host's invite card, small: tap it for the share sheet. It is also turned into a picture in
+// the background, so "Send on WhatsApp" can attach it on phones.
+function CardPreview({ p, plan, onImage, onOpen }) {
+  const box = useRef(null)
+  const card = useRef(null)
+  const [scale, setScale] = useState(0.2)
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const fit = () => el.clientWidth && setScale(el.clientWidth / 1080)
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const look = JSON.stringify([p.theme, p.name, p.occasion, p.title, p.date, p.time, p.where, p.booze, p.menuOut, (plan?.menu || plan?.drinks || []).slice(0, 3).map((d) => d.id)])
+  useEffect(() => {
+    let live = true
+    onImage(null)
+    const t = setTimeout(async () => {
+      try {
+        const b = await cardBlob(card.current, 1080, 1350)
+        if (live && b) onImage(b)
+      } catch { /* the share sheet can still make it */ }
+    }, 600)
+    return () => { live = false; clearTimeout(t) }
+  }, [look])
+  return (
+    <button type="button" className="pr-cardprev" ref={box} onClick={onOpen} aria-label="Your invite card. Open the share options" style={{ height: 1350 * scale }}>
+      <span style={{ transform: `scale(${scale})` }}>
+        <ShareCard ref={card} kind="invite" party={p} plan={plan} format="post" />
+      </span>
+    </button>
   )
 }
 
@@ -667,8 +702,8 @@ function Menu({ p, plan, onOpenDrink }) {
 }
 
 // Every field from the invite screens, on one page
-function EditDetails({ p, busy, onSave, onClose }) {
-  const [d, setD] = useState({ name: p.name, occasion: p.occasion, title: p.title, date: toDmy(p.date), time: p.time, where: p.where, map: p.map || '', ask: { ...p.ask }, open: p.open, list: (p.list || []).map((x) => x.n), showNames: p.showNames })
+function EditDetails({ p, plan, design, busy, onSave, onClose }) {
+  const [d, setD] = useState({ theme: themeOf(p), name: p.name, occasion: p.occasion, title: p.title, date: toDmy(p.date), time: p.time, where: p.where, map: p.map || '', ask: { ...p.ask }, open: p.open, list: (p.list || []).map((x) => x.n), showNames: p.showNames })
   const set = (patch) => setD((x) => ({ ...x, ...patch }))
   const nameOk = hasLetter(cleanText(d.name, LIMITS.name))
   const mapBad = cleanMap(d.map) === null
@@ -681,6 +716,7 @@ function EditDetails({ p, busy, onSave, onClose }) {
         <button className="close pl-close" onClick={onClose} aria-label="Close">✕</button>
       </div>
       <div className="pl-wrap">
+        {design && <><h3 className="pl-sub pr-design-h">Invite card</h3><ThemePicker party={{ ...p, ...d, date: dateYmd || '' }} value={d.theme} onChange={(theme) => set({ theme })} /></>}
         <div className="pr-form">
           <Field label="Your name" value={d.name} max={LIMITS.name} onChange={(v) => set({ name: v })} error={nameOk ? '' : 'Add a name so friends know whose party it is.'} />
           <Field label="What’s the occasion?" optional value={d.occasion} placeholder="e.g. birthday, NYE" max={LIMITS.occasion} onChange={(v) => set({ occasion: v })} />
@@ -702,6 +738,7 @@ function EditDetails({ p, busy, onSave, onClose }) {
           <button className={`pl-opt ${!d.open ? 'on' : ''}`} aria-pressed={!d.open} onClick={() => set({ open: false })}><b>Only my guest list</b><small>You add the names. Nobody else can join.</small></button>
         </div>
         {!d.open && <NamesBox names={d.list} onChange={(list) => set({ list })} />}
+        {!design && <><h3 className="pl-sub">Invite card</h3><ThemePicker party={{ ...p, ...d, date: dateYmd || '' }} value={d.theme} onChange={(theme) => set({ theme })} /></>}
       </div>
       <div className="pl-nav">
         <button className="ghost-btn" onClick={onClose}>Cancel</button>

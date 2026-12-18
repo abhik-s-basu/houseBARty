@@ -6,7 +6,7 @@ export const SPECIALS = [
     id: 'christmas',
     word: 'क्रिसमस',
     title: 'Christmas special',
-    sub: 'Five drinks for the 25th: plum cake in a glass, eggnog that met kheer, and a red bubbly that takes a minute.',
+    sub: 'Six drinks for the 25th: plum cake in a glass, eggnog that met kheer, a red bubbly that takes a minute and a big pot of mulled wine.',
     from: '12-01',
     to: '01-06',
     countdown: '12-25',
@@ -16,6 +16,7 @@ export const SPECIALS = [
       { id: 'poinsettia', note: 'Red bubbly, ready in a minute' },
       { id: 'gingerbread-gur-white-russian', note: 'Gingerbread, made with gur' },
       { id: 'hot-buttered-rum', note: 'Warm, buttery and spiced' },
+      { id: 'mulled-wine', note: 'The party classic, in a big pot' },
     ],
   },
 ]
