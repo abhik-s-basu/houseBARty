@@ -19,6 +19,10 @@ import {
   cleanText, cleanMap, hasLetter, validDate, validTime, addDays, deleteDay,
   partyTitle, factsLine, firstName,
 } from '../../src/lib/partyRules.js'
+import { cleanMenu, guestMenu } from '../../src/lib/partyMenu.js'
+import catalog from '../../src/data/catalog/drinks.json' with { type: 'json' }
+
+const DRINK_IDS = new Set(catalog.drinks.map((d) => d.id))
 
 const KEY_ABC = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const MAX_BODY = 8000
@@ -124,6 +128,10 @@ function details(b, base, { fresh, now }) {
   if ('closed' in b) out.closed = !!b.closed
   // The menu follows every RSVP, so guests only see it once the host says it's settled
   if ('menuOut' in b) out.menuOut = !!b.menuOut
+  // The host's final menu: catalog drinks and their own creations (src/lib/partyMenu.js)
+  if ('menu' in b) {
+    try { out.menu = cleanMenu(b.menu, DRINK_IDS) } catch { throw new Halt(400, 'menu') }
+  }
   if (!out.open && !out.list.length) throw new Halt(400, 'list')
   return out
 }
@@ -219,6 +227,7 @@ function view(p, { me = null, host = false } = {}) {
   const out = {
     id: p.id, name: p.name, occasion: p.occasion, title: p.title, date: p.date, time: p.time, where: p.where,
     hasMap: !!p.map, theme: p.theme || 'house', offer: p.offer || [], booze: p.booze, plan: p.plan, ask: p.ask, open: p.open, closed: p.closed, showNames: p.showNames, menuOut: !!p.menuOut,
+    menu: host ? p.menu || null : p.menuOut ? guestMenu(p.menu) : null,
     agg: totals(p),
   }
   if (!p.open) {

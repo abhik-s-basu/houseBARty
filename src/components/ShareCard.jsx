@@ -263,6 +263,56 @@ function InviteCard({ party, plan, format, going }) {
   )
 }
 
+// ---------- the host's party menu ----------
+
+function MenuCard({ party, plan, format }) {
+  const theme = themeOf(party)
+  const drinks = (plan?.menu || []).slice(0, 8)
+  const story = format === 'story'
+  const n = drinks.length
+  const title = partyTitle(party)
+  const facts = [fmtDate(party.date), fmtTime(party.time)].filter(Boolean).join(' · ')
+  // Rows grow when there are fewer drinks; two columns once there are more than four
+  const two = n > 4
+  const art = story ? (two ? 190 : n > 2 ? 230 : 280) : (two ? 150 : n > 2 ? 190 : 240)
+  const nameSize = story ? (two ? 46 : 62) : (two ? 38 : 54)
+  return (
+    <>
+      <ThemeDeco theme={theme} year={theme === 'newyear' ? nyYear(party?.date) : null} />
+      <header className="sc-top">
+        <Wordmark />
+        {facts && <span className="sc-meta">{facts}</span>}
+      </header>
+      <div className="sc-mn-head">
+        <Sticker text="आज का मेन्यू" />
+        <p className="sc-pre">Tonight’s bar menu</p>
+        <h1 className="sc-name" style={{ fontSize: title.length > 30 ? (story ? 84 : 72) : story ? 104 : 90 }}>{title}</h1>
+      </div>
+      <ol className={`sc-mn${two ? ' two' : ''}`} style={{ '--art': `${art}px`, '--nm': `${nameSize}px` }}>
+        {drinks.map((d, k) => (
+          <li key={`${d.id}-${k}`}>
+            <Art drink={d} size={art} />
+            <span className="sc-mn-copy">
+              <b>{d.name}</b>
+              <small>{d.own ? (d.names.length ? d.names.slice(0, 3).join(' · ') : 'House special') : spiritLine(d)}</small>
+              {d.own && <i>House special</i>}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <footer className="sc-foot">
+        <span className="sc-url">{typeof location === 'undefined' ? 'housebarty.com' : location.host}</span>
+        <span className="sc-foot-end">Cheers →</span>
+      </footer>
+    </>
+  )
+}
+
+// "Gin · Lime · Tonic": the first few things in a catalog drink, for the menu card
+const spiritLine = (d) => d.ingredients
+  .filter(([id]) => id !== 'ice' && !INGREDIENTS[id]?.optional)
+  .slice(0, 3).map(([id]) => INGREDIENTS[id].name).join(' · ')
+
 // ---------- the site itself (link preview for the home page) ----------
 
 function HomeCard() {
@@ -285,11 +335,12 @@ const ShareCard = forwardRef(function ShareCard({ kind, drink, plan, party, form
   const { w, h } = FORMATS[format]
   const accent = kind === 'drink' ? drink.color : '#FF3D8B'
   return (
-    <div ref={ref} className={`sc sc-${format} sc-${kind}${kind === 'invite' || kind === 'going' ? ` th-${themeOf(party)}` : ''}`} style={{ width: w, height: h, '--accent': accent }}>
+    <div ref={ref} className={`sc sc-${format} sc-${kind}${kind === 'invite' || kind === 'going' || kind === 'partymenu' ? ` th-${themeOf(party)}` : ''}`} style={{ width: w, height: h, '--accent': accent }}>
       <span className="sc-glow" aria-hidden="true" />
       {kind === 'drink' && <DrinkCard drink={drink} format={format} />}
       {kind === 'plan' && <PlanCard plan={plan} format={format} />}
       {kind === 'home' && <HomeCard />}
+      {kind === 'partymenu' && <MenuCard party={party} plan={plan} format={format} />}
       {(kind === 'invite' || kind === 'going') && <InviteCard party={party} plan={plan} format={format} going={kind === 'going'} />}
     </div>
   )

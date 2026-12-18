@@ -44,6 +44,8 @@ export const errorText = (e) => ({
   map: 'That’s not a Google Maps link.',
   date_past: 'That date’s gone. Pick today or later.',
   list: 'Add at least one name, or pick Anyone with the link.',
+  menu: 'Something on the menu didn’t look right. Check the names and try again.',
+  too_big: 'That’s a lot of words. Shorten the recipes a little and try again.',
 }[e?.code] || 'Didn’t go through. Check your internet and try again.')
 
 // ---------- what this phone remembers (no login anywhere) ----------
@@ -153,6 +155,16 @@ export function inviteText(p) {
     p.booze === 'byob' && '🍾 BYOB, bring your favourite bottle',
   ].filter(Boolean)
   return [`🎉 You're invited to *${partyTitle(p)}*!`, '', ...facts, '', 'Tap to RSVP 👇', partyUrl(p.id), '', 'Aana zaroor! 🥳'].join('\n')
+}
+
+// The final menu, for the group chat. Drinks of the host's own get what's in them, in brackets.
+export function menuText(p, drinks) {
+  const lines = drinks.map((d) => `• *${d.name}*${d.own && d.names.length ? ` (${d.names.slice(0, 4).join(', ').toLowerCase()})` : ''}`)
+  return [
+    `🍸 The menu for *${partyTitle(p)}*`, '', ...lines, '',
+    ...(when(p) ? [`📅 ${when(p)}`] : []),
+    'Details and RSVP 👇', partyUrl(p.id), '', 'Cheers! 🥂',
+  ].join('\n')
 }
 
 export function reminderText(p) {

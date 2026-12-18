@@ -44,6 +44,17 @@ A party room (`/p/<party-id>`) comes with an invite card in one of nine designs,
 - The host picks which spirits guests can choose from (`offer`, default gin, vodka, rum, whisky, wine and beer). Guests see only those, and the server drops anything else a guest sends (`cleanGuest` in `netlify/lib/party-core.mjs`). Older parties with no `offer` show every spirit.
 - Guests who RSVP get confetti in the design's colours and a ticket (`src/components/Ticket.jsx`) with their name, the details and a stamp.
 
+### Party menu
+
+Once RSVPs are in, the host makes the final menu (`src/components/PartyMenu.jsx`). It comes to the top of the host's page when RSVPs are closed.
+
+- **From our bar**: search all drinks, or pick from those suggested by the RSVPs. It starts with the suggested four.
+- **Add your own**: a name and, optionally, what goes in it. `readRecipe` in `src/lib/partyMenu.js` reads the words (spirits, mixers, garnish, rims, colour words such as *blue curacao*) and draws the drink with `PourStage`. The host can change the glass, colour and garnish.
+- Up to 8 drinks. The first three go on the invite card.
+- **Save and share** opens the menu picture: a post or a story in the party's invite design. The WhatsApp message lists the drinks.
+- The server stores the menu as a list: catalog ids, plus `{n, t, g, c, i, x, r}` for the host's own drinks, checked by `cleanMenu`. Guests get the menu only while **Show guests the menu** is on, and never the host's recipe text (`t`).
+- **Use the suggested menu instead** clears it, and the menu follows the RSVPs again.
+
 ### Booze counter
 
 **Booze counter** in the header (or `/#counter`) opens `src/components/BoozeCounter.jsx`: tap a tile for every beer, peg, cocktail, shot or wine, and for water, which is not counted as a drink. Each tap is timestamped and kept on the phone only (`localStorage` key `hb-night`); nothing goes to a server. The counter shows the total, time out and pace, and suggests water after 4 drinks in an hour with none. A count older than 12 hours offers to share it or start a new night.

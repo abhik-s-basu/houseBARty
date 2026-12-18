@@ -11,6 +11,8 @@ import ThemePicker from './ThemePicker.jsx'
 import Ticket from './Ticket.jsx'
 import { FeedbackButton } from './Feedback.jsx'
 import { Tile, Tips, names } from './Planner.jsx'
+import { FinalMenu, MenuBuilder, MenuTile } from './PartyMenu.jsx'
+import { menuDrinks } from '../lib/partyMenu.js'
 import { Field, Label, Switch, Chip, DrinkPrefs, NamesBox, DatePick, SpiritOffer, flip } from './PartyBits.jsx'
 import { DRINKS, CREW } from '../data/drinks.js'
 import { INGREDIENTS, WHERE } from '../data/ingredients.js'
@@ -22,7 +24,7 @@ import {
   loadParty, saveParty, deleteParty, sendRsvp, changeRsvp, removeGuest, errorText,
   hostKeyFor, rememberHost, guestFor, rememberGuest, forgetParty,
   partyUrl, hostUrl, roomPlan, goingLine, arriveText,
-  inviteText, reminderText, hostLinkText, goingText, sorryText, googleCalendarUrl, downloadIcs,
+  inviteText, menuText, reminderText, hostLinkText, goingText, sorryText, googleCalendarUrl, downloadIcs,
 } from '../lib/party.js'
 import {
   LIMITS, GUEST_SPIRITS, BRING, offerOf, ARRIVE, cleanText, cleanMap, hasLetter, validTime,
@@ -86,7 +88,14 @@ export default function PartyRoom({ id }) {
   useEffect(() => { if (fresh && state === 'ok') celebrate(themeOf(party)) }, [fresh, state])
 
   const room = roomName(id)
-  const plan = useMemo(() => (party ? roomPlan(party) : null), [party])
+  // The menu RSVPs suggest (auto), and the host's own pick once they've made one (final).
+  // plan.menu is whichever guests see, so the invite card and the guest page follow it.
+  const plan = useMemo(() => {
+    if (!party) return null
+    const p = roomPlan(party)
+    const final = menuDrinks(party.menu, DRINKS)
+    return { ...p, auto: p.menu, final, menu: final || p.menu }
+  }, [party])
   const open = DRINKS.find((d) => d.id === openId)
   const crew = { ...CREW.find((c) => c.id === crewId), options: CREW }
 
@@ -137,13 +146,15 @@ export default function PartyRoom({ id }) {
             party={party}
             plan={plan}
             startFormat={share.format}
-            title={share.kind === 'invite' ? 'the invite' : 'that you’re going'}
-            text={share.kind === 'invite' ? inviteText(party) : goingText(party)}
-            url={share.kind === 'invite' ? partyUrl(party.id) : location.origin}
-            fileName={`housebarty-${share.kind}`}
+            title={share.kind === 'invite' ? 'the invite' : share.kind === 'partymenu' ? 'the menu' : 'that you’re going'}
+            text={share.kind === 'invite' ? inviteText(party) : share.kind === 'partymenu' ? menuText(party, plan.menu) : goingText(party)}
+            url={share.kind === 'going' ? location.origin : partyUrl(party.id)}
+            fileName={share.kind === 'partymenu' ? 'housebarty-menu' : `housebarty-${share.kind}`}
             note={share.kind === 'invite'
               ? <>The WhatsApp message carries the date, the place and the RSVP link. For Instagram, pick <b>Insta story</b>, share the image, then add a <b>link sticker</b> with your invite link.</>
-              : <>Pick <b>Insta story</b>, share the image and post it from Instagram.</>}
+              : share.kind === 'partymenu'
+                ? <>WhatsApp gets the menu picture with the drinks listed in the message. For Instagram, pick <b>Insta story</b> and share the image.</>
+                : <>Pick <b>Insta story</b>, share the image and post it from Instagram.</>}
             onClose={() => setShare(null)}
           />
         )}
@@ -356,7 +367,7 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
       <section>
         <h3>What’s on the menu</h3>
         {p.menuOut && plan.menu.length > 0
-          ? <ul className="pt-grid">{plan.menu.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
+          ? <ul className="pt-grid">{plan.menu.map((d) => <MenuTile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
           : <p className="pl-lede">The menu’s still brewing. {firstName(p.name)} will share it once the guest list settles, so check back closer to the party.</p>}
       </section>
 
@@ -389,6 +400,7 @@ function Loop() {
 
 function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink }) {
   const [editing, setEditing] = useState(false)
+  const [building, setBuilding] = useState(false)
   const [mine, setMine] = useState(null)
   const [confirm, setConfirm] = useState(null)
   const [toast, setToast] = useState('')
@@ -429,6 +441,15 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
     if (ok) { forgetParty(p.id); location.assign('/') }
   }
 
+  const finalMenu = (
+    <FinalMenu
+      p={p} plan={plan} busy={busy} onOpenDrink={onOpenDrink}
+      onBuild={() => setBuilding(true)}
+      onShare={() => onShare({ kind: 'partymenu', format: 'post' })}
+      onClear={() => run(() => saveParty(p.id, hostKey, { menu: null }), 'Back to the suggested menu')}
+    />
+  )
+
   return (
     <div className="pl-result">
       <p className="pl-hi">{fresh ? 'हो गया!' : inviteSticker(p)}</p>
@@ -453,6 +474,8 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
         </div>
         </div>
       </section>
+
+      {(p.closed || plan.final) && finalMenu}
 
       <section className="pr-hostlink">
         <h3>Save your host link</h3>
@@ -529,12 +552,20 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
         </section>
       )}
 
+      {!(p.closed || plan.final) && finalMenu}
+
       <Menu p={p} plan={plan} onOpenDrink={onOpenDrink} />
 
       <section className="pr-settings">
         <h3>Party settings</h3>
         <div className="pr-switches">
-          <Switch label="Close RSVPs" note="Guests see “RSVPs are closed”." on={p.closed} onChange={(v) => run(() => saveParty(p.id, hostKey, { closed: v }), v ? 'RSVPs closed' : 'RSVPs open again')} />
+          <Switch
+            label="Close RSVPs" note="Guests see “RSVPs are closed”." on={p.closed}
+            onChange={async (v) => {
+              const ok = await run(() => saveParty(p.id, hostKey, { closed: v }), v ? (plan.final ? 'RSVPs closed' : 'RSVPs closed. Now set the menu.') : 'RSVPs open again')
+              if (ok && v && !plan.final) setTimeout(() => document.getElementById('pr-final')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120)
+            }}
+          />
           <Switch label="Show guests the menu" note="Off until you’ve settled it. Till then guests see “The menu’s still brewing”." on={!!p.menuOut} onChange={(v) => run(() => saveParty(p.id, hostKey, { menuOut: v }), v ? 'Guests can see the menu' : 'Menu hidden from guests')} />
           <Switch label="Show who’s coming to guests" note="First names only." on={p.showNames} onChange={(v) => run(() => saveParty(p.id, hostKey, { showNames: v }), 'Saved')} />
         </div>
@@ -552,6 +583,20 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
         </p>
         <p className="pr-helper">This party is deleted automatically on {fmtDate(p.deleteOn, { year: true })}.</p>
       </section>
+
+      <AnimatePresence>
+        {building && (
+          <MenuBuilder
+            key="menu" p={p} plan={plan} busy={busy} onOpenDrink={onOpenDrink} onClose={() => setBuilding(false)}
+            onSave={async (body) => {
+              if (await run(() => saveParty(p.id, hostKey, body), body.menuOut ? 'Menu saved. Guests can see it.' : 'Menu saved')) {
+                setBuilding(false)
+                setTimeout(() => onShare({ kind: 'partymenu', format: 'post' }), 250)
+              }
+            }}
+          />
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {editing && <EditDetails key="edit" p={p} plan={plan} design={editing === 'design'} onClose={() => setEditing(false)} onSave={async (body) => { if (await run(() => saveParty(p.id, hostKey, body), 'Saved. Guests see the update now.')) setEditing(false) }} busy={busy} />}
@@ -596,7 +641,7 @@ function CardPreview({ p, plan, onImage, onOpen }) {
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const look = JSON.stringify([p.theme, p.name, p.occasion, p.title, p.date, p.time, p.where, p.booze, p.menuOut, (plan?.menu || plan?.drinks || []).slice(0, 3).map((d) => d.id)])
+  const look = JSON.stringify([p.theme, p.name, p.occasion, p.title, p.date, p.time, p.where, p.booze, p.menuOut, (plan?.menu || plan?.drinks || []).slice(0, 3).map((d) => `${d.id}:${d.name}`)])
   useEffect(() => {
     let live = true
     onImage(null)
@@ -621,17 +666,17 @@ function CardPreview({ p, plan, onImage, onOpen }) {
 function Menu({ p, plan, onOpenDrink }) {
   const [allReady, setAllReady] = useState(false)
   const a = p.agg
-  const sized = `For ${plural(Math.max(1, a.drinkers), 'drinker')}, ${plural(plan.r, 'round')}. Updates with every RSVP. ${p.menuOut ? 'Guests can see it.' : 'Only you see it until you switch on “Show guests the menu” below.'}`
+  const sized = `For ${plural(Math.max(1, a.drinkers), 'drinker')}, ${plural(plan.r, 'round')}. Updates with every RSVP. ${plan.final ? 'Guests see your party menu, not this.' : p.menuOut ? 'Guests can see it.' : 'Only you see it until you switch on “Show guests the menu” below.'}`
   if (plan.m === 'have') {
     const { ready, almost, buy } = plan.inv
-    const onMenu = new Set(plan.menu.map((d) => d.id))
+    const onMenu = new Set(plan.auto.map((d) => d.id))
     const alsoReady = ready.filter(({ d }) => !onMenu.has(d.id))
     return (
       <>
         <section>
-          <h3>The menu <small>{sized}</small></h3>
-          {plan.menu.length > 0
-            ? <ul className="pt-grid">{plan.menu.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
+          <h3>{plan.final ? 'What the RSVPs suggest' : 'The menu'} <small>{sized}</small></h3>
+          {plan.auto.length > 0
+            ? <ul className="pt-grid">{plan.auto.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
             : <p className="pl-lede">{p.booze === 'byob' ? 'Nothing to pour yet. It fills in as guests say what they’re bringing.' : 'Almost there. A quick-app order sorts it.'}</p>}
         </section>
         {alsoReady.length > 0 && (
@@ -676,7 +721,7 @@ function Menu({ p, plan, onOpenDrink }) {
   return (
     <>
       <section>
-        <h3>The menu <small>{sized}</small></h3>
+        <h3>{plan.final ? 'What the RSVPs suggest' : 'The menu'} <small>{sized}</small></h3>
         {plan.drinks.length > 0
           ? <ul className="pt-grid">{plan.drinks.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
           : <p className="pl-lede">Nothing fits all of that yet. It fills in as people RSVP.</p>}
