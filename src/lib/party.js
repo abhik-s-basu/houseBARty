@@ -163,7 +163,7 @@ export function menuText(p, drinks) {
   return [
     `🍸 The menu for *${partyTitle(p)}*`, '', ...lines, '',
     ...(when(p) ? [`📅 ${when(p)}`] : []),
-    'Details and RSVP 👇', partyUrl(p.id), '', 'Cheers! 🥂',
+    'Tap the link and pick what you’re drinking 👇', partyUrl(p.id), '', 'Cheers! 🥂',
   ].join('\n')
 }
 

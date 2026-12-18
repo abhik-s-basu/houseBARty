@@ -19,7 +19,7 @@ import {
   cleanText, cleanMap, hasLetter, validDate, validTime, addDays, deleteDay,
   partyTitle, factsLine, firstName,
 } from '../../src/lib/partyRules.js'
-import { cleanMenu, guestMenu } from '../../src/lib/partyMenu.js'
+import { cleanMenu, guestMenu, menuKey, MENU_MAX } from '../../src/lib/partyMenu.js'
 import catalog from '../../src/data/catalog/drinks.json' with { type: 'json' }
 
 const DRINK_IDS = new Set(catalog.drinks.map((d) => d.id))
@@ -175,6 +175,8 @@ function cleanGuest(b, party, { host = false, fixedName = '' } = {}) {
     g.sp = g.nd ? [] : pick(b.sp, allowed, GUEST_SPIRITS.length)
     g.v = g.nd ? [] : pick(b.v, FLAVOURS, 6)
   }
+  // The drinks on the host's menu a guest is up for, once the menu is out
+  if (coming && party.menuOut && party.menu?.length) g.pk = pick(b.pk, party.menu.map(menuKey), MENU_MAX)
   if (coming && party.booze === 'byob' && !host) g.bring = pick(b.bring, BRING.map((x) => x[0]), 9)
   if (coming && party.ask.arrive && !host) {
     const a = String(b.arrive || '')
@@ -188,7 +190,7 @@ function cleanGuest(b, party, { host = false, fixedName = '' } = {}) {
 // Totals the menu is built from. No names, nothing that points at one person.
 function totals(p) {
   let people = 0, notDrinking = 0, beerOnly = 0, beer = 0
-  const spirits = {}, flavours = {}, bottles = new Set()
+  const spirits = {}, flavours = {}, picks = {}, bottles = new Set()
   const count = { in: 0, maybe: 0, out: 0, plus: 0 }
   for (const g of p.guests) {
     if (g.status === 'out') { count.out += 1; continue }
@@ -202,6 +204,7 @@ function totals(p) {
     for (const s of sp) if (s !== 'beer') spirits[s] = (spirits[s] || 0) + w
     for (const v of g.v || []) flavours[v] = (flavours[v] || 0) + w
     for (const id of g.bring || []) if (id !== 'unsure' && id !== 'beer') bottles.add(id)
+    for (const k of g.pk || []) picks[k] = (picks[k] || 0) + 1
   }
   const head = Math.ceil(people)
   const nd = Math.round(notDrinking)
@@ -212,7 +215,7 @@ function totals(p) {
     beer: Math.max(only, Math.ceil(beer)),
     beerOnly: only,
     drinkers: Math.max(0, head - nd - only),
-    spirits, flavours,
+    spirits, flavours, picks,
     bottles: [...bottles],
   }
 }
@@ -383,7 +386,7 @@ async function rsvpEdit(req, id, gid, ctx) {
     const row = asHost ? (isHost(req, p) ? p.guests[0] : null) : guestFrom(req, p)
     if (!row || row.gid !== gid) throw new Halt(403, 'not_yours')
     const g = cleanGuest(b, p, { host: asHost, fixedName: asHost ? p.name : p.open ? '' : row.name })
-    for (const k of ['sp', 'v', 'nd', 'any', 'bring', 'arrive']) delete row[k]
+    for (const k of ['sp', 'v', 'nd', 'any', 'bring', 'arrive', 'pk']) delete row[k]
     Object.assign(row, g, { at })
   }, (p) => p.guests.some((x) => x.gid === gid && x.at === at))
   return json(200, view(party, asHost ? { host: true } : { me: party.guests.find((x) => x.gid === gid) }))

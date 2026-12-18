@@ -20,8 +20,8 @@ const COMMON_GARNISH = ['lime', 'orange', 'mint', 'chilli', 'cherry', 'pineapple
 const COLOUR_NAMES = ['Mango', 'Sunset', 'Rose', 'Jamun', 'Red', 'Blue', 'Teal', 'Green', 'Cola', 'Clear']
 
 // A drink on the menu. Ours open the recipe; the host's own show what's in them.
-export function MenuTile({ d, onOpen }) {
-  if (!d.own) return <Tile d={d} onOpen={onOpen} />
+export function MenuTile({ d, onOpen, note }) {
+  if (!d.own) return <Tile d={d} note={note} onOpen={onOpen} />
   return (
     <li>
       <div className="pt pt-own" style={{ '--drink': d.color, '--drink2': d.color2 }}>
@@ -30,14 +30,47 @@ export function MenuTile({ d, onOpen }) {
           <b>{d.name}</b>
           <small>{d.line}</small>
           <span className="pt-spirit pt-house">House special</span>
+          {note && <span className="pt-need">{note}</span>}
         </span>
       </div>
     </li>
   )
 }
 
+// "Kabir, Meera + 2 are up for it", from the guests who picked this drink
+export function keenLine(d, guests) {
+  const who = guests.filter((g) => g.status !== 'out' && g.pk?.includes(d.key)).map((g) => (g.host ? 'You' : g.name.split(' ')[0]))
+  if (!who.length) return ''
+  const shown = who.slice(0, 2).join(', ')
+  return `${who.length > 2 ? `${shown} + ${who.length - 2}` : shown} ${who.length === 1 && who[0] !== 'You' ? 'is' : 'are'} up for it`
+}
+
+// For guests: the host's menu, tap the drinks you're up for
+export function PickMenu({ drinks, picked, onToggle, onOpen }) {
+  return (
+    <ul className="pt-grid pr-picks">
+      {drinks.map((d) => {
+        const on = picked.includes(d.key)
+        return (
+          <li key={d.key} className={on ? 'on' : ''}>
+            <button type="button" className="pr-pick" aria-pressed={on} onClick={() => onToggle(d.key)} style={{ '--drink': d.color, '--drink2': d.color2 }}>
+              <span className="pt-art"><PourStage drink={d} mode="static" /></span>
+              <span className="pt-body">
+                <b>{d.name}</b>
+                <small>{d.own ? d.line : `${d.level} · ${d.time} min`}</small>
+                <span className="pr-pick-say">{on ? '✓ Count me in' : 'I’m up for this'}</span>
+              </span>
+            </button>
+            {!d.own && <button type="button" className="pr-pick-recipe" onClick={() => onOpen(d.id)} aria-label={`Recipe for ${d.name}`}>Recipe</button>}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 // On the host's page: the menu they've set, or the nudge to set one
-export function FinalMenu({ p, plan, busy, onBuild, onShare, onClear, onOpenDrink }) {
+export function FinalMenu({ p, plan, guests = [], busy, onBuild, onShare, onClear, onOpenDrink }) {
   if (!plan.final) {
     return (
       <section id="pr-final" className={`pr-final-cta${p.closed ? ' hot' : ''}`}>
@@ -53,7 +86,8 @@ export function FinalMenu({ p, plan, busy, onBuild, onShare, onClear, onOpenDrin
   return (
     <section id="pr-final" className="pr-final">
       <h3>Your party menu <small>{p.menuOut ? 'Guests can see it' : 'Only you see it till you switch on “Show guests the menu”'}</small></h3>
-      <ul className="pt-grid">{plan.final.map((d) => <MenuTile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
+      {p.menuOut && <p className="pr-helper pr-keen">{keenSummary(plan.final, guests)}</p>}
+      <ul className="pt-grid">{plan.final.map((d) => <MenuTile key={d.id} d={d} note={keenLine(d, guests)} onOpen={onOpenDrink} />)}</ul>
       <div className="pr-btns pr-final-btns">
         <button className="ss-btn img" onClick={onShare}>Share the menu<small>A picture for WhatsApp and Insta</small></button>
         <button className="ss-btn" onClick={onBuild}>Change the menu</button>
@@ -61,6 +95,18 @@ export function FinalMenu({ p, plan, busy, onBuild, onShare, onClear, onOpenDrin
       </div>
     </section>
   )
+}
+
+// "6 of 9 guests have picked. Most wanted: Kokum Cooler (4)."
+function keenSummary(drinks, guests) {
+  const coming = guests.filter((g) => !g.host && g.status !== 'out')
+  const picked = coming.filter((g) => g.pk?.length)
+  if (!picked.length) return 'Guests can tap the drinks they’re up for. Send the menu to the group to get picks in.'
+  const count = (d) => guests.filter((g) => g.status !== 'out' && g.pk?.includes(d.key)).length
+  const most = Math.max(...drinks.map(count))
+  const top = drinks.filter((d) => count(d) === most).map((d) => d.name)
+  const names = top.length > 2 ? `${top.slice(0, 2).join(', ')} and ${top.length - 2} more` : top.join(' and ')
+  return `${picked.length} of ${coming.length} guests have picked. Most wanted: ${names} (${most}${top.length > 1 ? ' each' : ''}).`
 }
 
 const blankOwn = () => ({ n: '', t: '', g: 'highball', c: OWN_COLOURS[0][0], i: [], x: [], r: '' })

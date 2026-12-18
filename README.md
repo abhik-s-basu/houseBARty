@@ -53,6 +53,7 @@ Once RSVPs are in, the host makes the final menu (`src/components/PartyMenu.jsx`
 - Up to 8 drinks. The first three go on the invite card.
 - **Save and share** opens the menu picture: a post or a story in the party's invite design. The WhatsApp message lists the drinks.
 - The server stores the menu as a list: catalog ids, plus `{n, t, g, c, i, x, r}` for the host's own drinks, checked by `cleanMenu`. Guests get the menu only while **Show guests the menu** is on, and never the host's recipe text (`t`).
+- Once the menu is out, guests tap the drinks they're up for: on the party page (saved a moment after the last tap, even after RSVPs close) or while RSVPing. Picks are stored on the guest's RSVP as `pk` (catalog ids, or `own:<name>` for the host's own; `menuKey`), and anything not on the menu is dropped. The host sees who's up for each drink, the most wanted, and each guest's picks.
 - **Use the suggested menu instead** clears it, and the menu follows the RSVPs again.
 
 ### Booze counter

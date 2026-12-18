@@ -11,7 +11,7 @@ import ThemePicker from './ThemePicker.jsx'
 import Ticket from './Ticket.jsx'
 import { FeedbackButton } from './Feedback.jsx'
 import { Tile, Tips, names } from './Planner.jsx'
-import { FinalMenu, MenuBuilder, MenuTile } from './PartyMenu.jsx'
+import { FinalMenu, MenuBuilder, MenuTile, PickMenu, keenLine } from './PartyMenu.jsx'
 import { menuDrinks } from '../lib/partyMenu.js'
 import { Field, Label, Switch, Chip, DrinkPrefs, NamesBox, DatePick, SpiritOffer, flip } from './PartyBits.jsx'
 import { DRINKS, CREW } from '../data/drinks.js'
@@ -180,17 +180,39 @@ function facts(p) {
 function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
   const me = p.me
   const [step, setStep] = useState(me ? 'done' : 'invite')
-  const [f, setF] = useState(() => ({ status: '', name: '', plus: 0, sp: [], nd: false, any: false, v: [], bring: [], arrive: '', ...me }))
+  const [f, setF] = useState(() => ({ status: '', name: '', plus: 0, sp: [], nd: false, any: false, v: [], bring: [], arrive: '', pk: [], ...me }))
   const [pickTime, setPickTime] = useState(() => validTime(me?.arrive || ''))
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const set = (patch) => setF((x) => ({ ...x, ...patch }))
   const coming = f.status !== 'out'
-  const hasMore = coming && (p.ask.drinks || p.ask.arrive || p.booze === 'byob')
+  // Once the host's menu is out, guests tap the drinks they're up for
+  const picking = !!(p.menuOut && plan.final)
+  const hasMore = coming && (p.ask.drinks || p.ask.arrive || p.booze === 'byob' || picking)
+  const [picks, setPicks] = useState(() => me?.pk || [])
+  const [pickNote, setPickNote] = useState('')
+  const pickTimer = useRef(null)
+  // Picks on the party page save themselves, a moment after the last tap
+  function togglePick(key) {
+    const next = picks.includes(key) ? picks.filter((k) => k !== key) : [...picks, key]
+    setPicks(next)
+    setPickNote('Saving…')
+    clearTimeout(pickTimer.current)
+    pickTimer.current = setTimeout(async () => {
+      try {
+        onParty(await changeRsvp(p.id, me.gid, { guest: guestFor(p.id) }, { ...f, ...me, pk: next }))
+        setF((x) => ({ ...x, pk: next }))
+        setPickNote(`Saved. ${firstName(p.name)} can see it.`)
+      } catch (e) {
+        setPickNote(errorText(e))
+      }
+    }, 700)
+  }
   const nameOk = hasLetter(cleanText(f.name, LIMITS.name))
   const sameName = p.open && !me && p.going?.names.some((n) => n.toLowerCase() === firstName(cleanText(f.name, LIMITS.name)).toLowerCase())
 
   useEffect(() => { document.querySelector('.pr-page')?.scrollTo({ top: 0 }) }, [step])
+  useEffect(() => { if (step === 'done') setPicks(p.me?.pk || []) }, [step])
 
   async function send(extra = {}) {
     const body = { ...f, ...extra }
@@ -298,6 +320,15 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
         <h2 className="pl-q">A few quick ones</h2>
         <p className="pl-qsub">All optional. Skip any.</p>
         <div className="pr-form">
+          {picking && (
+            <div className="pr-block">
+              <Label optional>Which drinks are you up for?</Label>
+              <div className="pl-chipset">
+                {plan.final.map((d) => <Chip key={d.key} on={f.pk.includes(d.key)} onClick={() => set({ pk: flip(f.pk, d.key) })}>{d.name}</Chip>)}
+              </div>
+              <p className="pr-helper">Pick as many as you like. It helps {firstName(p.name)} know how much to make.</p>
+            </div>
+          )}
           {p.ask.drinks && <DrinkPrefs value={f} spirits={offerOf(p)} onChange={(v) => set(v)} />}
           {p.booze === 'byob' && (
             <div className="pr-block">
@@ -326,7 +357,7 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
         {err && <p className="pr-error pr-alert" role="alert">{err}</p>}
         <div className="pl-nav">
           <button className="ghost-btn" onClick={() => { setErr(''); setStep('name') }}>← Back</button>
-          <button className="ghost-btn" disabled={busy} onClick={() => send({ sp: [], nd: false, any: false, v: [], bring: [], arrive: '' })}>Skip all</button>
+          <button className="ghost-btn" disabled={busy} onClick={() => send({ sp: [], nd: false, any: false, v: [], bring: [], arrive: '', pk: [] })}>Skip all</button>
           <button className="big-btn pl-share" disabled={busy} onClick={() => send()}>{busy ? 'Sending…' : 'Send RSVP'}</button>
         </div>
       </>
@@ -364,12 +395,20 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
         {p.map && <a className="ghost-btn pr-light" href={p.map} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>}
       </div>
 
+      {picking && me ? (
+        <section>
+          <h3>What’s on the menu <small>Tap the ones you’re up for</small></h3>
+          <PickMenu drinks={plan.final} picked={picks} onToggle={togglePick} onOpen={onOpenDrink} />
+          <p className="pr-helper pr-pick-note" role="status">{pickNote || `${firstName(p.name)} sees how many people want each drink.`}</p>
+        </section>
+      ) : (
       <section>
         <h3>What’s on the menu</h3>
         {p.menuOut && plan.menu.length > 0
           ? <ul className="pt-grid">{plan.menu.map((d) => <MenuTile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
           : <p className="pl-lede">The menu’s still brewing. {firstName(p.name)} will share it once the guest list settles, so check back closer to the party.</p>}
       </section>
+      )}
 
       <section className="pr-row">
         {st === 'maybe' && <button className="big-btn" disabled={busy} onClick={() => send({ status: 'in' })}>I’m in now!</button>}
@@ -443,7 +482,7 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
 
   const finalMenu = (
     <FinalMenu
-      p={p} plan={plan} busy={busy} onOpenDrink={onOpenDrink}
+      p={p} plan={plan} busy={busy} onOpenDrink={onOpenDrink} guests={p.guests}
       onBuild={() => setBuilding(true)}
       onShare={() => onShare({ kind: 'partymenu', format: 'post' })}
       onClear={() => run(() => saveParty(p.id, hostKey, { menu: null }), 'Back to the suggested menu')}
@@ -514,6 +553,7 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
                   arriveText(g.arrive),
                   g.nd ? 'Not drinking tonight' : g.any ? 'Anything goes' : (g.sp || []).map((x) => label(GUEST_SPIRITS, x)).join(', '),
                   g.bring?.length > 0 && `Bringing: ${g.bring.map((x) => label(BRING, x).toLowerCase()).join(', ')}`,
+                  plan.final && g.pk?.length > 0 && `Up for: ${plan.final.filter((d) => g.pk.includes(d.key)).map((d) => d.name).join(', ')}`,
                 ].filter(Boolean).join(' · ') || (g.host ? 'Tell us what you’re drinking' : 'No extra details')}
               </small>
               {g.host

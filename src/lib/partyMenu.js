@@ -138,6 +138,9 @@ export function cleanMenu(list, drinkIds) {
   return out.length ? out : null
 }
 
+// A drink's key for guests' picks: the catalog id, or "own:" and the name for the host's own
+export const menuKey = (x) => (typeof x === 'string' ? x : `own:${x.n.toLowerCase()}`)
+
 // What guests get: the host's own words stay with the host
 export const guestMenu = (menu) => (menu ? menu.map((x) => (typeof x === 'string' ? x : { ...x, t: '' })) : null)
 
@@ -158,6 +161,7 @@ export function ownDrink(o, key = 0) {
   const names = (o.i || []).filter((id) => INGREDIENTS[id]).map((id) => INGREDIENTS[id].name)
   return {
     own: true,
+    key: o.n ? `own:${o.n.toLowerCase()}` : '',
     // The id carries the look, so the drawing (ice placement) refreshes as the host changes it
     id: `own-${key}-${o.g}-${o.c}-${(o.x || []).join('.')}-${o.r}`,
     name: o.n,
@@ -177,6 +181,6 @@ export function ownDrink(o, key = 0) {
 export function menuDrinks(menu, drinks) {
   if (!menu?.length) return null
   const byId = new Map(drinks.map((d) => [d.id, d]))
-  const out = menu.map((x, k) => (typeof x === 'string' ? byId.get(x) : ownDrink(x, k))).filter(Boolean)
+  const out = menu.map((x, k) => (typeof x === 'string' ? byId.has(x) && { ...byId.get(x), key: x } : ownDrink(x, k))).filter(Boolean)
   return out.length ? out : null
 }
