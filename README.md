@@ -44,6 +44,12 @@ A party room (`/p/<party-id>`) comes with an invite card in one of nine designs,
 - The host picks which spirits guests can choose from (`offer`, default gin, vodka, rum, whisky, wine and beer). Guests see only those, and the server drops anything else a guest sends (`cleanGuest` in `netlify/lib/party-core.mjs`). Older parties with no `offer` show every spirit.
 - Guests who RSVP get confetti in the design's colours and a ticket (`src/components/Ticket.jsx`) with their name, the details and a stamp.
 
+### Booze counter
+
+**Booze counter** in the header (or `/#counter`) opens `src/components/BoozeCounter.jsx`: tap a tile for every beer, peg, cocktail, shot or wine, and for water, which is not counted as a drink. Each tap is timestamped and kept on the phone only (`localStorage` key `hb-night`); nothing goes to a server. The counter shows the total, time out and pace, and suggests water after 4 drinks in an hour with none. A count older than 12 hours offers to share it or start a new night.
+
+**Done? Share my night** makes an image: a cocktail glass in outline (lime wheel, umbrella, cherry) with the drink count inside and a small houseBARty logo below. It comes as a see-through sticker to copy and paste on a story or photo, on the person's own photo (shrunk in the browser, never uploaded), or as a card in our colours, at 4:5 or 9:16.
+
 ## Search engines
 
 The build also writes `sitemap.xml`, `llms.txt` (a plain-text map for AI assistants) and a noindex `404.html`; `robots.txt` is in `public/`. After a deploy, `npm run indexnow` tells Bing, Yandex and the other IndexNow engines what changed. Google reads the sitemap submitted in Search Console.

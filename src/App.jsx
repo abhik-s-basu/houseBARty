@@ -7,6 +7,7 @@ import ShareSheet from './components/ShareSheet.jsx'
 import ShelfPicker from './components/ShelfPicker.jsx'
 import SpecialRibbon from './components/SpecialRibbon.jsx'
 import { FeedbackButton } from './components/Feedback.jsx'
+import BoozeCounter, { BoozeCounterButton } from './components/BoozeCounter.jsx'
 import { DRINKS, FLAVOR_AXES, CREW, SHELVES, shelfOf } from './data/drinks.js'
 import { INGREDIENTS, WHERE, SPIRITS } from './data/ingredients.js'
 import { LEVELS, filterDrinks, encodePlan, decodePlan, spiritLabel } from './lib/match.js'
@@ -26,9 +27,10 @@ const stored = (k, d) => {
   try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d }
 }
 
-// #plan, #plan-<code> or #<drink-id>
+// #plan, #plan-<code>, #counter or #<drink-id>
 function readHash() {
   const h = decodeURIComponent(location.hash.slice(1))
+  if (h === 'counter') return { counter: true }
   if (h === 'plan') return { planner: { initial: null } }
   if (h.startsWith('plan-')) return { planner: { initial: decodePlan(h.slice(5)) } }
   if (DRINKS.some((d) => d.id === h)) return { drink: h }
@@ -50,6 +52,7 @@ export default function App() {
   const [openId, setOpenId] = useState(first.drink || null)
   const [planner, setPlanner] = useState(first.planner || null)
   const [share, setShare] = useState(null)
+  const [counter, setCounter] = useState(!!first.counter)
   const [welcome, setWelcome] = useState(() => !stored('hb-welcomed', false) && !location.hash && !COLLECTION)
 
   useEffect(() => save('hb-crew', crewId), [crewId])
@@ -59,6 +62,7 @@ export default function App() {
       const r = readHash()
       setOpenId(r.drink || null)
       if (r.planner) setPlanner(r.planner)
+      if (r.counter) setCounter(true)
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
@@ -91,10 +95,7 @@ export default function App() {
         </a>
         <div className="top-actions">
           <FeedbackButton />
-          <button className="plan-btn" onClick={openPlanner}>
-            <span className="plan-dot" aria-hidden="true" />
-            Plan my party
-          </button>
+          <BoozeCounterButton onOpen={() => setCounter(true)} />
         </div>
       </header>
 
@@ -195,6 +196,10 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
+        {counter && <BoozeCounter onClose={() => { if (location.hash === '#counter') clearHash(); setCounter(false) }} />}
+      </AnimatePresence>
+
+      <AnimatePresence>
         {welcome && (
           <Welcome
             onYes={openPlanner}
@@ -226,7 +231,10 @@ function Hero({ onOpen, onPlan, collection }) {
 
 
         <div className="hero-cta">
-          <button className="big-btn" onClick={onPlan}>Help me plan a party</button>
+          <button className="big-btn plan-big" onClick={onPlan}>
+            <span className="plan-dot" aria-hidden="true" />
+            Help me plan a party
+          </button>
           {collection
             ? <a className="hero-browse" href="#picks">or see the {collection.drinks.length} picks ↓</a>
             : <a className="hero-browse" href="#menu">or browse all {DRINKS.length} drinks ↓</a>}
