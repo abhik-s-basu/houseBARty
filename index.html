@@ -26,6 +26,10 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Netlify Forms finds the feedback form here at deploy (the real one is drawn by src/components/Feedback.jsx) -->
+    <form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="kind" /><textarea name="message"></textarea><input name="email" /><input name="page" /><input name="bot-field" />
+    </form>
     <script type="module" src="/src/main.jsx"></script>
     <!-- Cloudflare Web Analytics (cookie-free). Its domains are allowed in the CSP in netlify.toml --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc444e4d87ea432c8822a2d672751e1f"}'></script><!-- End Cloudflare Web Analytics -->
   </body>

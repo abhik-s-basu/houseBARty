@@ -360,6 +360,42 @@ legend span { font-weight: 400; opacity: .7; font-size: .9rem; }
 .gate-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 
 
+/* ---------- feedback ---------- */
+.top-actions, .pr-bar-end { display: flex; align-items: center; gap: 10px; }
+.fb-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px;
+  color: var(--paper); font-weight: 700; background: transparent; white-space: nowrap;
+  border: 2px solid color-mix(in srgb, var(--paper) 50%, transparent); border-radius: 999px;
+}
+.fb-btn:hover { border-color: var(--paper); }
+.fb-btn.fb-icon { padding: 8px 11px; }
+.fb-btn.fb-icon .fb-label { display: none; }
+.fb-card { position: relative; color: var(--ink); text-align: left; font-weight: 400; width: min(520px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; }
+.fb-card form { display: grid; gap: 10px; }
+.fb-sub { opacity: .8; }
+.fb-x {
+  position: absolute; color: var(--ink); top: 14px; right: 14px; width: 40px; height: 40px; font-size: 1.6rem; line-height: 1;
+  background: #fff; border: 2.5px solid var(--ink); border-radius: 50%;
+}
+.fb-kinds { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; }
+.fb-kinds .fchip.on { --c: var(--mango); }
+.fb-field { display: grid; gap: 6px; font-weight: 700; }
+.fb-field small { font-weight: 500; opacity: .65; }
+.fb-field textarea, .fb-field input {
+  width: 100%; padding: 12px 14px; font: inherit; font-weight: 500; color: var(--ink); background: #fff; resize: vertical;
+  border: 2.5px solid var(--ink); border-radius: 16px;
+}
+.fb-field textarea:focus, .fb-field input:focus { outline: 3px solid var(--rani); outline-offset: 1px; }
+.fb-error { padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--rani) 18%, #fff); border: 2px solid var(--ink); font-weight: 600; }
+.fb-error a, .fb-card .gate-legal a { color: inherit; font-weight: 800; }
+.big-btn:disabled { opacity: .5; cursor: default; }
+@media (max-width: 560px) {
+  .fb-btn { padding: 8px 11px; }
+  .fb-btn .fb-label { display: none; }
+  .top-actions { gap: 8px; }
+  .fb-card { padding: 24px 20px; }
+}
+
 /* ---------- counter picker ---------- */
 .picker { margin-bottom: 26px; }
 .pk-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }

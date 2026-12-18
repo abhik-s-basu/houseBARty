@@ -6,6 +6,7 @@ import confetti from 'canvas-confetti'
 import PourStage from './PourStage.jsx'
 import DrinkSheet from './DrinkSheet.jsx'
 import ShareSheet, { WaIcon } from './ShareSheet.jsx'
+import { FeedbackButton } from './Feedback.jsx'
 import { Tile, Tips, names } from './Planner.jsx'
 import { Field, Label, Switch, Chip, DrinkPrefs, NamesBox, flip } from './PartyBits.jsx'
 import { DRINKS, CREW } from '../data/drinks.js'
@@ -92,7 +93,10 @@ export default function PartyRoom({ id }) {
     <div className="planner pr-page">
       <div className="pl-bar">
         <a className="wordmark pr-word" href="/">house<b>BAR</b>ty</a>
-        {room && <span className="pr-room" title={`Room ${room.latin}`}>Room · <i>{room.hindi}</i></span>}
+        <span className="pr-bar-end">
+          {room && <span className="pr-room" title={`Room ${room.latin}`}>Room · <i>{room.hindi}</i></span>}
+          <FeedbackButton className="fb-icon" />
+        </span>
       </div>
 
       <div className="pl-wrap">

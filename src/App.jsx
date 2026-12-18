@@ -5,6 +5,7 @@ import DrinkSheet from './components/DrinkSheet.jsx'
 import Planner from './components/Planner.jsx'
 import ShareSheet from './components/ShareSheet.jsx'
 import ShelfPicker from './components/ShelfPicker.jsx'
+import { FeedbackButton } from './components/Feedback.jsx'
 import { DRINKS, FLAVOR_AXES, CREW, SHELVES, shelfOf } from './data/drinks.js'
 import { INGREDIENTS, WHERE, SPIRITS } from './data/ingredients.js'
 import { LEVELS, filterDrinks, encodePlan, decodePlan, spiritLabel } from './lib/match.js'
@@ -84,10 +85,13 @@ export default function App() {
         <a className="wordmark" href={COLLECTION ? '/' : '#'} onClick={(e) => { if (COLLECTION) return; e.preventDefault(); closeDrink(); scrollTo({ top: 0, behavior: 'smooth' }) }}>
           house<b>BAR</b>ty
         </a>
-        <button className="plan-btn" onClick={openPlanner}>
-          <span className="plan-dot" aria-hidden="true" />
-          Plan my party
-        </button>
+        <div className="top-actions">
+          <FeedbackButton />
+          <button className="plan-btn" onClick={openPlanner}>
+            <span className="plan-dot" aria-hidden="true" />
+            Plan my party
+          </button>
+        </div>
       </header>
 
       <Hero crewId={crewId} setCrewId={setCrewId} onOpen={openDrink} onPlan={openPlanner} collection={COLLECTION} />

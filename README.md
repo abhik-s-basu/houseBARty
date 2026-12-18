@@ -39,6 +39,19 @@ The build also writes `sitemap.xml`, `llms.txt` (a plain-text map for AI assista
 
 Seasonal landing pages (`/christmas-cocktails/`, `/new-year-party-drinks/`) are defined in `src/data/collections.js`: headline, featured glass, picks and hosting tips. The app shows them with the home page layout, and the build writes their static page and FAQ structured data. Add a season by adding an entry there.
 
+## Feedback
+
+The **Feedback** button in the header (and on party pages) opens a short form that posts to
+Netlify Forms as the form `feedback` (kind, message, optional email, page). Netlify finds the form
+through the hidden copy in `index.html`. One-time setup in the Netlify dashboard:
+
+1. **Forms**: turn on form detection, then redeploy.
+2. **Forms > Submission notifications > Add notification > Email notification**: send submissions of
+   the `feedback` form to founders@housebarty.com.
+
+Submissions also stay listed under **Forms > feedback**. If a post fails, the form offers a
+ready-written email to founders@housebarty.com instead.
+
 ## Security
 
 `netlify.toml` sets the security headers, including a Content-Security-Policy that allows only this site's own scripts. If you add analytics or any outside script, add its domain there or it will be blocked. Never commit `.env`: anything in a `VITE_` variable ends up in the public JavaScript, so keep real secrets out of the front end entirely.
