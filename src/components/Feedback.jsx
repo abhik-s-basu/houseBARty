@@ -54,7 +54,10 @@ function FeedbackDialog({ onClose }) {
     if (!message.trim() || state === 'sending') return
     setState('sending')
     const body = new URLSearchParams({
-      'form-name': 'feedback', kind, message: message.trim().slice(0, MAX), email: email.trim(),
+      'form-name': 'feedback',
+      // Netlify uses `subject` as the notification email's subject line, and `email` as its Reply-To
+      subject: `houseBARty feedback: ${KINDS.find((k) => k[0] === kind)[1]}`,
+      kind, message: message.trim().slice(0, MAX), email: email.trim(),
       page: location.href, 'bot-field': bot,
     })
     try {

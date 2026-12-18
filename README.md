@@ -42,7 +42,8 @@ Seasonal landing pages (`/christmas-cocktails/`, `/new-year-party-drinks/`) are 
 ## Feedback
 
 The **Feedback** button in the header (and on party pages) opens a short form that posts to
-Netlify Forms as the form `feedback` (kind, message, optional email, page). Netlify finds the form
+Netlify Forms as the form `feedback` (subject, kind, message, optional email, page). Netlify uses
+`subject` as the notification email's subject and `email` as its Reply-To. Netlify finds the form
 through the hidden copy in `index.html`. One-time setup in the Netlify dashboard:
 
 1. **Forms**: turn on form detection, then redeploy.
