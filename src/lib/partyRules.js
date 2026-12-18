@@ -111,10 +111,13 @@ export const partyTitle = (p) => p.title || `${p.name}’s ${p.occasion ? `${p.o
 // The host's "My home" reads as "Asha’s place" to everyone else
 export const whereText = (p) => (/^my (home|place|house)$/i.test(p.where || '') ? `${p.name}’s place` : p.where || '')
 
-export const boozeLabel = (p) => (p.booze === 'byob' ? 'BYOB' : `Drinks on ${p.name}`)
+// Only a BYOB party says anything about drinks; any other party is just a party
+export const boozeLabel = (p) => (p.booze === 'byob' ? 'BYOB' : '')
+// "Party at Riya’s place", for the invite message and the link preview
+export const partyAt = (p) => (whereText(p) ? `Party at ${whereText(p)}` : '')
 
 // "Thu, 31 Dec · 9 pm · Bandra West · BYOB" with only the parts that were filled in
-export const factsLine = (p) => [fmtDate(p.date), fmtTime(p.time), whereText(p), boozeLabel(p)].filter(Boolean).join(' · ')
+export const factsLine = (p) => [fmtDate(p.date), fmtTime(p.time), partyAt(p), boozeLabel(p)].filter(Boolean).join(' · ')
 
 // The first word of a name, for "Riya, Kabir + 6 more are in"
 export const firstName = (name) => String(name || '').split(' ')[0]

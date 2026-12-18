@@ -36,7 +36,7 @@ Every drink has its own page at `d/<drink-id>/`, written by `npm run build` (see
 
 ### Party invites
 
-A party room (`/p/<party-id>`) comes with an invite card in one of six designs, picked while making the invite and changeable under **Edit details**: houseBARty, Christmas, New Year's Eve, Birthday, Disco night and Sundowner. The festive two come first from mid-November to early January. The designs live in `src/data/inviteThemes.js` (colours in `styles.css` under `.th-<id>`, drawings in `src/components/ThemeDeco.jsx`); the server only keeps the id (`THEMES` in `src/lib/partyRules.js`).
+A party room (`/p/<party-id>`) comes with an invite card in one of six designs, picked while making the invite and changeable under **Edit details**: houseBARty, Christmas, New Year's Eve, Birthday, Disco night and Sundowner (their stickers are in English). The festive two come first from mid-November to early January. The designs live in `src/data/inviteThemes.js` (colours in `styles.css` under `.th-<id>`, drawings in `src/components/ThemeDeco.jsx`); the server only keeps the id (`THEMES` in `src/lib/partyRules.js`).
 
 - On a phone, the host's **Send on WhatsApp** shares the card picture with the invite message as its caption. On a computer it sends the message, and the link's preview shows the design (`public/og/invite-<theme>.jpg`, made by `npm run og -- invite`, swapped in by `netlify/edge-functions/party-preview.js`).
 - Guests who RSVP get confetti in the design's colours and a ticket (`src/components/Ticket.jsx`) with their name, the details and a stamp.

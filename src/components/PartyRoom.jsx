@@ -26,7 +26,7 @@ import {
 } from '../lib/party.js'
 import {
   LIMITS, GUEST_SPIRITS, BRING, ARRIVE, cleanText, cleanMap, hasLetter, validTime,
-  partyTitle, whereText, fmtDate, fmtTime, boozeLabel, firstName, parseDmy, toDmy, typeDmy,
+  partyTitle, whereText, partyAt, fmtDate, fmtTime, boozeLabel, firstName, parseDmy, toDmy, typeDmy,
 } from '../lib/partyRules.js'
 
 
@@ -158,7 +158,7 @@ function facts(p) {
   return [
     fmtDate(p.date),
     fmtTime(p.time),
-    whereText(p),
+    partyAt(p),
     p.hasMap && !p.map && 'Map after you RSVP',
     boozeLabel(p),
   ].filter(Boolean)
@@ -207,7 +207,7 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
       <>
         <motion.div className={`pr-invite th-${themeOf(p)}`} initial={{ scale: 0.92, rotate: -2 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 16 }}>
           <ThemeDeco theme={themeOf(p)} year={themeOf(p) === 'newyear' ? nyYear(p.date) : null} />
-          <span className="sticker">{inviteSticker(p)}</span>
+          <span className={`sticker${/^[a-z]/i.test(inviteSticker(p)) ? ' latin' : ''}`}>{inviteSticker(p)}</span>
           <p className="pr-pre">You’re invited to</p>
           <h1>{partyTitle(p)}</h1>
           <ul className="pr-facts">{facts(p).map((x) => <li key={x}>{x}</li>)}</ul>

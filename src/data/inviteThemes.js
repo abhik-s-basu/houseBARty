@@ -12,27 +12,27 @@ export const INVITE_THEMES = {
     confetti: ['#FFB627', '#FF3D8B', '#1FBF75', '#3A5BFF', '#C7E23C'],
   },
   christmas: {
-    label: 'Christmas', note: 'Red ribbon, gold bow, snow', group: 'season', sticker: 'मेरी क्रिसमस!',
+    label: 'Christmas', note: 'Red ribbon, gold bow, snow', group: 'season', sticker: 'Merry Christmas!',
     picks: ['plum-cake-old-fashioned', 'poinsettia', 'hot-buttered-rum'],
     confetti: ['#D7263D', '#12603E', '#FFC94A', '#FFFFFF'], snow: true,
   },
   newyear: {
-    label: 'New Year’s Eve', note: 'Midnight blue, gold, fireworks', group: 'season', sticker: 'नया साल!',
+    label: 'New Year’s Eve', note: 'Midnight blue, gold, fireworks', group: 'season', sticker: 'Happy New Year!',
     picks: ['mimosa', 'filter-kaapi-espresso-martini', 'cosmopolitan'],
     confetti: ['#F5C542', '#FFE9A8', '#C9D2E8', '#FFFFFF'], stars: true,
   },
   birthday: {
-    label: 'Birthday', note: 'Balloons and sprinkles', group: 'any', sticker: 'हैप्पी बर्थडे!',
+    label: 'Birthday', note: 'Balloons and sprinkles', group: 'any', sticker: 'Happy birthday!',
     picks: ['gulab-gin-sour', 'orange-margarita-jelly-shots', 'kala-khatta-slush'],
     confetti: ['#FF3D8B', '#3A5BFF', '#FFB627', '#1FBF75', '#FFFFFF'],
   },
   disco: {
-    label: 'Disco night', note: 'Neon and a mirror ball', group: 'any', sticker: 'डिस्को!',
+    label: 'Disco night', note: 'Neon and a mirror ball', group: 'any', sticker: 'Disco night!',
     picks: ['aparajita-gnt', 'jaadu-gnt', 'cosmopolitan'],
     confetti: ['#FF2BD6', '#00E5FF', '#B8FF3C', '#FFFFFF'], stars: true,
   },
   sundowner: {
-    label: 'Sundowner', note: 'Terrace, sunset, chill', group: 'any', sticker: 'सनडाउनर!',
+    label: 'Sundowner', note: 'Terrace, sunset, chill', group: 'any', sticker: 'Sundowner',
     picks: ['aam-panna-mojito', 'mimosa-margarita', 'goa-mule'],
     confetti: ['#FF7A3D', '#FFB627', '#FF3D8B', '#7A2E8E'],
   },

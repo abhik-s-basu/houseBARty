@@ -6,7 +6,7 @@ import { scaled } from '../lib/amounts.js'
 import { SITE_URL } from '../lib/share.js'
 import { INVITE_THEMES, themeOf, inviteSticker } from '../data/inviteThemes.js'
 import ThemeDeco, { nyYear } from './ThemeDeco.jsx'
-import { partyTitle, whereText, fmtDate, fmtTime, boozeLabel } from '../lib/partyRules.js'
+import { partyTitle, partyAt, fmtDate, fmtTime, boozeLabel } from '../lib/partyRules.js'
 import { roomName } from '../data/roomWords.js'
 
 export const FORMATS = {
@@ -237,7 +237,7 @@ function InviteCard({ party, plan, format, going }) {
   const story = format === 'story'
   const title = partyTitle(party)
   const room = roomName(party.id)
-  const facts = [fmtDate(party.date), fmtTime(party.time), whereText(party), boozeLabel(party)].filter(Boolean)
+  const facts = [fmtDate(party.date), fmtTime(party.time), partyAt(party), boozeLabel(party)].filter(Boolean)
   const host = typeof location === 'undefined' ? 'housebarty.com' : location.host
   const me = going && party.me?.name ? party.me.name.split(' ')[0] : ''
   return (

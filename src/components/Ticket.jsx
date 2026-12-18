@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import ThemeDeco, { nyYear } from './ThemeDeco.jsx'
 import { themeOf, inviteSticker } from '../data/inviteThemes.js'
 import { roomName } from '../data/roomWords.js'
-import { partyTitle, whereText, fmtDate, fmtTime, boozeLabel } from '../lib/partyRules.js'
+import { partyTitle, whereText, fmtDate, fmtTime } from '../lib/partyRules.js'
 
 // A small stable number from a string, for the ticket number and the barcode
 const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7)
@@ -34,7 +34,7 @@ export default function Ticket({ p, me, status }) {
     ['Date', fmtDate(p.date) || 'To be announced'],
     ['Time', fmtTime(p.time) || 'Soon'],
     ['Where', whereText(p) || (p.map ? 'On the map' : 'Ask the host')],
-    ['Drinks', boozeLabel(p)],
+    p.booze === 'byob' ? ['Drinks', 'BYOB, bring a bottle'] : ['Host', p.name],
   ]
   const tilt = (e) => {
     if (e.pointerType !== 'mouse' || !ref.current) return
@@ -57,7 +57,7 @@ export default function Ticket({ p, me, status }) {
             <span className="tk-word">house<b>BAR</b>ty</span>
             <span className="tk-admit">Admit {admit}</span>
           </div>
-          <span className="sticker tk-sticker">{inviteSticker(p)}</span>
+          <span className={`sticker tk-sticker${/^[a-z]/i.test(inviteSticker(p)) ? ' latin' : ''}`}>{inviteSticker(p)}</span>
           <p className="tk-pre">{status === 'in' ? 'On the guest list' : 'Pencilled in'}</p>
           <p className="tk-name">{me?.name}</p>
           <p className="tk-party">{partyTitle(p)}</p>

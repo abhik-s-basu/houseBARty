@@ -2,7 +2,7 @@
 // hosts or has RSVPed to, turning RSVPs into a menu, and writing the messages people send.
 import { buildPlan, spiritsOf } from './match.js'
 import { download } from './share.js'
-import { partyTitle, whereText, fmtDate, fmtTime, boozeLabel, validTime } from './partyRules.js'
+import { partyTitle, whereText, partyAt, fmtDate, fmtTime, validTime } from './partyRules.js'
 
 // ---------- the API ----------
 
@@ -149,8 +149,8 @@ export function inviteText(p) {
   // A line is left out when its detail was never filled in
   const facts = [
     when(p) && `📅 ${when(p)}`,
-    whereText(p) && `📍 ${whereText(p)}`,
-    p.booze === 'byob' ? '🍾 BYOB, bring your favourite bottle' : `🍹 ${boozeLabel(p)}`,
+    partyAt(p) && `📍 ${partyAt(p)}`,
+    p.booze === 'byob' && '🍾 BYOB, bring your favourite bottle',
   ].filter(Boolean)
   return [`🎉 You're invited to *${partyTitle(p)}*!`, '', ...facts, '', 'Tap to RSVP 👇', partyUrl(p.id), '', 'Aana zaroor! 🥳'].join('\n')
 }
