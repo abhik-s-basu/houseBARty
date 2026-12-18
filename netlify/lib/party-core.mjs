@@ -118,6 +118,8 @@ function details(b, base, { fresh, now }) {
   if ('list' in b) out.list = cleanList(b.list)
   if ('showNames' in b) out.showNames = !!b.showNames
   if ('closed' in b) out.closed = !!b.closed
+  // The menu follows every RSVP, so guests only see it once the host says it's settled
+  if ('menuOut' in b) out.menuOut = !!b.menuOut
   if (!out.open && !out.list.length) throw new Halt(400, 'list')
   return out
 }
@@ -210,7 +212,7 @@ function view(p, { me = null, host = false } = {}) {
   const others = p.guests.filter((g) => !g.host && g.status === 'in')
   const out = {
     id: p.id, name: p.name, occasion: p.occasion, title: p.title, date: p.date, time: p.time, where: p.where,
-    hasMap: !!p.map, booze: p.booze, plan: p.plan, ask: p.ask, open: p.open, closed: p.closed, showNames: p.showNames,
+    hasMap: !!p.map, booze: p.booze, plan: p.plan, ask: p.ask, open: p.open, closed: p.closed, showNames: p.showNames, menuOut: !!p.menuOut,
     agg: totals(p),
   }
   if (!p.open) {
@@ -282,7 +284,7 @@ function guestFrom(req, p) {
 async function create(req, { store, ip, now }) {
   const b = await readBody(req)
   await bump(store, now, ip, 'create', PER_DAY.create)
-  const base = { occasion: '', title: '', date: '', time: '', where: '', map: '', ask: { drinks: true, arrive: true, plus: true }, open: true, list: [], showNames: true, closed: false }
+  const base = { occasion: '', title: '', date: '', time: '', where: '', map: '', ask: { drinks: true, arrive: true, plus: true }, open: true, list: [], showNames: true, closed: false, menuOut: false }
   const d = details(b, base, { fresh: true, now })
   const { booze, plan } = cleanPlan(b)
   const hostKey = rand(32, KEY_ABC)

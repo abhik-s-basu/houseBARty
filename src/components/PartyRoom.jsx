@@ -206,7 +206,7 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
           <h1>{partyTitle(p)}</h1>
           <ul className="pr-facts">{facts(p).map((x) => <li key={x}>{x}</li>)}</ul>
           {p.going?.n > 0 && <p className="pr-going">{goingLine(p.going)}</p>}
-          {plan.menu.length > 0 && (
+          {p.menuOut && plan.menu.length > 0 && (
             <div className="pr-glasses" aria-hidden="true">
               {plan.menu.slice(0, 3).map((d) => <span key={d.id} style={{ '--d2': d.color2 }}><PourStage drink={d} mode="static" /></span>)}
             </div>
@@ -365,9 +365,9 @@ function GuestPage({ p, plan, onParty, onShare, onOpenDrink }) {
 
       <section>
         <h3>What’s on the menu</h3>
-        {plan.menu.length > 0
+        {p.menuOut && plan.menu.length > 0
           ? <ul className="pt-grid">{plan.menu.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
-          : <p className="pl-lede">The menu’s still brewing. Check back closer to the party.</p>}
+          : <p className="pl-lede">The menu’s still brewing. {firstName(p.name)} will share it once the guest list settles, so check back closer to the party.</p>}
       </section>
 
       <section className="pr-row">
@@ -532,6 +532,7 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
         <h3>Party settings</h3>
         <div className="pr-switches">
           <Switch label="Close RSVPs" note="Guests see “RSVPs are closed”." on={p.closed} onChange={(v) => run(() => saveParty(p.id, hostKey, { closed: v }), v ? 'RSVPs closed' : 'RSVPs open again')} />
+          <Switch label="Show guests the menu" note="Off until you’ve settled it. Till then guests see “The menu’s still brewing”." on={!!p.menuOut} onChange={(v) => run(() => saveParty(p.id, hostKey, { menuOut: v }), v ? 'Guests can see the menu' : 'Menu hidden from guests')} />
           <Switch label="Show who’s coming to guests" note="First names only." on={p.showNames} onChange={(v) => run(() => saveParty(p.id, hostKey, { showNames: v }), 'Saved')} />
         </div>
         <div className="pr-block pr-gap">
@@ -581,7 +582,7 @@ function HostPage({ p, plan, hostKey, fresh, room, onParty, onShare, onOpenDrink
 function Menu({ p, plan, onOpenDrink }) {
   const [allReady, setAllReady] = useState(false)
   const a = p.agg
-  const sized = `For ${plural(Math.max(1, a.drinkers), 'drinker')}, ${plural(plan.r, 'round')}. Updates with every RSVP.`
+  const sized = `For ${plural(Math.max(1, a.drinkers), 'drinker')}, ${plural(plan.r, 'round')}. Updates with every RSVP. ${p.menuOut ? 'Guests can see it.' : 'Only you see it until you switch on “Show guests the menu” below.'}`
   if (plan.m === 'have') {
     const { ready, almost, buy } = plan.inv
     const onMenu = new Set(plan.menu.map((d) => d.id))

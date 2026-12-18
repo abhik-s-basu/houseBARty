@@ -211,7 +211,8 @@ function PlanCard({ plan, format }) {
 const INVITE_PICKS = ['minty-jamun-limonata', 'kala-khatta-slush', 'aam-panna-mojito']
 
 function InviteCard({ party, plan, format, going }) {
-  const menu = plan?.menu || plan?.drinks || []
+  // Real drinks only once the host has shared the menu; till then, three house favourites as decoration
+  const menu = party?.menuOut ? plan?.menu || plan?.drinks || [] : []
   const picks = menu.length >= 3 ? menu.slice(0, 3) : INVITE_PICKS.map((id) => DRINKS.find((d) => d.id === id))
   // The link preview for every party page: no names, the page's own title carries those
   if (format === 'og' || !party) {
