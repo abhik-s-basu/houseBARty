@@ -76,23 +76,6 @@ p { margin: 0; }
 }
 .lede { margin-top: 18px; font-size: 1.15rem; max-width: 46ch; color: color-mix(in srgb, var(--paper) 82%, transparent); }
 
-fieldset { border: 0; padding: 0; margin: 30px 0 0; min-width: 0; }
-legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; padding: 0; }
-legend span { font-weight: 400; opacity: .7; font-size: .9rem; }
-
-.crew-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 680px; }
-.crew-opts label {
-  position: relative; display: flex; flex-direction: column; gap: 2px;
-  padding: 12px 14px 14px; border-radius: 22px; cursor: pointer;
-  border: 2.5px solid color-mix(in srgb, var(--paper) 35%, transparent);
-  transition: transform .15s, background .15s;
-}
-.crew-opts input { position: absolute; opacity: 0; }
-.crew-opts label:has(input:focus-visible) { outline: 3px solid var(--rani); outline-offset: 3px; }
-.crew-n { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variation-settings: 'wdth' 80; }
-.crew-note { font-size: .85rem; opacity: .75; }
-.crew-opts label.on { background: var(--mango); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--rani); transform: translate(-2px, -2px); }
-.crew-opts label.on .crew-note { opacity: 1; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip {
@@ -952,12 +935,6 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
   .hero { padding: 18px 16px 36px; border-radius: 0 0 32px 32px; }
   .hero h1 { font-size: clamp(2.3rem, 11vw, 3rem); }
   .lede { font-size: 1rem; margin-top: 12px; }
-  fieldset { margin-top: 22px; }
-  legend { margin-bottom: 10px; }
-  .crew-opts { gap: 8px; grid-template-columns: repeat(2, 1fr); }
-  .crew-opts label { padding: 10px 12px; border-radius: 18px; min-height: 0; }
-  .crew-n { font-size: 1.6rem; }
-  .crew-note { font-size: .75rem; line-height: 1.25; }
   .chips { gap: 8px; }
   .chip { min-height: 44px; padding: 8px 14px 8px 10px; font-size: .95rem; }
   .hero-stage { max-width: 320px; }

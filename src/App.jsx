@@ -94,7 +94,7 @@ export default function App() {
         </div>
       </header>
 
-      <Hero crewId={crewId} setCrewId={setCrewId} onOpen={openDrink} onPlan={openPlanner} collection={COLLECTION} />
+      <Hero onOpen={openDrink} onPlan={openPlanner} collection={COLLECTION} />
 
       {COLLECTION && <CollectionPicks c={COLLECTION} onOpen={openDrink} />}
 
@@ -201,7 +201,7 @@ export default function App() {
   )
 }
 
-function Hero({ crewId, setCrewId, onOpen, onPlan, collection }) {
+function Hero({ onOpen, onPlan, collection }) {
   const reduce = useReducedMotion()
   const featured = (collection && DRINKS.find((d) => d.id === collection.featured)) || DRINKS[0]
   const n = featured.steps.length
@@ -219,18 +219,6 @@ function Hero({ crewId, setCrewId, onOpen, onPlan, collection }) {
         <h1>{collection ? collection.h1 : 'What are we pouring tonight?'}</h1>
         <p className="lede">{collection ? collection.lede : 'House-party cocktails you can make from a quick-commerce order and one trip to the liquor shop. No fancy bitters needed.'}</p>
 
-        <fieldset className="crew">
-          <legend>How many people?</legend>
-          <div className="crew-opts">
-            {CREW.map((c) => (
-              <label key={c.id} className={crewId === c.id ? 'on' : ''}>
-                <input type="radio" name="crew" value={c.id} checked={crewId === c.id} onChange={() => setCrewId(c.id)} />
-                <span className="crew-n">{c.label}</span>
-                <span className="crew-note">{c.note}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
 
         <div className="hero-cta">
           <button className="big-btn" onClick={onPlan}>Help me plan a party</button>
