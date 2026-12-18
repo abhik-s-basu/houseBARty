@@ -124,59 +124,77 @@ export function CocktailGlass({ n, h, line = '#fff', ink = '#fff', label = true 
   )
 }
 
-const Wordmark = () => <span className="sc-word">house<b>BAR</b>ty</span>
+const Wordmark = ({ size }) => <span className="sc-word" style={size ? { fontSize: size } : undefined}>house<b>BAR</b>ty</span>
 
-export const NightCard = forwardRef(function NightCard({ stats, look, size = 'post', photo }, ref) {
-  const { w, h } = look === 'sticker' ? STICKER : NIGHT_SIZES[size]
+// photo = { url, w, h } (the picture sets the canvas, at its own shape);
+// place = { x, y, s }: where the glass sits on it (fractions of the width and height) and how big
+export const NightCard = forwardRef(function NightCard({ stats, look, size = 'post', photo, place }, ref) {
+  const onPhoto = look === 'photo' && photo
+  const { w, h } = look === 'sticker' ? STICKER : onPhoto ? photo : NIGHT_SIZES[size]
+  const line = look === 'card' ? '#FFB627' : '#fff'
+  const ink = look === 'card' ? '#FFF0F7' : '#fff'
+  if (onPhoto) {
+    const glassH = Math.min(h, w * 1.3) * 0.5 * place.s
+    return (
+      <div ref={ref} className="nc nc-photo" style={{ width: w, height: h, backgroundImage: `url(${photo.url})` }}>
+        <div className="nc-place" style={{ left: place.x * w, top: place.y * h, gap: glassH * 0.03 }}>
+          <CocktailGlass n={stats.drinks} h={glassH} line={line} ink={ink} />
+          <Wordmark size={Math.max(18, glassH * 0.042)} />
+        </div>
+      </div>
+    )
+  }
   // The glass takes most of the space; the logo sits small underneath
   const fit = (share) => Math.min(h * share, (w * 0.84 * 520) / 400)
-  const glassH = look === 'sticker' ? 1060 : look === 'photo' ? fit(0.5) : fit(0.62)
+  const glassH = look === 'sticker' ? 1060 : fit(0.62)
   return (
-    <div
-      ref={ref}
-      className={`nc nc-${look}`}
-      style={{ width: w, height: h, backgroundImage: look === 'photo' && photo ? `url(${photo})` : undefined }}
-    >
-      {look === 'photo' && <span className="nc-shade" aria-hidden="true" />}
-      {look === 'photo' && !photo && <span className="nc-nophoto">Add a photo</span>}
-      <CocktailGlass n={stats.drinks} h={glassH} line={look === 'card' ? '#FFB627' : '#fff'} ink={look === 'card' ? '#FFF0F7' : '#fff'} />
+    <div ref={ref} className={`nc nc-${look}`} style={{ width: w, height: h }}>
+      {look === 'photo' && <span className="nc-nophoto">Add a photo</span>}
+      <CocktailGlass n={stats.drinks} h={glassH} line={line} ink={ink} />
       <Wordmark />
     </div>
   )
 })
 
-// Phone photos are big: shrink to 1600px on the long side before drawing them into the card
-function shrinkPhoto(file) {
+// Phone photos are huge: keep their shape, but cap the long side at 2160px so the image stays sharp
+// on a story yet quick to make and share
+const PHOTO_MAX = 2160
+function loadPhoto(file) {
   return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file)
+    const src = URL.createObjectURL(file)
     const img = new Image()
     img.onload = () => {
-      const s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight))
+      const s = Math.min(1, PHOTO_MAX / Math.max(img.naturalWidth, img.naturalHeight))
       const c = document.createElement('canvas')
       c.width = Math.round(img.naturalWidth * s)
       c.height = Math.round(img.naturalHeight * s)
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
-      URL.revokeObjectURL(url)
-      resolve(c.toDataURL('image/jpeg', 0.88))
+      URL.revokeObjectURL(src)
+      resolve({ url: c.toDataURL('image/jpeg', 0.92), w: c.width, h: c.height })
     }
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('photo')) }
-    img.src = url
+    img.onerror = () => { URL.revokeObjectURL(src); reject(new Error('photo')) }
+    img.src = src
   })
 }
+
+const START = { x: 0.5, y: 0.6, s: 1 }
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 
 function NightShare({ log, stats, onClose }) {
   const [look, setLook] = useState('sticker')
   const [size, setSize] = useState('story')
-  const [photo, setPhoto] = useState('')
+  const [photo, setPhoto] = useState(null)
+  const [place, setPlace] = useState(START)
   const [scale, setScale] = useState(0.3)
   const [blob, setBlob] = useState(null)
   const [toast, setToast] = useState('')
   const box = useRef(null)
   const card = useRef(null)
   const fileIn = useRef(null)
-  const { w, h } = look === 'sticker' ? STICKER : NIGHT_SIZES[size]
+  const onPhoto = look === 'photo' && !!photo
+  const { w, h } = look === 'sticker' ? STICKER : onPhoto ? photo : NIGHT_SIZES[size]
   const files = canShareFiles()
-  const name = `my-night-${look}.png`
+  const name = `my-night-${look}.${onPhoto ? 'jpg' : 'png'}`
   const text = `${stats.drinks} ${stats.drinks === 1 ? 'drink' : 'drinks'}, ${fmtMins(stats.mins)} out. Counted on houseBARty: ${SITE_URL}#counter`
   const ready = look !== 'photo' || !!photo
 
@@ -201,28 +219,63 @@ function NightShare({ log, stats, onClose }) {
     let live = true
     setBlob(null)
     if (!ready) return
+    // While the glass is being moved, wait till it settles before drawing the (big) photo image
     const t = setTimeout(async () => {
       try {
-        const b = await cardBlob(card.current, w, h)
+        const b = await cardBlob(card.current, w, h, onPhoto ? { type: 'image/jpeg', quality: 0.9 } : {})
         if (live && b) setBlob(b)
       } catch {
         if (live) flash('Could not make the image. Try again.')
       }
-    }, 350)
+    }, onPhoto ? 600 : 350)
     return () => { live = false; clearTimeout(t) }
-  }, [look, size, photo, ready])
+  }, [look, size, photo, ready, place])
+
+  // Move the glass with one finger (or the mouse) anywhere on the photo; pinch with two to resize
+  const ptrs = useRef(new Map())
+  const gesture = useRef(null)
+  const placeRef = useRef(place)
+  placeRef.current = place
+  const begin = () => { gesture.current = { from: placeRef.current, pts: [...ptrs.current.values()] } }
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
+  const drag = onPhoto ? {
+    onPointerDown: (e) => {
+      e.currentTarget.setPointerCapture?.(e.pointerId)
+      ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      begin()
+    },
+    onPointerMove: (e) => {
+      if (!ptrs.current.has(e.pointerId) || !gesture.current) return
+      ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const now = [...ptrs.current.values()]
+      const { from, pts } = gesture.current
+      if (now.length !== pts.length) return
+      const mid = (list) => ({ x: list.reduce((t, p) => t + p.x, 0) / list.length, y: list.reduce((t, p) => t + p.y, 0) / list.length })
+      const a = mid(pts)
+      const b = mid(now)
+      const k = now.length === 2 && dist(pts[0], pts[1]) > 10 ? dist(now[0], now[1]) / dist(pts[0], pts[1]) : 1
+      setPlace({
+        x: clamp(from.x + (b.x - a.x) / (scale * w), 0.05, 0.95),
+        y: clamp(from.y + (b.y - a.y) / (scale * h), 0.05, 0.95),
+        s: clamp(from.s * k, 0.35, 1.8),
+      })
+    },
+    onPointerUp: (e) => { ptrs.current.delete(e.pointerId); begin() },
+    onPointerCancel: (e) => { ptrs.current.delete(e.pointerId); begin() },
+  } : {}
 
   function flash(msg) {
     setToast(msg)
     setTimeout(() => setToast(''), 2600)
   }
 
-  async function onPhoto(e) {
+  async function onPickPhoto(e) {
     const f = e.target.files?.[0]
     e.target.value = ''
     if (!f) return
     try {
-      setPhoto(await shrinkPhoto(f))
+      setPhoto(await loadPhoto(f))
+      setPlace(START)
       setLook('photo')
     } catch {
       flash('That photo didn’t open. Try another one.')
@@ -251,16 +304,27 @@ function NightShare({ log, stats, onClose }) {
         <button className="close" onClick={onClose} aria-label="Close share">✕</button>
         <div className={`ss-preview nc-preview nc-preview-${look}`}>
           <div className="ss-fit" ref={box}>
-            <div className="ss-scaled" style={{ width: w * scale, height: h * scale }}>
+            <div className={`ss-scaled${onPhoto ? ' nc-drag' : ''}`} style={{ width: w * scale, height: h * scale }} {...drag}>
               <div style={{ transform: `scale(${scale})`, transformOrigin: '0 0', width: w, height: h }}>
-                <NightCard ref={card} stats={stats} look={look} size={size} photo={photo} />
+                <NightCard ref={card} stats={stats} look={look} size={size} photo={photo} place={place} />
               </div>
             </div>
           </div>
+          {onPhoto && <span className="nc-hint" aria-hidden="true">Drag to move · pinch to resize</span>}
         </div>
 
         <div className="ss-side">
           <h2 id="nc-title">Share your night</h2>
+          {onPhoto && (
+            <div className="nc-tune">
+              <p><b>Drag the glass</b> anywhere on your photo. Pinch, or use the slider, to resize it.</p>
+              <label className="nc-size">
+                <span>Size</span>
+                <input type="range" min="35" max="180" value={Math.round(place.s * 100)} onChange={(e) => setPlace({ ...place, s: e.target.value / 100 })} />
+              </label>
+              <button className="ghost-btn" onClick={() => setPlace(START)}>Reset</button>
+            </div>
+          )}
           <div className="ss-formats nc-looks" role="radiogroup" aria-label="Look">
             {Object.entries(NIGHT_LOOKS).map(([id, l]) => (
               <button key={id} role="radio" aria-checked={look === id} className={look === id ? 'on' : ''} onClick={() => (id === 'photo' && !photo ? fileIn.current?.click() : setLook(id))}>
@@ -268,8 +332,8 @@ function NightShare({ log, stats, onClose }) {
               </button>
             ))}
           </div>
-          <input ref={fileIn} type="file" accept="image/*" hidden onChange={onPhoto} />
-          {look !== 'sticker' && (
+          <input ref={fileIn} type="file" accept="image/*" hidden onChange={onPickPhoto} />
+          {look === 'card' && (
             <div className="ss-formats" role="radiogroup" aria-label="Size">
               {Object.entries(NIGHT_SIZES).map(([id, s]) => (
                 <button key={id} role="radio" aria-checked={size === id} className={size === id ? 'on' : ''} onClick={() => setSize(id)}>
@@ -282,7 +346,7 @@ function NightShare({ log, stats, onClose }) {
             {look === 'photo' && (
               <button className="ss-btn nc-pick" onClick={() => fileIn.current?.click()}>{photo ? 'Change the photo' : 'Choose a photo'}</button>
             )}
-            {canCopyImage() && (
+            {canCopyImage() && !onPhoto && (
               <button className="ss-btn img" onClick={onCopy} disabled={!blob}>
                 {!ready ? 'Copy image' : blob ? (look === 'sticker' ? 'Copy sticker' : 'Copy image') : 'Making the image…'}
                 {look === 'sticker' && <small>Then paste it on an Insta story or any photo</small>}
@@ -299,7 +363,7 @@ function NightShare({ log, stats, onClose }) {
           <p className="ss-note">
             {look === 'sticker'
               ? <>The sticker is see-through: copy it, open your story or a photo editor, and paste it on top.</>
-              : look === 'photo' ? <>Your photo stays on your phone. Nothing is uploaded.</> : <>Made for the group chat.</>}
+              : look === 'photo' ? <>The picture keeps its own shape. Your photo stays on your phone: nothing is uploaded.</> : <>Made for the group chat.</>}
           </p>
         </div>
 

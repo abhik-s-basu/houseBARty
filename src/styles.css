@@ -661,7 +661,7 @@ p { margin: 0; }
   background: var(--paper); border: var(--line); border-radius: 30px; overflow: hidden; box-shadow: 10px 10px 0 var(--ink);
 }
 .ss-preview { background: repeating-conic-gradient(#f3e3ec 0 25%, #fff 0 50%) 0 0 / 24px 24px; border-right: var(--line); padding: 24px; display: flex; min-height: 0; }
-.ss-fit { flex: 1; min-height: 0; display: grid; place-items: center; }
+.ss-fit { flex: 1; min-height: 0; min-width: 0; overflow: hidden; display: grid; place-items: center; }
 .ss-scaled { overflow: hidden; border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); }
 .ss-side { padding: 30px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
 .ss-side h2 { font-size: 2rem; letter-spacing: -0.03em; padding-right: 48px; font-variation-settings: 'wdth' 82; }
@@ -727,6 +727,18 @@ p { margin: 0; }
 .nc-preview-sticker { background: repeating-conic-gradient(#2c0b3e 0 25%, #45175f 0 50%) 0 0 / 24px 24px; }
 .nc-preview-sticker .ss-scaled { box-shadow: none; border-radius: 0; }
 .nc-pick { background: var(--mango); }
+.nc-preview { position: relative; }
+.nc-hint {
+  position: absolute; left: 50%; bottom: 10px; translate: -50% 0; pointer-events: none; white-space: nowrap;
+  background: var(--ink); color: var(--paper); font-size: .8rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+}
+.nc-drag { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.nc-drag:active { cursor: grabbing; }
+.nc-tune { display: grid; gap: 10px; padding: 14px 16px; border: 2.5px dashed color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 18px; }
+.nc-tune p { font-size: .92rem; }
+.nc-tune .ghost-btn { justify-self: start; padding: 6px 16px; }
+.nc-size { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.nc-size input { flex: 1; accent-color: var(--rani); }
 
 /* the night image, drawn at full size: a cocktail glass with the count inside, a small logo below */
 .nc {
@@ -742,10 +754,10 @@ p { margin: 0; }
 .nc .sc-word { display: inline-flex; align-items: center; font-size: 44px; line-height: 1; color: #fff; }
 .nc .sc-word b { line-height: 1; padding: 5px 9px 7px; margin: 0 5px; border-radius: 9px; }
 .nc-sticker { background: transparent; gap: 26px; }
-.nc-sticker > *, .nc-photo .nc-glass, .nc-photo .sc-word { filter: drop-shadow(0 3px 14px rgba(0, 0, 0, .3)); }
-.nc-photo { justify-content: flex-end; padding-bottom: 70px; }
-.nc-photo > :not(.nc-shade):not(.nc-nophoto) { position: relative; }
-.nc-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, .55) 100%); }
+.nc-sticker > * { filter: drop-shadow(0 3px 14px rgba(0, 0, 0, .3)); }
+.nc-photo { display: block; padding: 0; }
+.nc-place { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .45)); }
+.nc-photo .sc-word { white-space: nowrap; }
 .nc-nophoto {
   position: absolute; inset: 0; display: grid; place-items: center; align-content: start; padding-top: 160px; font-size: 56px; font-weight: 800; opacity: .55;
   background: repeating-linear-gradient(45deg, #45175f 0 40px, #3A0F52 40px 80px);

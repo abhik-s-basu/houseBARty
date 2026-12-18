@@ -1,4 +1,4 @@
-import { toBlob } from 'html-to-image'
+import { toBlob, toCanvas } from 'html-to-image'
 import { INGREDIENTS, WHERE } from '../data/ingredients.js'
 import { scaled } from './amounts.js'
 import { encodePlan } from './match.js'
@@ -77,11 +77,14 @@ export function stripPlan(p) {
 
 // ---------- images ----------
 
-export async function cardBlob(node, w, h) {
+// PNG by default; pass { type: 'image/jpeg', quality } for photos, which come out much lighter
+export async function cardBlob(node, w, h, { type, quality } = {}) {
   await document.fonts?.ready
   // Render twice: the first pass warms the font and image cache in some browsers
   await toBlob(node, { width: w, height: h, pixelRatio: 1, cacheBust: false }).catch(() => null)
-  return toBlob(node, { width: w, height: h, pixelRatio: 1, style: { transform: 'none', margin: '0' } })
+  // html-to-image's own toBlob ignores the type, so encode from its canvas
+  const canvas = await toCanvas(node, { width: w, height: h, pixelRatio: 1, style: { transform: 'none', margin: '0' } })
+  return new Promise((resolve) => canvas.toBlob(resolve, type || 'image/png', quality))
 }
 
 export const canShareFiles = () => {
@@ -94,7 +97,7 @@ export const canShareFiles = () => {
 }
 
 export async function shareImage(blob, name, text) {
-  const file = new File([blob], name, { type: 'image/png' })
+  const file = new File([blob], name, { type: blob.type || 'image/png' })
   await navigator.share({ files: [file], text })
 }
 

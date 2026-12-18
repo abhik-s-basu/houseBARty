@@ -48,7 +48,7 @@ A party room (`/p/<party-id>`) comes with an invite card in one of nine designs,
 
 **Booze counter** in the header (or `/#counter`) opens `src/components/BoozeCounter.jsx`: tap a tile for every beer, peg, cocktail, shot or wine, and for water, which is not counted as a drink. Each tap is timestamped and kept on the phone only (`localStorage` key `hb-night`); nothing goes to a server. The counter shows the total, time out and pace, and suggests water after 4 drinks in an hour with none. A count older than 12 hours offers to share it or start a new night.
 
-**Done? Share my night** makes an image: a cocktail glass in outline (lime wheel, umbrella, cherry) with the drink count inside and a small houseBARty logo below. It comes as a see-through sticker to copy and paste on a story or photo, on the person's own photo (shrunk in the browser, never uploaded), or as a card in our colours, at 4:5 or 9:16.
+**Done? Share my night** makes an image: a cocktail glass in outline (lime wheel, umbrella, cherry) with the drink count inside and a small houseBARty logo below. It comes as a see-through sticker to copy and paste on a story or photo, on the person's own photo (it keeps the photo's shape, up to 2160px on the long side, saved as JPEG; the glass can be dragged anywhere and resized with a pinch or the slider; the photo is never uploaded), or as a card in our colours, at 4:5 or 9:16.
 
 ## Search engines
 
