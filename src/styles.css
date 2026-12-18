@@ -1344,6 +1344,8 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
   .ss { display: flex; flex-direction: column; height: 100dvh; border-radius: 0; border: 0; box-shadow: none; overflow-y: auto; }
   .ss-preview { border-right: 0; border-bottom: var(--line); flex: none; height: min(52svh, 520px); padding: calc(env(safe-area-inset-top) + 14px) 16px 16px; }
   .ss .close { position: fixed; }
+  /* The planner's close sits in its header row, next to the step dashes, not over them */
+  .pl-bar .pl-close { position: static; }
   .ss-side { overflow: visible; padding: 20px 16px calc(env(safe-area-inset-bottom) + 24px); }
 }
 
@@ -1411,6 +1413,9 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
   .wordmark { font-size: 1.3rem; white-space: nowrap; }
   .bc-btn { padding: 8px 12px; font-size: .92rem; }
   .bc-btn svg { display: none; }
+}
+/* The rest of the phone rules (planner, menu, cards) */
+@media (max-width: 560px) {
   .hero-cta { margin-top: 22px; }
   .hero-cta .big-btn { width: auto; flex: 1 1 100%; }
 
@@ -1470,12 +1475,13 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
   .pl-door { padding: 20px; border-radius: 24px; }
   .pl-door b { font-size: 1.45rem; }
   .pl-emoji { font-size: 2rem; }
-  .pl-options { grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* One choice per row on phones, so long labels never squeeze or spill */
+  .pl-options { grid-template-columns: 1fr; gap: 10px; }
   .pl-opt { padding: 12px 14px; border-radius: 18px; }
   .pl-opt b { font-size: 1.02rem; }
   .pl-opt small { font-size: .8rem; }
   .pl-effort { grid-template-columns: 1fr; }
-  .pl-crew { grid-template-columns: 1fr 1fr; }
+  .pl-crew { grid-template-columns: 1fr; }
   .pl-rounds { grid-template-columns: 1fr; }
   .pl-crew .pl-big { font-size: 1.7rem !important; }
   .pl-crew small { font-size: .75rem; }
