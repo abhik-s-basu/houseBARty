@@ -51,6 +51,10 @@ the ingredient list, flavour out of range, and so on).
    jar for a shaker, belan for a muddler, chai strainer, mixie). Add a `batchTip` too if it works in a jug.
 7. `npm run check`, then `npm run og` to make its link preview image, then `npm run dev` to look at it.
 
+**Seasonal specials.** The ribbon above "Pick a counter" (Christmas, for now) lists its drinks in
+`src/data/specials.js` with a short note each and a `from`/`to` date window (MM-DD; it can run over
+New Year). Add a drink to the catalog first, then its id there; `npm run check` catches typos.
+
 ## Field cheat sheet
 
 - **glass**: `highball`, `rocks`, `coupe`, `jar`, `mug`, `wine`

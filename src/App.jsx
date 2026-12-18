@@ -5,15 +5,19 @@ import DrinkSheet from './components/DrinkSheet.jsx'
 import Planner from './components/Planner.jsx'
 import ShareSheet from './components/ShareSheet.jsx'
 import ShelfPicker from './components/ShelfPicker.jsx'
+import SpecialRibbon from './components/SpecialRibbon.jsx'
 import { FeedbackButton } from './components/Feedback.jsx'
 import { DRINKS, FLAVOR_AXES, CREW, SHELVES, shelfOf } from './data/drinks.js'
 import { INGREDIENTS, WHERE, SPIRITS } from './data/ingredients.js'
 import { LEVELS, filterDrinks, encodePlan, decodePlan, spiritLabel } from './lib/match.js'
 import { drinkText, drinkUrl, planText, planUrl, stripPlan } from './lib/share.js'
 import { COLLECTIONS, collectionFromPath } from './data/collections.js'
+import { activeSpecial } from './data/specials.js'
 
 // On a seasonal page (/christmas-cocktails/ etc.) the home page gets that page's hero and picks
 const COLLECTION = collectionFromPath(location.pathname)
+// The seasonal ribbon (e.g. Christmas) is shown only inside its date window; ?special=<id> previews one
+const SPECIAL = activeSpecial(new Date(), new URLSearchParams(location.search).get('special'))
 
 const save = (k, v) => {
   try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage unavailable */ }
@@ -99,6 +103,7 @@ export default function App() {
       {COLLECTION && <CollectionPicks c={COLLECTION} onOpen={openDrink} />}
 
       <main id="menu" className="menu">
+        {SPECIAL && !COLLECTION && <SpecialRibbon special={SPECIAL} onOpen={openDrink} />}
         <ShelfPicker shelf={filters.shelf} setShelf={setShelf} pool={pool} onSpin={spin} />
         <FilterBar filters={filters} setFilters={setFilters} count={matches.length} />
 

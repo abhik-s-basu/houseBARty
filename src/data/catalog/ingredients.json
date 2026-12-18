@@ -100,6 +100,11 @@
     "pineappleWedge": { "name": "Pineapple wedge", "where": "qc", "color": "#F7D85A", "optional": true },
     "pistaRose": { "name": "Crushed pista and rose petals", "where": "qc", "color": "#E25C8A", "optional": true },
     "coffeeBeans": { "name": "Coffee beans", "where": "kitchen", "color": "#3A1F12", "optional": true },
+    "kishmish": { "name": "Kishmish", "where": "qc", "color": "#7A3B1C", "note": "Golden or black raisins, the same packet that goes into the Christmas cake." },
+    "egg": { "name": "Whole egg", "where": "kitchen", "color": "#F7D774", "note": "One fresh egg, shaken hard. Not into raw egg? Skip it and add 30 ml more cream." },
+    "nutmeg": { "name": "Jaiphal (nutmeg)", "where": "kitchen", "color": "#8A5A3B", "note": "Grate it fresh from the whole nut on the small side of the grater. A pinch of powder works too." },
+    "butter": { "name": "Butter", "where": "qc", "color": "#F6D56B", "note": "Plain salted table butter. The salt is half the magic." },
+    "gingerGurSyrup": { "name": "Gingerbread gur syrup", "where": "kitchen", "color": "#A9652B", "note": "Gur simmered with ginger, dalchini and laung (see prep)." },
     "ice": { "name": "Ice", "where": "qc", "color": "#FFFFFF", "note": "Bagged ice is on every quick-commerce app." }
   }
 }

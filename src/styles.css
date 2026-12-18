@@ -447,6 +447,65 @@ p { margin: 0; }
   .pk-tile.on:hover .pk-glass:nth-child(2) { transform: translateY(-10px) scale(1.08); }
 }
 
+/* ---------- seasonal special ribbon (above the counter picker) ---------- */
+.special {
+  --rib: #D7263D; --rib2: #A8142A; --gold: #FFC94A; --pine: #12603E;
+  position: relative; margin: 0 0 clamp(34px, 4.5vw, 52px); padding: 0 clamp(18px, 2.4vw, 30px) clamp(20px, 2.6vw, 30px);
+  border: var(--line); border-radius: 30px; box-shadow: var(--pop);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.22) 0 2px, transparent 2.5px) 0 0 / 46px 46px,
+    radial-gradient(circle at 70% 75%, rgba(255,255,255,.16) 0 1.5px, transparent 2px) 0 0 / 34px 34px,
+    var(--pine);
+  color: #fff;
+}
+/* The ribbon runs across every column and past the panel's edges, with notched tails */
+.sp-ribbon-wrap {
+  position: relative; z-index: 1; margin: 0 calc(-1 * clamp(18px, 2.4vw, 30px) - 16px); top: -22px;
+  filter: drop-shadow(4px 4px 0 var(--ink));
+}
+.sp-ribbon {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
+  min-height: 66px; padding: 10px 64px; color: #fff; text-align: center;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 0 7px / 100% 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 7px) / 100% 2px no-repeat,
+    linear-gradient(180deg, var(--rib), var(--rib2));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 50%, 100% 100%, 0 100%, 26px 50%);
+}
+.sp-ribbon h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -0.03em; font-variation-settings: 'wdth' 82; }
+.sp-word { font-family: var(--desi); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; color: var(--gold); }
+.sp-days {
+  font-weight: 800; font-size: .9rem; padding: 4px 12px; border-radius: 999px;
+  color: var(--ink); background: var(--gold); border: 2.5px solid var(--ink);
+}
+/* A gift bow tied on the ribbon */
+.sp-bow { width: 58px; height: 40px; flex: none; overflow: visible; }
+.sp-bow path, .sp-bow rect { fill: var(--gold); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.sp-sub { position: relative; margin: -8px auto 18px; max-width: 70ch; text-wrap: balance; text-align: center; font-weight: 600; opacity: .92; }
+.sp-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.sp-card {
+  display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 0 14px 14px; overflow: hidden;
+  color: var(--ink); text-decoration: none; background: #fff; border: var(--line); border-radius: 22px; box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .2s, box-shadow .2s;
+}
+/* Candy-cane stripe on top of each card */
+.sp-art {
+  display: block; height: 150px; margin: 0 -14px 8px; padding-top: 12px;
+  background:
+    repeating-linear-gradient(-45deg, var(--rib) 0 8px, #fff 8px 16px) 0 0 / 100% 10px no-repeat,
+    color-mix(in srgb, var(--drink2) 22%, #FFF6EC);
+  border-bottom: var(--line);
+}
+.sp-art .stage { width: 100%; height: 100%; }
+.sp-name { font-weight: 800; font-size: 1.08rem; line-height: 1.15; }
+.sp-note { font-size: .85rem; font-weight: 600; opacity: .75; }
+.sp-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.sp-meta span { font-size: .78rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: var(--paper); border: 2px solid var(--ink); }
+@media (hover: hover) {
+  .sp-card:hover { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 7px 7px 0 var(--ink); }
+}
+.sp-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
 /* ---------- filters ---------- */
 .filters {
   display: grid; gap: 12px; margin-bottom: clamp(36px, 5vw, 56px);
@@ -873,6 +932,12 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
   }
   .pk-row::-webkit-scrollbar { display: none; }
   .pk-tile { flex: 0 0 156px; scroll-snap-align: start; }
+  .sp-row {
+    display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * clamp(18px, 2.4vw, 30px)); padding: 4px clamp(18px, 2.4vw, 30px) 10px; scroll-padding: 0 clamp(18px, 2.4vw, 30px);
+  }
+  .sp-row::-webkit-scrollbar { display: none; }
+  .sp-row > li { flex: 0 0 172px; scroll-snap-align: start; }
   .hero { grid-template-columns: 1fr; }
   .hero-stage { max-width: 380px; margin-top: 8px; }
   .hero-tag { left: 0; bottom: -2%; max-width: 74%; }
@@ -913,6 +978,18 @@ a.big-btn, a.ghost-btn { display: inline-block; text-decoration: none; text-alig
 /* phones */
 @media (max-width: 560px) {
   .pk-head h2 { font-size: 1.9rem; }
+  .special { margin-left: -14px; margin-right: -14px; padding: 0 14px 18px; border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; }
+  .sp-ribbon-wrap { margin: 0 -14px; top: -18px; filter: drop-shadow(0 4px 0 var(--ink)); }
+  .sp-ribbon { gap: 2px 10px; min-height: 0; padding: 12px 34px; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%, 16px 50%); }
+  .sp-ribbon h2 { font-size: 1.6rem; }
+  .sp-word { font-size: 1.35rem; }
+  .sp-bow { width: 46px; height: 32px; }
+  .sp-days { font-size: .8rem; padding: 2px 10px; }
+  .sp-sub { margin: -4px 0 14px; font-size: .95rem; text-align: left; }
+  .sp-row { margin: 0 -14px; padding: 4px 14px 10px; scroll-padding: 0 14px; }
+  .sp-row > li { flex-basis: 156px; }
+  .sp-art { height: 128px; }
+  .sp-name { font-size: 1rem; }
   .pk-actions { margin-left: 0; width: 100%; }
   .pk-actions > * { flex: 1; justify-content: center; padding: 8px 12px; font-size: .95rem; }
   .pk-tile.on .pk-glass { transform: translateX(calc(var(--i) * 34px)) translateY(-4px) rotate(calc(var(--i) * 12deg)); }

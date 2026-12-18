@@ -1,6 +1,6 @@
 # houseBARty
 
-House-party cocktails you can make in India: 118 drinks across ten counters (45 desi favourites split into chaat, fruit, mirchi, garden and chai-and-mithai counters, plus 25 classics, 10 mules, 7 winter warmers, 13 zero-proof and 18 quick pours), each with a desi jugaad tip, scaled for 1–2, 3–4, 5–6 or 8–10 people, with a step-by-step pour animation for every recipe, a party planner, and share cards for WhatsApp and Instagram.
+House-party cocktails you can make in India: 123 drinks across ten counters (47 desi favourites split into chaat, fruit, mirchi, garden and chai-and-mithai counters, plus 27 classics, 10 mules, 8 winter warmers, 13 zero-proof and 18 quick pours), each with a desi jugaad tip, scaled for 1–2, 3–4, 5–6 or 8–10 people, with a step-by-step pour animation for every recipe, a party planner, and share cards for WhatsApp and Instagram.
 
 ## Run it
 
@@ -22,6 +22,7 @@ Then open http://localhost:5173.
 - `src/components/PourStage.jsx`: the SVG pour animation. Each step's action (rim, muddle, ice, pour, top, shake, strain, blend, stir, garnish, chill) has its own animation
 - `src/components/FlavourRadar.jsx`: the flavour radar
 - `src/components/DrinkSheet.jsx`: the recipe view (steps, shopping list, flavour)
+- `src/data/specials.js`, `src/components/SpecialRibbon.jsx`: the seasonal ribbon above "Pick a counter" (the Christmas special runs 1 December to 6 January and hides itself after; add `?special=christmas` to the URL to preview it out of season)
 
 To add a drink, add an entry to `src/data/catalog/drinks.json` (see the [catalog README](src/data/catalog/README.md)) and run `npm run check`. The animation, shopping list, card, planner and share page are all built from it.
 

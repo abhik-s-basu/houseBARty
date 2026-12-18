@@ -92,6 +92,7 @@ for (const d of drinks) {
 
 // Shelves (src/data/drinks.js): every drink has a home, every tile draws drinks from its own shelf
 const { SHELVES, shelfOf } = await import('../src/data/drinks.js')
+const { SPECIALS } = await import('../src/data/specials.js')
 const shelfIds = new Set(SHELVES.map((s) => s.id))
 for (const d of drinks) if (!shelfIds.has(shelfOf(d))) err(`drink ${d.id}`, `no shelf "${shelfOf(d)}" in SHELVES`)
 for (const s of SHELVES) {
@@ -101,6 +102,15 @@ for (const s of SHELVES) {
     const d = drinks.find((x) => x.id === id)
     if (!d || shelfOf(d) !== s.id) err(`shelf ${s.id}`, `fan drink "${id}" is not on this shelf`)
   }
+}
+
+// Seasonal specials (the ribbon above the counter picker): real drinks, sane date windows
+const mdOk = (v) => /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v || '')
+for (const sp of SPECIALS) {
+  if (!mdOk(sp.from) || !mdOk(sp.to)) err(`special ${sp.id}`, 'from and to should be MM-DD')
+  if (sp.countdown && !mdOk(sp.countdown)) err(`special ${sp.id}`, 'countdown should be MM-DD')
+  if (!sp.drinks?.length) err(`special ${sp.id}`, 'lists no drinks')
+  for (const { id } of sp.drinks || []) if (!drinks.some((d) => d.id === id)) err(`special ${sp.id}`, `no drink "${id}"`)
 }
 
 if (errors.length) {

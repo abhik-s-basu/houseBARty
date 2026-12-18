@@ -3439,6 +3439,141 @@
           "prompt": "Vertical 9:16 macro shot, Mimosa cocktail being made in a stemmed coupe glass. The garnish is placed on the rim with a playful little bounce: finish with an orange slice. The finished drink is golden orange with bubbles. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
         }
       ]
+    },
+    {
+      "drink": "plum-cake-old-fashioned",
+      "name": "Plum Cake Old Fashioned",
+      "steps": [
+        {
+          "step": 1,
+          "file": "public/videos/plum-cake-old-fashioned/1.mp4",
+          "prompt": "Vertical 9:16 macro shot, Plum Cake Old Fashioned cocktail being made in a short rocks glass. A bottle tilts and pours a smooth stream of dark rum, dalchini syrup. The finished drink is deep plum-cake brown. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 2,
+          "file": "public/videos/plum-cake-old-fashioned/2.mp4",
+          "prompt": "Vertical 9:16 macro shot, Plum Cake Old Fashioned cocktail being made in a short rocks glass. Ice cubes tumble into the glass in slow motion, bouncing and clinking. The finished drink is deep plum-cake brown. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 3,
+          "file": "public/videos/plum-cake-old-fashioned/3.mp4",
+          "prompt": "Vertical 9:16 macro shot, Plum Cake Old Fashioned cocktail being made in a short rocks glass. A long bar spoon stirs the drink in slow circles, colours swirling together. The finished drink is deep plum-cake brown. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 4,
+          "file": "public/videos/plum-cake-old-fashioned/4.mp4",
+          "prompt": "Vertical 9:16 macro shot, Plum Cake Old Fashioned cocktail being made in a short rocks glass. The garnish is placed on the rim with a playful little bounce: squeeze an orange peel over the top, then add a cinnamon stick and a couple of the boozy kishmish on a toothpick. The finished drink is deep plum-cake brown. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        }
+      ]
+    },
+    {
+      "drink": "elaichi-eggnog",
+      "name": "Elaichi Eggnog",
+      "steps": [
+        {
+          "step": 1,
+          "file": "public/videos/elaichi-eggnog/1.mp4",
+          "prompt": "Vertical 9:16 macro shot, Elaichi Eggnog cocktail being made in a short rocks glass. A steel cocktail shaker is shaken hard, frost forming on the outside, filled with dark rum, whole egg, full-cream milk, fresh cream, sugar syrup. The finished drink is creamy custard yellow. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 2,
+          "file": "public/videos/elaichi-eggnog/2.mp4",
+          "prompt": "Vertical 9:16 macro shot, Elaichi Eggnog cocktail being made in a short rocks glass. A steel cocktail shaker is shaken hard, frost forming on the outside, filled with dark rum, whole egg, full-cream milk, fresh cream, sugar syrup. The finished drink is creamy custard yellow. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 3,
+          "file": "public/videos/elaichi-eggnog/3.mp4",
+          "prompt": "Vertical 9:16 macro shot, Elaichi Eggnog cocktail being made in a short rocks glass. Ice cubes tumble into the glass in slow motion, bouncing and clinking. The finished drink is creamy custard yellow. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 4,
+          "file": "public/videos/elaichi-eggnog/4.mp4",
+          "prompt": "Vertical 9:16 macro shot, Elaichi Eggnog cocktail being made in a short rocks glass. The shaker tips and strains a silky stream of dark rum, whole egg, full-cream milk, fresh cream, sugar syrup. The finished drink is creamy custard yellow. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 5,
+          "file": "public/videos/elaichi-eggnog/5.mp4",
+          "prompt": "Vertical 9:16 macro shot, Elaichi Eggnog cocktail being made in a short rocks glass. The garnish is placed on the rim with a playful little bounce: grate a little jaiphal over the top. The finished drink is creamy custard yellow. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        }
+      ]
+    },
+    {
+      "drink": "poinsettia",
+      "name": "Poinsettia",
+      "steps": [
+        {
+          "step": 1,
+          "file": "public/videos/poinsettia/1.mp4",
+          "prompt": "Vertical 9:16 macro shot, Poinsettia cocktail being made in a stemmed coupe glass. A frosty glass comes out of the freezer, cold mist rolling off it. The finished drink is sparkling cranberry red. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 2,
+          "file": "public/videos/poinsettia/2.mp4",
+          "prompt": "Vertical 9:16 macro shot, Poinsettia cocktail being made in a stemmed coupe glass. A bottle tilts and pours a smooth stream of cranberry juice, triple sec. The finished drink is sparkling cranberry red. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 3,
+          "file": "public/videos/poinsettia/3.mp4",
+          "prompt": "Vertical 9:16 macro shot, Poinsettia cocktail being made in a stemmed coupe glass. Chilled fizzy soda is poured in, bubbles racing up through sparkling wine. The finished drink is sparkling cranberry red. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 4,
+          "file": "public/videos/poinsettia/4.mp4",
+          "prompt": "Vertical 9:16 macro shot, Poinsettia cocktail being made in a stemmed coupe glass. The garnish is placed on the rim with a playful little bounce: twist an orange peel over it and add a small rosemary sprig, like a christmas tree. The finished drink is sparkling cranberry red. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        }
+      ]
+    },
+    {
+      "drink": "gingerbread-gur-white-russian",
+      "name": "Gingerbread Gur White Russian",
+      "steps": [
+        {
+          "step": 1,
+          "file": "public/videos/gingerbread-gur-white-russian/1.mp4",
+          "prompt": "Vertical 9:16 macro shot, Gingerbread Gur White Russian cocktail being made in a short rocks glass. Ice cubes tumble into the glass in slow motion, bouncing and clinking. The finished drink is coffee brown under a cream float. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 2,
+          "file": "public/videos/gingerbread-gur-white-russian/2.mp4",
+          "prompt": "Vertical 9:16 macro shot, Gingerbread Gur White Russian cocktail being made in a short rocks glass. A bottle tilts and pours a smooth stream of vodka, coffee liqueur, gingerbread gur syrup. The finished drink is coffee brown under a cream float. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 3,
+          "file": "public/videos/gingerbread-gur-white-russian/3.mp4",
+          "prompt": "Vertical 9:16 macro shot, Gingerbread Gur White Russian cocktail being made in a short rocks glass. A bottle tilts and pours a smooth stream of fresh cream. The finished drink is coffee brown under a cream float. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 4,
+          "file": "public/videos/gingerbread-gur-white-russian/4.mp4",
+          "prompt": "Vertical 9:16 macro shot, Gingerbread Gur White Russian cocktail being made in a short rocks glass. The garnish is placed on the rim with a playful little bounce: dust with dalchini powder and float a chakri phool (star anise). The finished drink is coffee brown under a cream float. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        }
+      ]
+    },
+    {
+      "drink": "hot-buttered-rum",
+      "name": "Hot Buttered Rum",
+      "steps": [
+        {
+          "step": 1,
+          "file": "public/videos/hot-buttered-rum/1.mp4",
+          "prompt": "Vertical 9:16 macro shot, Hot Buttered Rum cocktail being made in a glass mug. A long bar spoon stirs the drink in slow circles, colours swirling together. The finished drink is buttery caramel brown. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 2,
+          "file": "public/videos/hot-buttered-rum/2.mp4",
+          "prompt": "Vertical 9:16 macro shot, Hot Buttered Rum cocktail being made in a glass mug. A bottle tilts and pours a smooth stream of hot water. The finished drink is buttery caramel brown. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 3,
+          "file": "public/videos/hot-buttered-rum/3.mp4",
+          "prompt": "Vertical 9:16 macro shot, Hot Buttered Rum cocktail being made in a glass mug. A bottle tilts and pours a smooth stream of dark rum. The finished drink is buttery caramel brown. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        },
+        {
+          "step": 4,
+          "file": "public/videos/hot-buttered-rum/4.mp4",
+          "prompt": "Vertical 9:16 macro shot, Hot Buttered Rum cocktail being made in a glass mug. The garnish is placed on the rim with a playful little bounce: add a cinnamon stick to stir with and float a chakri phool. The finished drink is buttery caramel brown. Set on a colourful Indian house-party kitchen counter at night: fairy lights, steel tumbler, a bowl of chakna, soft bokeh. Playful Gen Z aesthetic, bright saturated colours, clean composition, smooth slow motion, no text, no faces."
+        }
+      ]
     }
   ]
 }

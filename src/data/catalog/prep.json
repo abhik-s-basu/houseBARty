@@ -22,6 +22,8 @@
     "jellyMoulds": { "name": "Orange cups and agar", "time": "2 hours", "how": "Cut oranges in half lengthwise, scoop out the pulp and keep the peels as cups. The shots need 2 hours in the fridge (never the freezer) to set." },
     "coldBrew": { "name": "Coffee shot", "time": "2 min", "how": "Dissolve 2 tsp instant coffee and 2 tsp gur or brown sugar in 60 ml just-boiled water." },
     "gingerSyrup": { "name": "Ginger juice", "time": "5 min", "how": "Grate a thumb of ginger and squeeze the pulp through a cloth or strainer. A thumb gives about 15 ml." },
+    "kishmishRum": { "name": "Plum cake rum", "time": "1 day", "how": "Drop a handful of kishmish, 1 cinnamon stick, 2 laung and a strip of orange peel into 300 ml dark rum, the way you soak fruit for Christmas cake. Leave it a day (a week is better), then strain. Makes 5 drinks; eat the boozy raisins." },
+    "gingerGurSyrup": { "name": "Gingerbread gur syrup", "time": "15 min", "how": "Simmer ½ cup grated gur, ½ cup water, an inch of sliced ginger, 1 cinnamon stick and 3 laung for 8 minutes. Strain and cool. Keeps 2 weeks in the fridge." },
     "blueIce": { "name": "Blue flower ice", "time": "4 hours", "how": "Steep 20 dried butterfly pea flowers in 2 cups hot water for 10 minutes, strain, freeze in a tray. Crush the cubes in a kitchen towel before serving." }
   }
 }
