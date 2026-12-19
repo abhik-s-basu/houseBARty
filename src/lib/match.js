@@ -35,6 +35,15 @@ function missingFor(drink, owned) {
   return missing
 }
 
+// Is this already in the bar? Same rule as missingFor: the thing itself, or a stand-in from its own family
+export function inBar(id, owned) {
+  const ing = INGREDIENTS[id]
+  if (!ing) return false
+  if (owned.has(id)) return true
+  return (ing.alt || []).some((a) => a !== '__kitchen' && owned.has(a) &&
+    (ing.where !== 'liquor' || INGREDIENTS[a].where !== 'liquor' || INGREDIENTS[a].spirit === ing.spirit))
+}
+
 // Zero-proof drinks sit on their own shelf; the planner is about what to do with the bottles
 const BOOZY = DRINKS.filter((d) => d.category !== 'zero')
 
@@ -92,22 +101,25 @@ export function recommend({ vibes = [], spirits = [], effort = 'any', style = 'm
 
 // ---------- Combined shopping list for several drinks ----------
 
-export function shoppingFor(drinks, serves, { skip = [], rounds = ROUNDS } = {}) {
+// `counts` (one number per drink) says how many of each to make. Without it every drink gets an
+// even share of serves x rounds.
+export function shoppingFor(drinks, serves, { skip = [], rounds = ROUNDS, counts = null } = {}) {
   if (!drinks.length) return { groups: {}, total: 0, each: 0 }
   const total = serves * rounds
   const each = Math.ceil(total / drinks.length)
   const sums = {}
   let ice = 0
-  for (const d of drinks) {
+  drinks.forEach((d, k) => {
+    const n = counts ? counts[k] : each
     for (const [id, amount, unit] of d.ingredients) {
       // Ice is counted from each recipe (a hot toddy needs none, a slush needs a cupful)
-      if (id === 'ice') { ice += iceGrams([id, amount, unit]) * each; continue }
+      if (id === 'ice') { ice += iceGrams([id, amount, unit]) * n; continue }
       if (skip.includes(id)) continue
       const key = `${id}|${unit}`
       sums[key] = sums[key] || { id, unit, amount: 0 }
-      sums[key].amount += amount * each
+      sums[key].amount += amount * n
     }
-  }
+  })
   const groups = { liquor: [], qc: [], online: [], kitchen: [] }
   for (const { id, unit, amount } of Object.values(sums)) {
     const ing = INGREDIENTS[id]

@@ -1,6 +1,6 @@
 // Party rooms in the browser: talking to /api/party, remembering which parties this phone
 // hosts or has RSVPed to, turning RSVPs into a menu, and writing the messages people send.
-import { buildPlan, spiritsOf } from './match.js'
+import { buildPlan, spiritsOf, shoppingFor, tipsFor, inBar } from './match.js'
 import { download } from './share.js'
 import { partyTitle, whereText, partyAt, fmtDate, fmtTime, validTime } from './partyRules.js'
 
@@ -118,6 +118,64 @@ export function roomPlan(p) {
   }
   if (plan.shop) for (const x of plan.extras) plan.shop.groups[x.where].push(x)
   return plan
+}
+
+// ---------- the host's final menu -> what to buy ----------
+
+// How many of each drink on the host's menu to shop for. Every drinker has `rounds` drinks. A guest
+// who tapped the drinks they're up for has theirs among those; everyone else, and every plus-one,
+// is spread evenly across the menu. Drinkers are counted the way the server counts them: not those
+// who aren't drinking, not those who only drink beer, and a "maybe" is half a person.
+export function menuServes(p, drinks, rounds) {
+  const total = Math.max(1, p.agg.drinkers) * rounds
+  const share = drinks.map(() => 0)
+  let byPicks = false
+  const spread = (w, picks) => {
+    const at = picks.length ? picks : share.map((_, k) => k)
+    for (const k of at) share[k] += w / at.length
+  }
+  for (const g of p.guests || []) {
+    if (g.status === 'out') continue
+    const w = g.status === 'in' ? 1 : 0.5
+    if (g.plus > 0) spread(w * g.plus, [])
+    const sp = g.sp || []
+    if (g.nd || (sp.length === 1 && sp[0] === 'beer')) continue
+    // Picks for drinks that have since left the menu don't count
+    const picks = drinks.map((d, k) => ((g.pk || []).includes(d.key) ? k : -1)).filter((k) => k >= 0)
+    if (picks.length && picks.length < drinks.length) byPicks = true
+    spread(w, picks)
+  }
+  const sum = share.reduce((x, y) => x + y, 0)
+  // Round each drink up, and keep a couple of every drink on the menu even if nobody tapped it yet
+  const least = Math.min(2, Math.ceil(total / drinks.length))
+  const counts = share.map((s) => Math.max(least, Math.ceil((sum > 0 ? (total * s) / sum : total / drinks.length) - 1e-9)))
+  return { total, counts, byPicks }
+}
+
+// The shopping list for the host's final menu (`final` is menuDrinks(): our drinks and the host's
+// own). Our drinks are added up from their recipes. The host's own have no amounts, so they are
+// listed with how many to make and the host buys for them.
+export function finalShop(p, plan, final) {
+  const { total, counts, byPicks } = menuServes(p, final, plan.r)
+  const sized = final.map((d, k) => ({ d, n: counts[k] }))
+  const ours = sized.filter((x) => !x.d.own)
+  const shop = shoppingFor(ours.map((x) => x.d), Math.max(1, p.agg.drinkers), { rounds: plan.r, counts: ours.map((x) => x.n) })
+  const groups = { liquor: [], qc: [], online: [], kitchen: [], ...shop.groups }
+  // "I have the booze": the list still says how much the menu needs, and marks what's already in the bar
+  if (plan.m === 'have') {
+    const owned = new Set([...(plan.s || []), ...(plan.x || [])])
+    for (const k of ['liquor', 'qc', 'online']) {
+      for (const x of groups[k]) if (inBar(x.id, owned)) x.hint = [x.hint, 'in your bar'].filter(Boolean).join(' · ')
+    }
+  }
+  // Beer for the beer drinkers, soft drinks for those not drinking (worked out in roomPlan)
+  for (const x of plan.extras || []) groups[x.where].push(x)
+  return {
+    groups, total, byPicks,
+    serves: sized.map(({ d, n }) => ({ key: d.key, name: d.name, n })),
+    own: sized.filter((x) => x.d.own).map(({ d, n }) => ({ key: d.key, name: d.name, n, names: d.names || [] })),
+    tips: tipsFor(ours.map((x) => x.d)),
+  }
 }
 
 // ---------- words ----------

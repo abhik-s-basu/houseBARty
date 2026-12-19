@@ -23,7 +23,7 @@ import { themeOf, inviteSticker } from '../data/inviteThemes.js'
 import {
   loadParty, saveParty, deleteParty, sendRsvp, changeRsvp, removeGuest, errorText,
   hostKeyFor, rememberHost, guestFor, rememberGuest, forgetParty,
-  partyUrl, hostUrl, roomPlan, goingLine, arriveText,
+  partyUrl, hostUrl, roomPlan, finalShop, goingLine, arriveText,
   inviteText, menuText, reminderText, hostLinkText, goingText, sorryText, googleCalendarUrl, downloadIcs,
 } from '../lib/party.js'
 import {
@@ -702,17 +702,67 @@ function CardPreview({ p, plan, onImage, onOpen }) {
   )
 }
 
+const SHOPS = ['liquor', 'qc', 'online', 'kitchen']
+
+// What to buy for the host's own party menu, sized by who's coming and the drinks they're up for
+function FinalShop({ p, plan, shop }) {
+  const each = shop.serves.map((s) => `${s.n} ${s.name}`)
+  const covers = each.length > 1 ? `${each.slice(0, -1).join(', ')} and ${each[each.length - 1]}` : each[0]
+  return (
+    <section className="pl-shop" id="pr-shop">
+      <h3>Shopping list <small>for your party menu · only you see this</small></h3>
+      <p className="pl-shop-size">
+        Enough for {covers}. That’s {plural(Math.max(1, p.agg.drinkers), 'drinker')}, {plural(plan.r, 'round')} each
+        {shop.byPicks ? ', with more of the drinks guests are up for' : ''}. Updates with every RSVP.
+      </p>
+      {SHOPS.map((k) => shop.groups[k]?.length > 0 && (
+        <div key={k} className="pl-shop-group">
+          <span className="where" style={{ background: WHERE[k].color }}>{WHERE[k].label}</span>
+          <ul>
+            {shop.groups[k].map((x) => (
+              <li key={x.id}><span>{x.name}</span><b>{x.main}{x.hint && <small> {x.hint}</small>}</b></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {shop.own.length > 0 && (
+        <div className="pl-shop-group">
+          <span className="where" style={{ background: '#fff' }}>Your own drinks · buy by your recipe</span>
+          <ul>
+            {shop.own.map((o) => (
+              <li key={o.key}><span>{o.name}{o.names.length > 0 && <small> · {o.names.join(', ').toLowerCase()}</small>}</span><b>{plural(o.n, 'serve')}</b></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
+}
+
 // The menu and, for the host, what to buy. Same pieces as the planner's result screens.
 function Menu({ p, plan, onOpenDrink }) {
   const [allReady, setAllReady] = useState(false)
   const a = p.agg
-  const sized = `For ${plural(Math.max(1, a.drinkers), 'drinker')}, ${plural(plan.r, 'round')}. Updates with every RSVP. ${plan.final ? 'Guests see your party menu, not this.' : p.menuOut ? 'Guests can see it.' : 'Only you see it until you switch on “Show guests the menu” below.'}`
+  // Once the host has set a menu, the shopping list is for that menu, not for the suggestions.
+  // If it can't be worked out, the page falls back to what it showed before rather than breaking.
+  const shop = useMemo(() => {
+    if (!plan.final) return null
+    try { return finalShop(p, plan, plan.final) } catch (e) { console.error(e); return null }
+  }, [p, plan])
+  const forMenu = shop && (
+    <>
+      <FinalShop p={p} plan={plan} shop={shop} />
+      <Tips tips={shop.tips} />
+    </>
+  )
+  const sized =`For ${plural(Math.max(1, a.drinkers), 'drinker')}, ${plural(plan.r, 'round')}. Updates with every RSVP. ${plan.final ? 'Guests see your party menu, not this.' : p.menuOut ? 'Guests can see it.' : 'Only you see it until you switch on “Show guests the menu” below.'}`
   if (plan.m === 'have') {
     const { ready, almost, buy } = plan.inv
     const onMenu = new Set(plan.auto.map((d) => d.id))
     const alsoReady = ready.filter(({ d }) => !onMenu.has(d.id))
     return (
       <>
+        {forMenu}
         <section>
           <h3>{plan.final ? 'What the RSVPs suggest' : 'The menu'} <small>{sized}</small></h3>
           {plan.auto.length > 0
@@ -746,7 +796,7 @@ function Menu({ p, plan, onOpenDrink }) {
             </ul>
           </section>
         )}
-        {plan.extras.length > 0 && (
+        {!shop && plan.extras.length > 0 && (
           <section className="pl-shop">
             <h3>Also pick up <small>only you see this</small></h3>
             <div className="pl-shop-group">
@@ -760,16 +810,17 @@ function Menu({ p, plan, onOpenDrink }) {
   const { groups } = plan.shop
   return (
     <>
+      {forMenu}
       <section>
         <h3>{plan.final ? 'What the RSVPs suggest' : 'The menu'} <small>{sized}</small></h3>
         {plan.drinks.length > 0
           ? <ul className="pt-grid">{plan.drinks.map((d) => <Tile key={d.id} d={d} onOpen={onOpenDrink} />)}</ul>
           : <p className="pl-lede">Nothing fits all of that yet. It fills in as people RSVP.</p>}
       </section>
-      {plan.drinks.length > 0 && (
+      {!shop && plan.drinks.length > 0 && (
         <section className="pl-shop">
           <h3>Shopping list <small>only you see this</small></h3>
-          {['liquor', 'qc', 'online', 'kitchen'].map((k) => groups[k]?.length > 0 && (
+          {SHOPS.map((k) => groups[k]?.length > 0 && (
             <div key={k} className="pl-shop-group">
               <span className="where" style={{ background: WHERE[k].color }}>{WHERE[k].label}</span>
               <ul>
@@ -781,7 +832,7 @@ function Menu({ p, plan, onOpenDrink }) {
           ))}
         </section>
       )}
-      <Tips tips={plan.tips || []} />
+      {!shop && <Tips tips={plan.tips || []} />}
     </>
   )
 }
